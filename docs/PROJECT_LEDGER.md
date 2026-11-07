@@ -1,21 +1,29 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-06 21:00 (-03) · session `20261106_204821_4957cccd` (default profile)
+Updated: 2026-11-07 00:40 (-03) · session `20261106_204821_4957cccd` (default profile)
 
-**Status:** P0 scaffold complete and committed. Unity 6000.6.3f1 URP project created headless from the
-`urp-blank` template, imported twice with **0 `error CS`** (`Logs/import-1.log`, `Logs/import-2.log`), folder
-tree created, docs written. **No gameplay code exists.** Plan is not calendar-bound: the deadline is not in
-the brief. A working-method trial (`docs/WORKING_RULES.md`, two modes) is in force from 2026-11-06 23:59 —
-no project execution until she calls a mode; **revision 1** (2026-11-07 00:05) folds in her answers Q7–Q10.
+**Status:** P0 scaffold complete and committed (`fbc2333`, plus the two docs commits). Unity 6000.6.3f1 URP
+project imports clean (**0 `error CS`**, `Logs/import-1.log`, `import-2.log`), folder tree in place. **No
+gameplay code exists.** Plan revision 2 is calendar-bound: deadline **mid-December, assumed 2026-12-15 (Tue)**,
+no presentation, graded surface = build + design document + itch.io page. Working-method trial in force
+(`docs/WORKING_RULES.md` rev 1); no project execution until she calls a mode.
 
-**Next action:** P1 — the movement gym (`99_Gym.unity`: first-person rig + six traversal verbs), which starts
-only after Chloe answers `docs/PLAN.md` §8 Q1–Q6 and says go.
+**Next action:** **Mode B #1 — 2026-11-08 10:00** (agenda: `docs/MODE_B_2026-11-08.md`). It decides theme +
+art family (one decision, coupled), the five free mechanics, and the core loop; nothing in the project moves
+before it.
 
 Stage list (from `docs/PLAN.md` §6):
-P0 scaffold — **done** · P1 movement — next · P2 combat — remaining · P3 puzzles — remaining ·
-P4 narrative — remaining · P5 bosses — remaining · P6 diegetic UI + save — remaining ·
-P7 animation & art — remaining · P8 endgame — remaining · P9 lighting & polish — remaining ·
-P10 freeze & submit — remaining.
+P0 scaffold — **done** · Mode B #1 — next · P1 movement gym — remaining · P2 combat — remaining ·
+P3 puzzles — remaining · P4 narrative — remaining · P5 bosses — remaining · P6 diegetic UI + save — remaining ·
+P7 art & animation — remaining · P8 endgame — remaining · P9 lighting & polish — remaining ·
+P10 design document + itch page — remaining · P11 freeze & submit — remaining.
+
+## Key dates
+
+| Date | Weekday | What | Who set it |
+|---|---|---|---|
+| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop | hers, 2026-11-07 (spoken at 00:10 on Sat 7; if she meant Saturday, this line is the correction point) |
+| ~2026-12-15 | Tuesday | **Deadline — "mid December", exact date unconfirmed** | course brief; the date is an assumption until she confirms |
 
 ## Requirements log
 
@@ -58,14 +66,17 @@ P10 freeze & submit — remaining.
   **Q10** the rules stay local to this project while on trial, and are reviewed against results before being
   applied to other projects. Folded into `docs/WORKING_RULES.md` as revision 1.
 
-## Open questions (hers to answer — `docs/PLAN.md` §8)
+- **2026-11-07 00:35** · same session · Plan answers (Q1–Q6): deadline **mid-December, no presentations**;
+  wants an **itch.io page** and a **design document coherent with the theme and the decisions**; theme, the
+  five free mechanics and the art/animation approach deferred to a **mode B session 2026-11-08 10:00**; builds
+  **Linux + Windows**; code **written fresh** (no reuse from `hero-shooter`); art imported rather than authored,
+  but must not look like programmer art. Applied as `docs/PLAN.md` revision 2.
 
-1. Deadline + assessment format (presentation + oral code walkthrough?).
-2. Theme (recommendation: vertical ruin-city).
-3. Animation source (recommendation: Mixamo rigs).
-4. The five free-choice mechanics (recommendation: plan §5 A–E).
-5. Build targets / itch.io upload.
-6. Reuse stance: copy-and-adapt `hero-shooter` primitives vs write fresh (recommendation: copy-and-adapt).
+## Open questions (hers)
+
+1. **Exact deadline date** — "sometime mid December"; plan assumes 2026-12-15.
+2. **Mode B #1** (2026-11-08 10:00): theme + art family, five mechanics, core loop.
+3. **Design document language** — PT-BR, English, or both.
 
 ## Evidence
 

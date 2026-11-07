@@ -5,7 +5,9 @@ A separate project and a separate game from `hero-shooter`; the working method i
 the editor and code, Chloe plays, gates each phase).
 
 **Status:** P0 — scaffold only. Unity 6000.6.3f1 + URP project imports clean, folder tree in place, docs
-written. No gameplay code yet. The schedule is not calendar-bound until the deadline is known.
+written. No gameplay code yet. Deadline is "mid-December" (plan assumes **2026-12-15**), no presentation; the
+graded surface is a **build + design document + itch.io page**. Next: **mode B #1 on 2026-11-08 10:00** decides
+theme, art family, the five free mechanics and the core loop — see `docs/MODE_B_2026-11-08.md`.
 
 Reading order:
 
