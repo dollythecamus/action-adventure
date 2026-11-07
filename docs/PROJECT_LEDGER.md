@@ -5,7 +5,8 @@ Updated: 2026-11-06 21:00 (-03) · session `20261106_204821_4957cccd` (default p
 **Status:** P0 scaffold complete and committed. Unity 6000.6.3f1 URP project created headless from the
 `urp-blank` template, imported twice with **0 `error CS`** (`Logs/import-1.log`, `Logs/import-2.log`), folder
 tree created, docs written. **No gameplay code exists.** Plan is not calendar-bound: the deadline is not in
-the brief.
+the brief. A working-method trial (`docs/WORKING_RULES.md`, two modes) is in force from 2026-11-06 23:59 —
+no project execution until she calls a mode.
 
 **Next action:** P1 — the movement gym (`99_Gym.unity`: first-person rig + six traversal verbs), which starts
 only after Chloe answers `docs/PLAN.md` §8 Q1–Q6 and says go.
@@ -26,6 +27,11 @@ P10 freeze & submit — remaining.
 - **2026-11-06 20:52** · same session · Clarification from Chloe: "similar to hero-shooter in the way we will
   work on it, but it's a different project." So: new repository, new game, same working method — no
   continuation of the hero-shooter content.
+
+- **2026-11-06 23:59** · same session · **Working-method trial**: two modes — (A) agent pass, one plan phase
+  per session, autonomous to ~70 % of the project; (B) human pass, called by her, where taste decisions are
+  asked and recorded, backed by a single-window design surface for tunable numbers. Written to
+  `docs/WORKING_RULES.md`. Explicitly **not** project execution — no gameplay code until she names a mode.
 
 ## Decisions
 
@@ -54,6 +60,14 @@ P10 freeze & submit — remaining.
 5. Build targets / itch.io upload.
 6. Reuse stance: copy-and-adapt `hero-shooter` primitives vs write fresh (recommendation: copy-and-adapt).
 
+## OWED — working-rules trial (answers rewrite `docs/WORKING_RULES.md`)
+
+Q7. Taste defaults taken during a mode-A phase: log and continue (current text), or always stop and ask?
+Q8. Design surface scope for the first trial: numbers only, or also non-numeric choices (which arena opens
+    first, a verb toggled on/off)?
+Q9. Tiny changes in a human pass: one commit each (current text) or one commit per tuning session?
+Q10. Do these rules stay local to this project while they are on trial, or apply to every project from now?
+
 ## Evidence
 
 - `Logs/import-1.log` → `Exiting batchmode successfully now!`, `grep -c "error CS"` = 0; `Library/` = 1.1 G;
@@ -65,6 +79,12 @@ P10 freeze & submit — remaining.
 ## Nothing blocked, nothing shared
 
 Single-author repo (Chloe). No second workstream, so the ledger stays tracked in `docs/`.
+
+## Taste debt
+
+| Date | Defaulted in | Value taken | Decision it needs |
+|---|---|---|---|
+| 2026-11-06 | P0 scaffold (mode A) | Working slug `action-adventure`; project name not chosen | Theme + game title (PLAN §8 Q2) |
 
 ## Issues
 

@@ -13,6 +13,8 @@ Reading order:
 2. `docs/PLAN.md` — architecture, requirement→system map, the 11 phases and their gates, decision list,
    cut list, risks.
 3. `docs/PROJECT_LEDGER.md` — what is true right now: status, next action, decisions, evidence.
+4. `docs/WORKING_RULES.md` — the two working modes (agent pass / human pass), decision classes, taste debt.
+   In trial; supersedes nothing until she confirms it.
 
 Engine: **Unity 6000.6.3f1**, URP 17.6.0, Input System 1.19.0, Cinemachine (editor bundles 6.6.0),
 Timeline 6.6.0, ProBuilder 6.1.2, AI Navigation 2.0.12, MCP for Unity v10.0.0.

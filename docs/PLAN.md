@@ -34,7 +34,7 @@ enemies, culminating in three different boss arenas and an epic finale — with 
 | Engine | Unity 6000.6.3f1, **URP** (PC renderer asset in `Assets/Settings/`) |
 | Language / assembly | C#, single `Assembly-CSharp` (no asmdefs — fastest iteration, same as the previous project) |
 | Git | local repo, `origin` created on first push (`github.com/dollythecamus`) |
-| Docs | `docs/ASSIGNMENT.md` (brief + checklist), `docs/PLAN.md` (this), `docs/PROJECT_LEDGER.md`, `docs/CODE_DEFENSE.md` (as systems land), `docs/LOOP.md` (core loop, row 10) |
+| Docs | `docs/ASSIGNMENT.md` (brief + checklist), `docs/PLAN.md` (this), `docs/WORKING_RULES.md` (two working modes — in trial), `docs/PROJECT_LEDGER.md`, `docs/DECISIONS.md` (taste decisions, mode B), `docs/CODE_DEFENSE.md` (as systems land), `docs/LOOP.md` (core loop, row 10) |
 | Editor automation | **MCP for Unity v10** as a UPM git dependency; she starts the bridge, the agent drives the editor. Fallback recipe: `unity-maestro` skill, `references/mcp-for-unity-bridge.md` |
 
 ## 3. Architecture
@@ -79,7 +79,9 @@ Rules that keep it defensible in an oral session — and that the plan is graded
    `PuzzleActuator` + pluggable `IPuzzleSource`. Three bosses are data + three phase strategies, **not** three
    copies of a boss script.
 3. **Data over hardcode.** Stats, waves, dialogue, tutorial steps, boss phase thresholds are ScriptableObjects
-   so balancing happens in the inspector during a live demo instead of a recompile.
+   so balancing happens in the inspector during a live demo instead of a recompile. Every tunable definition
+   implements `IDesignTunable` so the mode-B design surface (`docs/WORKING_RULES.md`) can list every number in
+   one window — hardcoded numbers are what make that tool impossible to build later.
 4. **Diegetic-only rule (row 8), enforced mechanically:** no `Screen Space - Overlay` canvas may exist except
    the pause/options screen; the gate is `grep`-able — `grep -rn "RenderMode.ScreenSpaceOverlay" Assets` must
    only ever match the pause menu. Health, ammo, magic charge and objective text are world-space or on the body.
