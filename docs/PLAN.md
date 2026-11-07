@@ -81,7 +81,9 @@ Rules that keep it defensible in an oral session — and that the plan is graded
 3. **Data over hardcode.** Stats, waves, dialogue, tutorial steps, boss phase thresholds are ScriptableObjects
    so balancing happens in the inspector during a live demo instead of a recompile. Every tunable definition
    implements `IDesignTunable` so the mode-B design surface (`docs/WORKING_RULES.md`) can list every number in
-   one window — hardcoded numbers are what make that tool impossible to build later.
+   one window — and strings live in a `DesignStrings` asset rather than in prefabs, so the surface can rewrite
+   menus and HUD copy too. Hardcoded numbers or hardcoded prefab text are what make that tool impossible to
+   build later.
 4. **Diegetic-only rule (row 8), enforced mechanically:** no `Screen Space - Overlay` canvas may exist except
    the pause/options screen; the gate is `grep`-able — `grep -rn "RenderMode.ScreenSpaceOverlay" Assets` must
    only ever match the pause menu. Health, ammo, magic charge and objective text are world-space or on the body.

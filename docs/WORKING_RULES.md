@@ -1,8 +1,8 @@
 # Working rules — two modes
 
-Revision 0 · 2026-11-06 · status: **TRIAL**, applies to this project only until it has survived a few
-phases. Written from Chloe's 2026-11-06 brief; open points are marked **OWED** and are questions in
-`docs/PROJECT_LEDGER.md`.
+Revision 1 · 2026-11-06 · status: **TRIAL — local to this project** (Q10: reviewed against results later,
+then promoted to the other projects, or not).
+Written from Chloe's 2026-11-06 brief; Q7–Q10 answered the same day and folded in below.
 
 ## Premise
 
@@ -44,6 +44,10 @@ Rules inside mode A:
 - **Taste decisions are not made here.** When the phase needs one, take the default the plan already
   names, apply it, and log it as taste debt (below). If the phase's own gate depends on the taste
   decision, stop and ask — that is the one case where mode A halts.
+- **A defaulted taste decision may later be expensive to undo, and that is accepted** (her 2026-11-06
+  answer): mode A is the fast mode, so if mode B decides differently the affected part gets rebuilt —
+  possibly a large rework. Log the default anyway, because the point of the log is that the rework is
+  *planned* rather than discovered at the end.
 - No new scope: an idea that arrives mid-phase goes to `Open questions` or the plan's cut list.
 
 ## Mode B — human pass (she calls it)
@@ -59,7 +63,11 @@ Agent duties:
    question per turn.
 2. **Never decide taste silently**, not even to keep momentum. "Which looks better" is her call even
    when one answer is obviously cheaper.
-3. **One change at a time, each committed separately**, so any single change can be reverted alone.
+3. **One change at a time, verified one at a time, committed once per tuning session** (her 2026-11-06
+   answer). Take a checkpoint before the session's first change (`git tag tuning/<date>` or a commit), make
+   the changes in sequence, verify each one as it lands, and close the session with a single commit
+   listing the changes. The checkpoint is what makes the session revertible as a whole without burying
+   her history in thirty one-line commits.
    Verification: she plays it; the agent probes what she cannot see (object counts, damage deltas,
    state transitions, framerate).
 4. **Consistency over novelty.** When a change establishes a pattern (readability, response time, a
@@ -98,24 +106,33 @@ Mode A inevitably moves through space that is hers. That is acceptable **only if
 
 ## The design surface (mode B's tool)
 
-The bottleneck of a human pass is not ideas, it is *reaching* the numbers. So mode B needs one window,
-not an asset hunt:
+The bottleneck of a human pass is not ideas, it is *reaching* the thing that needs changing. So mode B
+needs one window, not an asset hunt — and it is a **design surface, not a numbers table** (her 2026-11-06
+answer): everything the designer governs lives in it, including the arbitrary text she wants written.
 
-- **One editor window** listing every globally editable design value, grouped by system: ability
-  cooldowns and damage, weapon stats, enemy health/speed/aggro ranges, boss phase thresholds, player
-  motor numbers (jump height, dash distance, wall-run duration, grapple speed), puzzle timings.
-- **Editable while playing**, applied to the running instance so a change is felt in the same second.
-- **Every value shows its asset path**, so a number on screen is traceable to the thing that owns it.
-- **Reset to default** per value and per system, and a **diff export** so a tuning session ends as one
-  commit of changed numbers, not as lost inspector edits.
-- It only exists if the data is data: every tunable lives on a `ScriptableObject` definition and the
-  window reads them through one interface (`IDesignTunable`). Hardcoded numbers are the reason this tool
-  cannot be built later, so the "data over hardcode" plan rule is what buys it.
-- **OWED:** whether the surface covers non-numeric design choices too (which arena opens first, a verb
-  toggled on/off), or stays numbers-only for the first trial.
+Three tabs, one window:
 
-It is a mode-B tool: built when a human pass actually needs it, not during assembly. Earliest useful
-point in this project is after P2, when the definitions exist.
+- **Values** — every tunable number, grouped by system: ability cooldowns and damage, weapon stats, enemy
+  health/speed/aggro ranges, boss phase thresholds, player motor numbers (jump height, dash distance,
+  wall-run duration, grapple speed), puzzle timings.
+- **Choices** — non-numeric decisions: booleans, enums and flags. Which arena opens first, a verb toggled
+  on/off, a boss's phase order, difficulty mode, which ability slot a verb occupies.
+- **Text** — authored strings, whatever they are: menu labels, HUD copy, diegetic signs, boss names, the
+  dialogue lines that are not yet a full node. Because of this tab, **no UI string is ever typed into a
+  prefab**: world-space canvases read their copy from a `DesignStrings` asset, so the window can write it
+  and the same string exists in exactly one place.
+
+Rules for the window:
+
+- **Editable while playing**, applied to the running instance, so a change is felt in the same second.
+- **Every entry shows its asset path**, so a value on screen is traceable to the thing that owns it.
+- **Reset to default** per entry and per system, and a **diff export**, so a tuning session ends as one
+  commit of changed values, choices and strings (matching the one-commit-per-session rule).
+- It only exists if the data is data: numbers live on `ScriptableObject` definitions read through
+  `IDesignTunable`, flags/enums are fields on those same definitions, and strings live in `DesignStrings`.
+  Hardcoded numbers or hardcoded prefab text are what make this tool impossible to build later.
+- It is a mode-B tool: built when a human pass actually needs it, not during assembly. Earliest useful
+  point in this project is after P2, when the definitions exist.
 
 ## Chaining sessions
 

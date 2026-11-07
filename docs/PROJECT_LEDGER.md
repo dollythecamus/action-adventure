@@ -6,7 +6,7 @@ Updated: 2026-11-06 21:00 (-03) · session `20261106_204821_4957cccd` (default p
 `urp-blank` template, imported twice with **0 `error CS`** (`Logs/import-1.log`, `Logs/import-2.log`), folder
 tree created, docs written. **No gameplay code exists.** Plan is not calendar-bound: the deadline is not in
 the brief. A working-method trial (`docs/WORKING_RULES.md`, two modes) is in force from 2026-11-06 23:59 —
-no project execution until she calls a mode.
+no project execution until she calls a mode; **revision 1** (2026-11-07 00:05) folds in her answers Q7–Q10.
 
 **Next action:** P1 — the movement gym (`99_Gym.unity`: first-person rig + six traversal verbs), which starts
 only after Chloe answers `docs/PLAN.md` §8 Q1–Q6 and says go.
@@ -51,6 +51,13 @@ P10 freeze & submit — remaining.
   (`CinemachineCamera`, `CinemachineFollow`, `CinemachineThirdPersonFollow` all present under
   `Library/PackageCache/com.unity.cinemachine@1b8d58983403/Runtime/`). P1 code must use the 3.x names.
 
+- **2026-11-07 00:05** · same session · Working-rules trial v1 answers (hers): **Q7** log the taste default
+  and continue — a later taste decision may force a large rework, which is acceptable because mode A is the
+  fast mode; **Q8** the design surface covers non-numeric choices too, including menus and HUD with arbitrary
+  written text, all through the one interface; **Q9** one commit per tuning session (not one per change);
+  **Q10** the rules stay local to this project while on trial, and are reviewed against results before being
+  applied to other projects. Folded into `docs/WORKING_RULES.md` as revision 1.
+
 ## Open questions (hers to answer — `docs/PLAN.md` §8)
 
 1. Deadline + assessment format (presentation + oral code walkthrough?).
@@ -59,14 +66,6 @@ P10 freeze & submit — remaining.
 4. The five free-choice mechanics (recommendation: plan §5 A–E).
 5. Build targets / itch.io upload.
 6. Reuse stance: copy-and-adapt `hero-shooter` primitives vs write fresh (recommendation: copy-and-adapt).
-
-## OWED — working-rules trial (answers rewrite `docs/WORKING_RULES.md`)
-
-Q7. Taste defaults taken during a mode-A phase: log and continue (current text), or always stop and ask?
-Q8. Design surface scope for the first trial: numbers only, or also non-numeric choices (which arena opens
-    first, a verb toggled on/off)?
-Q9. Tiny changes in a human pass: one commit each (current text) or one commit per tuning session?
-Q10. Do these rules stay local to this project while they are on trial, or apply to every project from now?
 
 ## Evidence
 
