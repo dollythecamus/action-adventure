@@ -1,7 +1,7 @@
 # Working rules — two modes
 
-Revision 1 · 2026-11-06 · status: **TRIAL — local to this project** (Q10: reviewed against results later,
-then promoted to the other projects, or not).
+Revision 1.1 · 2026-11-06, note added 2026-11-08 · status: **TRIAL** — the same rules are now the
+`two-mode-work` skill; this file stays the project's own copy and adoption remains per project.
 Written from Chloe's 2026-11-06 brief; Q7–Q10 answered the same day and folded in below.
 
 ## Premise

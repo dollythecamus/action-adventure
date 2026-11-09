@@ -8,9 +8,9 @@ gameplay code exists.** Plan revision 2 is calendar-bound: deadline **mid-Decemb
 no presentation, graded surface = build + design document + itch.io page. Working-method trial in force
 (`docs/WORKING_RULES.md` rev 1); no project execution until she calls a mode.
 
-**Next action:** **Mode B #1 — 2026-11-08 10:00** (agenda: `docs/MODE_B_2026-11-08.md`). It decides theme +
-art family (one decision, coupled), the five free mechanics, and the core loop; nothing in the project moves
-before it.
+**Next action:** reschedule **Mode B #1** — the slot booked for 2026-11-08 10:00 passed without the session
+running (checked 2026-11-08 21:08). Agenda is ready and unchanged: `docs/MODE_B_2026-11-08.md`. Nothing in the
+project moves before it.
 
 Stage list (from `docs/PLAN.md` §6):
 P0 scaffold — **done** · Mode B #1 — next · P1 movement gym — remaining · P2 combat — remaining ·
@@ -22,7 +22,7 @@ P10 design document + itch page — remaining · P11 freeze & submit — remaini
 
 | Date | Weekday | What | Who set it |
 |---|---|---|---|
-| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop | hers, 2026-11-07 (spoken at 00:10 on Sat 7; if she meant Saturday, this line is the correction point) |
+| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop. **Slot passed without the session running** (checked 2026-11-08 21:08); needs a new time | hers, 2026-11-07 |
 | ~2026-12-15 | Tuesday | **Deadline — "mid December", exact date unconfirmed** | course brief; the date is an assumption until she confirms |
 
 ## Requirements log
@@ -65,12 +65,22 @@ P10 design document + itch page — remaining · P11 freeze & submit — remaini
   written text, all through the one interface; **Q9** one commit per tuning session (not one per change);
   **Q10** the rules stay local to this project while on trial, and are reviewed against results before being
   applied to other projects. Folded into `docs/WORKING_RULES.md` as revision 1.
+  **Q10 superseded 2026-11-08**: she asked for the rules to be written as a skill usable in other sessions —
+  the skill is `two-mode-work` (SKILL.md + `templates/WORKING_RULES.md` + `references/design-surface.md`).
+  Adoption remains opt-in per project: the skill refuses to retrofit itself onto a project that has not
+  adopted the modes, so "usable elsewhere" never became "silently applied everywhere".
 
 - **2026-11-07 00:35** · same session · Plan answers (Q1–Q6): deadline **mid-December, no presentations**;
   wants an **itch.io page** and a **design document coherent with the theme and the decisions**; theme, the
   five free mechanics and the art/animation approach deferred to a **mode B session 2026-11-08 10:00**; builds
   **Linux + Windows**; code **written fresh** (no reuse from `hero-shooter`); art imported rather than authored,
   but must not look like programmer art. Applied as `docs/PLAN.md` revision 2.
+
+- **2026-11-08 21:08** · same session · She asked for the two-mode rules to be promoted into a **skill**
+  (`two-mode-work`) so other sessions load them. Written with the per-project adoption rule and a bootstrap
+  template; the local `docs/WORKING_RULES.md` stays the project's own copy, not a mirror.
+  Same check: the **mode B #1 slot (2026-11-08 10:00) passed without the session running** — no decision
+  recorded, no `mode-b/2026-11-08` tag, tree clean. It needs a new time.
 
 ## Open questions (hers)
 
