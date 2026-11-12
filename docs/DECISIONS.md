@@ -26,17 +26,17 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Reconciled.** The former plan schedule is no longer valid. Scope and gates must be re-baselined before implementation; do not infer that all 18 requirements plus the previous deliverables can fit by the new date.
 
-## D3 — World/story seed (OPEN; exploratory, not locked canon)
+## D3 — World/story seed (historical exploration; superseded as current frame by D22)
 
 **Seed from Chloe (verbatim from chat).** "as just seeds? a dissociation story in sci-fi and psych horror, room size computers with dangling colorful wires tangled around human bodies, uploading human minds to run on computers or connected with a brain interface. i'm getting inspiration from the anime serial experiments lain, ok. crash it with an impersonal robot species of beings that evolved from ai development and lost human control, but with their unnaligned goals, they didn't become hostile to humans but ignoring it and acting outside human domains independently- like not competing for niche resources as both of the social intelligent species on earth, but just isolated and doing their own thing, humans observe their actions but as long as the two species are both isolated and non-competing, remain in harmony. all characters are women prefered to go all out with these ideas but going forward we are better with reducing scoped design than having to create more later-"
 
-**Current reading (agent, to confirm).** Treat these as a broad exploration seed, not a locked premise: psych-horror around dissociation and human/computer interfaces; a self-directed AI-descended species that is autonomous but not an enemy; coexistence through non-overlap rather than conflict. The all-women cast is part of the seed and needs confirmation when we consolidate the premise. The stated workflow preference is to brainstorm generously, then cut scope early and avoid adding scope later. Lain is an inspiration reference, not a request to reproduce its story or characters.
+**Current reading (historical, superseded by D22).** The exploratory seed was psychological horror around dissociation and human/computer interfaces, plus a self-directed AI-descended species separate from humans. This is inspiration only now; do not use it as a required premise or constrain mechanics/worldbuilding with it. Lain remains an inspiration reference, not a request to reproduce its story or characters.
 
-**Reconciled.** This replaces the old dungeon/sci-fi pack-led premise framing with a human/AI world question. Asset search remains deferred until the premise is clearer. The key unresolved design choice is where the player's emotional focus sits: personal identity/body-interface horror, interspecies observation/coexistence, or a deliberate braid; that choice affects narrative focus and feasible scope.
+**Reconciled.** At the time, this replaced the old dungeon/sci-fi pack-led framing with a human/AI world question. **D22 (2026-11-12) replaces that current frame** with a simpler robot-AI-controlled setting and a mechanics-first action game; the earlier material may remain under the surface as optional inspiration.
 
 ---
 
-## D4 — Main emotional spine
+## D4 — Main emotional spine (superseded by D22)
 
 **Choice.** Human–AI coexistence is the story's spine: center the two species' separate goals and mutual observation; use interfaces as the human-side texture.
 
@@ -44,11 +44,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open narrative-focus choice in D3; it chooses coexistence over personal dissociation horror as the primary emotional weight.
 
-**Reconciled.** The AI-descended species remains non-hostile and is not automatically an enemy. Keep the body/interface horror as support for the human perspective. Because the assignment still requires melee/ranged enemies and three boss fights, we must choose a separate source for combat and boss encounters rather than making the AI species hostile by default.
+**Reconciled.** The AI-descended species remains non-hostile and is not automatically an enemy. Keep the body/interface horror as support for the human perspective. Because the assignment still requires melee/ranged enemies and three boss fights, we must choose a separate source for combat and boss encounters rather than making the AI species hostile by default. **Superseded by D22 (2026-11-12):** coexistence is no longer the story spine or a constraint on gameplay; these ideas may remain optional subtext.
 
 ---
 
-## D5 — Player's relationship to the species
+## D5 — Player's relationship to the species (AI-contact premise superseded by D22; brain interface retained in D7)
 
 **Choice.** Give the player unusually direct access to the AI-descended species through a brain interface or an uploaded mind.
 
@@ -56,11 +56,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open player-viewpoint question from D4; the player is not merely an outside observer.
 
-**Reconciled.** The human–AI coexistence spine gains a direct experiential bridge, making mutual observation playable rather than only something seen at a distance. D7 selects an embodied brain interface, not a mind upload; the combat/boss source remains human-built security systems rather than the AI species.
+**Reconciled.** The human–AI coexistence spine gains a direct experiential bridge, making mutual observation playable rather than only something seen at a distance. D7 selects an embodied brain interface, not a mind upload; the combat/boss source remains human-built security systems rather than the AI species. **D22 (2026-11-12) supersedes the direct-AI-contact purpose and the human-security constraint; only the embodied brain interface itself remains current.**
 
 ---
 
-## D6 — Source of combat and bosses
+## D6 — Source of combat and bosses (superseded by D22)
 
 **Choice.** Use human-built containment/security systems around interface sites—drones, defense rigs or other human-made mechanisms—as the enemy/boss source; keep these visually and narratively distinct from the autonomous AI species.
 
@@ -68,11 +68,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of what the required melee/ranged enemies and three boss fights would be; the AI-descended species remains non-hostile.
 
-**Reconciled.** The assignment's combat requirements now have a compatible source without turning the coexistence partner into an antagonist. The enemy design must read clearly as human technology, not the AI species. The specific mechanism, operators and boss identities remain open.
+**Reconciled.** The assignment's combat requirements now have a compatible source without turning the coexistence partner into an antagonist. The enemy design must read clearly as human technology, not the AI species. The specific mechanism, operators and boss identities remain open. **Superseded by D22 (2026-11-12):** robot enemies are now part of the simplified premise; combat is no longer restricted to human-built containment systems.
 
 ---
 
-## D7 — Form of direct access
+## D7 — Form of direct access (embodied interface retained; D22 changes its gameplay purpose)
 
 **Choice.** The player remains embodied and connects to the AI species through a brain interface.
 
@@ -80,11 +80,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open D5 question of brain interface vs mind upload vs both; full mind upload and dual-state transitions are not the chosen baseline.
 
-**Reconciled.** First-person movement and human-built security encounters can stay physically grounded while the interface enables observation/communication with the AI species. Dissociation can still appear as the interface distorts perception, but full uploaded-world traversal is not implied. Treat any upload sequence as out of scope unless later explicitly chosen.
+**Reconciled.** The player remains embodied; full mind-upload traversal is not the baseline. **D22 (2026-11-12) retains the brain interface as the player's means to hack environmental systems, not as a required link for observing or communicating with a separate AI species.**
 
 ---
 
-## D8 — Protagonist's reason for connecting
+## D8 — Protagonist's reason for connecting (superseded by D22)
 
 **Choice.** The player is a voluntary researcher/observer who seeks to understand the AI species' independent goals.
 
@@ -92,11 +92,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of why the embodied protagonist uses the brain interface and what she wants from contact.
 
-**Reconciled.** The protagonist's intent aligns with the premise of non-hostile, independent species and does not assume the AI needs saving or defeating. A specific playable objective is still required; it must make the player act while preserving the AI species' separation and agency.
+**Reconciled.** The protagonist's intent aligns with the premise of non-hostile, independent species and does not assume the AI needs saving or defeating. A specific playable objective is still required; it must make the player act while preserving the AI species' separation and agency. **Superseded by D22 (2026-11-12):** the protagonist's current role is a human using a brain interface to hack and fight through a robot-AI-controlled place; a researcher/observer motive is no longer required.
 
 ---
 
-## D9 — First playable objective
+## D9 — First playable objective (superseded by D22)
 
 **Choice.** Restore a safe observation channel at one interface site; navigate, solve and clear the human-built security systems to observe the AI species without intruding on it.
 
@@ -104,11 +104,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of what makes the researcher active; she now has a geographically contained task tied to traversal, puzzles and the chosen security-system combat source.
 
-**Reconciled.** This sets a strong prototype-sized slice without committing to a whole multi-zone campaign. Observation must remain safe and non-intrusive, consistent with the AI species' autonomy. D10 establishes the consequence as evidence supporting human independence/non-competition; its on-screen staging remains open.
+**Reconciled.** This sets a strong prototype-sized slice without committing to a whole multi-zone campaign. Observation must remain safe and non-intrusive, consistent with the AI species' autonomy. D10 establishes the consequence as evidence supporting human independence/non-competition; its on-screen staging remains open. **Superseded by D22 (2026-11-12):** restoring a safe observation channel is no longer the first playable objective; movement, hacking and defeating robot enemies are the simplified action premise.
 
 ---
 
-## D10 — Consequence of restoring observation
+## D10 — Consequence of restoring observation (superseded by D22)
 
 **Choice.** The observation provides evidence that supports humans leaving the AI species independent and non-competing.
 
@@ -116,7 +116,7 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of what changes when the safe observation channel is restored.
 
-**Reconciled.** The payoff is a human-side change in understanding/policy, not a demand that the AI species change its goals or rescue humans. Keep the consequence tangible enough to matter in the playable slice even though it is quieter than a twist or battle.
+**Reconciled.** The payoff is a human-side change in understanding/policy, not a demand that the AI species change its goals or rescue humans. Keep the consequence tangible enough to matter in the playable slice even though it is quieter than a twist or battle. **Superseded by D22 (2026-11-12):** no policy or coexistence payoff is required; prioritize the player's fun and mechanical payoff.
 
 ## D11 — Cast presentation
 
@@ -138,11 +138,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of how the AI species is represented as women.
 
-**Reconciled.** Their non-human embodiment and feminine identities/voices are settled; D16 extends this into an exploratory direction of physical, arthropod-inspired machine bodies with procedural articulation and legged motion. Their actions should read as intentional character behavior, not decoration; sound and spatial VFX remain important. Their exact goal/niche is still open.
+**Reconciled.** Their non-human embodiment and feminine identities/voices are settled; D16 extends this into an exploratory direction of physical, arthropod-inspired machine bodies with procedural articulation and legged motion. Their actions should read as intentional character behavior, not decoration; sound and spatial VFX remain important. Their exact goal/niche is still open. **D22 (2026-11-12) makes these presentation details optional subtext rather than requirements for the robot AI or enemies; use them only if they serve the mechanics-first game.**
 
 ---
 
-## D13 — Narrative tone and body/wire imagery
+## D13 — Narrative tone and body/wire imagery (superseded as a constraint by D22)
 
 **Choice.** Keep science-fiction coexistence as the tone; use body/wire horror imagery as occasional motifs, not as a core style rule.
 
@@ -150,7 +150,7 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of whether psychological horror and room-sized computer/body-wire imagery define the whole tone.
 
-**Reconciled.** The world is not locked to horror aesthetics. D15 sets the asset direction as Quaternius foundation + procedural visual identity; the exact pack/style/technique remain open. Body/wire elements remain optional accents, not a requirement that should drive the asset choice.
+**Reconciled.** The world is not locked to horror aesthetics. D15 sets the asset direction as Quaternius foundation + procedural visual identity; the exact pack/style/technique remain open. Body/wire elements remain optional accents, not a requirement that should drive the asset choice. **Superseded by D22 (2026-11-12):** sci-fi coexistence is no longer a required tone; body/wire motifs are optional only if they support play and visual identity.
 
 ## D14 — Keep the asset search open; compare non-pack approaches
 
@@ -184,7 +184,7 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces / extends.** Extends D12's abstract distributed non-humanoid presentation with embodied machine creatures and observable behavior, while keeping their non-hostile independence and feminine identities/voices. It refines D15's procedural-identity direction; it does not set rig design, exact anatomy, or a gameplay encounter.
 
-**Reconciled.** Their apparent ecology can be witnessed without requiring the player to enter their settlements or define their purpose yet. D17 selects resource gathering/transport as a first observable behavior, but leaves the material and reason unresolved. Procedural animation can communicate character actions and cooperation for the assignment, while the species remains distinct from human-built security threats. The goal/niche is a design question, not a gap to fill by invention; keep all asset and behavior work inside the Dec 4 re-baselined scope.
+**Reconciled.** Their apparent ecology can be witnessed without requiring the player to enter their settlements or define their purpose yet. D17 selects resource gathering/transport as a first observable behavior, but leaves the material and reason unresolved. Procedural animation can communicate character actions and cooperation for the assignment, while the species remains distinct from human-built security threats. The goal/niche is a design question, not a gap to fill by invention; keep all asset and behavior work inside the Dec 4 re-baselined scope. **D22 (2026-11-12) moves this ecology/body plan to optional subtext: it is not a required enemy, level, or animation design.**
 
 ---
 
@@ -196,11 +196,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of what the player first sees of the species' behavior from afar.
 
-**Reconciled.** This accepts the storytelling implication and the added prop/behavior work while keeping the resource itself, purpose and ecological niche unresolved. D18 explicitly defers the material's visual design until the core loop and playable scope are clearer. Do not add a specific material as if it were chosen; bound any later props/behavior to the re-baselined 2026-12-04 scope.
+**Reconciled.** This accepted the narrative implication and the added prop/behavior work while keeping the resource itself, purpose and ecological niche unresolved. D18 deferred material design until the core loop and playable scope could be priced. **D22 (2026-11-12) makes resource gathering/transport a possible background detail, not a required first observation or mechanic; no resource props/material work is currently owed.**
 
 ---
 
-## D18 — Defer resource-material design until scope is clearer
+## D18 — Defer resource-material design until scope is clearer (historical; no active material task)
 
 **Choice.** Keep resource gathering/transport as the observed behavior, but postpone choosing and designing the material until the core loop and playable scope are clearer.
 
@@ -208,11 +208,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The immediate open question of what the resource is and how recognizable it should be.
 
-**Reconciled.** For now, record only the behavior. Do not author or import resource-specific props or assign ecological meaning; revisit the material when the core loop and deadline scope can price that addition. The species' true goal/niche remains open.
+**Reconciled.** This deferred resource material and props while the coexistence narrative was in scope. **Superseded by D22 (2026-11-12):** no material design is currently owed; return to it only if it becomes useful to the mechanics-first action game.
 
 ---
 
-## D19 — Observation/puzzle-led core-loop emphasis
+## D19 — Observation/puzzle-led core-loop emphasis (superseded by D22)
 
 **Choice.** Center the core loop on inspecting the environment and interface, interpreting clues and solving access puzzles, handling occasional human-built security encounters, then observing the AI machines.
 
@@ -220,11 +220,11 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The unresolved core-loop emphasis and the earlier unapproved explore → puzzle → fight → boss → story beat → new verb/item sequence in the plan.
 
-**Reconciled.** The experience's center of gravity is investigation and puzzle-solving, not combat. The assignment's melee/ranged enemy behaviors and three boss fights remain requirements; their amount/placement must be scoped and re-baselined rather than removed or allowed to take over the loop. Resource materials/props remain deferred under D18.
+**Reconciled.** The experience's center of gravity is investigation and puzzle-solving, not combat. The assignment's melee/ranged enemy behaviors and three boss fights remain requirements; their amount/placement must be scoped and re-baselined rather than removed or allowed to take over the loop. Resource materials/props remain deferred under D18. **Superseded by D22 (2026-11-12):** observation/puzzle-led play is no longer the core-loop constraint; movement, hacking and defeating robot enemies now guide gameplay design.
 
 ---
 
-## D20 — Environmental puzzle toolkit for the five optional mechanics
+## D20 — Environmental puzzle toolkit for the five optional mechanics (superseded by D22)
 
 **Choice.** The five optional mechanics collectively manipulate human infrastructure to restore the safe observation channel; the selected option named reroute, align, energize, sequence and redirect as illustrative verbs.
 
@@ -232,7 +232,7 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 **Replaces.** The open question of what broad role the five optional mechanics should serve. This does not yet lock the exact five mechanics or their individual rules; the listed verbs remain examples until separately confirmed.
 
-**Reconciled.** The optional mechanics support the D19 investigation/puzzle-led loop and act on human-built systems, not the AI species. The six mandatory traversal verbs and required melee/ranged/magic categories remain separate. The added interaction/puzzle-authoring cost must be addressed in the playable-scope re-baseline. D21 later authorized a bounded climb/flight movement prototype only; D20's puzzle-mechanic implementation remains parked.
+**Reconciled.** The optional mechanics support the D19 investigation/puzzle-led loop and act on human-built systems, not the AI species. The six mandatory traversal verbs and required melee/ranged/magic categories remain separate. The added interaction/puzzle-authoring cost must be addressed in the playable-scope re-baseline. D21 later authorized a bounded climb/flight movement prototype only; D20's puzzle-mechanic implementation remains parked. **Superseded by D22 (2026-11-12):** the optional-mechanic examples no longer need to serve a safe observation channel or the old narrative. Keep them only as candidates if they make the action game more fun.
 
 ---
 
@@ -248,6 +248,18 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 ---
 
+## D22 — Mechanics-first action/adventure; keep narrative lean
+
+**Choice.** The simplified premise is a place controlled by robot AI. The human player uses a brain interface to hack things and move through the level to defeat robot enemies. The design priority is a fun game with cool mechanics; do not let elaborate narrative construction constrain mechanics or gameplay features.
+
+**Her wording (verbatim, 2026-11-12).** "cutting scope of that narrative, still keep the ideas under the surface when we think of how to design the mechanics and gameplay features. but the narrative is simplified: it's a place controlled by robot AI, human with brain interface hacks stuff and moving in the level to defeat the robot enemies. not good to be too constrained by a narrative construction- it's not the part i'm most interested in creating. the point is to make a fun game with cool mechanics and focus on that"
+
+**Supersedes.** D4's coexistence spine, D6's human-built enemy-source constraint, D8–D10's researcher/observation objective and policy payoff, D19's observation-led core loop, and D20's requirement that five optional mechanics serve the safe-observation-channel plot. These remain in the log as superseded history, not current design constraints.
+
+**Reconciled.** Keep earlier ideas—coexistence, AI independence, body/wire imagery, distant machine activity—as optional subtext or atmosphere only. Use them when they make a mechanic or play experience more interesting; do not require additional worldbuilding, scenes, objectives, or special mechanics to justify them. The embodied brain interface and movement sandbox still fit. This narrative reset does not expand D21's implementation authorization: the bounded movement sandbox is still the only approved prototype until whole-project scope/schedule is agreed.
+
+---
+
 ## Left mechanical (agent's call, not asked)
 
 - Date interpretation is 2026-12-04 because the live project is active in 2026 and the stated deadline is December 4; `date` confirms Friday.
@@ -255,10 +267,10 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 ## Still open (not decided here)
 
-1. **Exact five optional mechanics and their individual rules** — parked until Chloe playtests the climb/flight prototype; keep them as human-infrastructure puzzle verbs under D20, supporting D19 without duplicating required traversal verbs.
-2. **Specific security-system concept, operators and boss identities** — Chloe decides, keeping them distinct from the AI species.
-3. **Reduced playable scope and schedule** — Chloe decides ambition and cuts after the movement playtest; this still gates unrelated gameplay.
-4. **Exact Quaternius pack/version and AI material design** — evaluate against the re-baselined scope; material/props intentionally deferred until then.
+1. **Five optional mechanics** — parked until Chloe playtests climb/flight; then choose for fun and mechanical identity, using D20's former examples only if they help.
+2. **Robot-enemy designs/behaviors and the three boss identities/placement** — fit the robot-AI setting; details remain Chloe's design choices.
+3. **Reduced playable scope and schedule** — Chloe decides ambition/cuts after the movement playtest; whole-project work remains gated.
+4. **Exact Quaternius pack/version and asset scope** — select after mechanics and scope are clear.
 5. **Design document language** — Chloe decides before the document is finalized.
 
 ## Taste debt

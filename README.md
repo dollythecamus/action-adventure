@@ -4,9 +4,7 @@ UNICAP *Level Design e Programação 3D* — Action/Adventure assignment (brief 
 A separate project and a separate game from `hero-shooter`; the working method is the same (agent drives
 the editor and code, Chloe plays, gates each phase).
 
-**Status:** P0 — scaffold only. Unity 6000.6.3f1 + URP project imports clean, folder tree in place, docs
-written. No gameplay code yet. **Deadline: 2026-12-04 (Friday)**; the old 2026-12-15 schedule is superseded and
-must be re-baselined before implementation. Current direction: observation/puzzle-led—inspect the environment/interface, interpret clues and solve access puzzles, handle occasional human-built security encounters, then observe the AI—anchored on restoring a safe observation channel. Required melee/ranged enemy behaviors and three bosses remain assignment requirements; their placement and scope are unresolved. Quaternius is the premade base plus procedurally animated, arthropod-inspired AI machine bodies that interact, avoid human settlements and form remote settlements. Resource gathering/transport is the first observed behavior; material design and props are deferred until playable scope is clear, and the goal/niche remain unresolved. Exact Quaternius pack/version remains open; no pack was downloaded or imported. Expanded research is in `docs/ASSET_CANDIDATES.md`; see `docs/PLAN.md` and `docs/DECISIONS.md`.
+**Status:** P0 scaffold plus a bounded first-person climb/flight movement sandbox. No other gameplay is implemented. **Deadline: 2026-12-04 (Friday)**; the whole-project scope/schedule remains unbaselined. Current direction (D22): a robot-AI-controlled place; a human with an embodied brain interface hacks environmental systems, moves through levels and defeats robot enemies. Fun movement, hacking and combat mechanics are the focus; the narrative is lean, and earlier coexistence/body-wire/AI-ecology ideas are optional undercurrent only. The movement sandbox is the only authorized gameplay prototype; Chloe's playtest is next. Quaternius remains the eventual premade base, but no pack was imported; exact assets wait for scope re-baselining.
 
 Reading order:
 

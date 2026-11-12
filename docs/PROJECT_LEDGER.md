@@ -1,12 +1,12 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-12 09:56 (-03) · session `local-8da597a43bdddcaf529fe73f9857e11c3dc16102114a011f6fa4f2af29cb9dc3` (default profile)
+Updated: 2026-11-12 14:34 (-03) · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b`
 
-**Status:** P0 scaffold complete and committed (`fbc2333`, plus the two docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded, first-person movement comparison prototype (climbing + flight) is now built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe has not yet playtested its feel. Deadline is **2026-12-04 (Friday)**. The whole-project scope/schedule remains unbaselined; Chloe's 2026-11-12 authorization covers this movement sandbox only. Working-method trial remains in force (`docs/WORKING_RULES.md` rev 1); session mode is Offloading.
+**Status:** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode is Offloading.
 
-**Next action:** Chloe tries both sandbox routes and reports feel/clarity; then continue movement iteration. Puzzle mechanics, security details and broader scope/schedule remain open.
+**Next action:** Chloe playtests climb and flight and reports what feels fun or unclear; then tune movement. After that, define hacking/combat mechanics around play, not the superseded narrative; re-baseline whole-project scope before unrelated gameplay.
 
-Phase list: P0 scaffold — **done** · Integration + Mode B premise, characters, objective, threat source and tone — **decided** · asset research — **done** · Quaternius base + procedural identity — **chosen** · D16 arthropod-inspired bodies/remote-settlement activity — **exploratory direction** · D17 resource gathering/transport as first observation — **chosen** · D18 material design deferred until playable scope — **decided** · D19 observation/puzzle-led core-loop emphasis — **decided** · D20 environmental puzzle family for five optional mechanics — **decided** · bounded movement sandbox (climb + flight) — **built, awaiting playtest** · continued movement iteration — **next** · five optional puzzle mechanics, security details and full scope/schedule — **remaining**.
+Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration — **next after playtest** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · whole-project scope/schedule — **to be re-baselined before further implementation**.
 
 ## Key dates
 
@@ -111,14 +111,15 @@ Phase list: P0 scaffold — **done** · Integration + Mode B premise, characters
 ## 2026-11-12 requirement and verification
 
 - **2026-11-12 09:51** · session `local-8da597a43bdddcaf529fe73f9857e11c3dc16102114a011f6fa4f2af29cb9dc3` · Chloe switched this project session from Integration to Offloading and authorized a bounded movement prototype now instead of waiting to specify the five puzzle mechanics. Her choices: compare climb and flight in a sandbox; prioritize precise/readable control. This is a scoped exception, not full scope/schedule approval. See D21 and `docs/features/movement-sandbox.md`.
+- **2026-11-12 14:34** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe narrowed the narrative to a robot-AI-controlled place; a human with a brain interface hacks systems, moves through levels and defeats robot enemies. She wants fun and cool mechanics to be the focus and narrative construction not to constrain gameplay. Earlier themes are optional undercurrent. Recorded as D22; supersedes the current-story constraints in D4, D6, D8–D10, D19 and D20. D21's bounded movement prototype remains the only authorized gameplay implementation.
 
 ## Open questions (hers)
 
-1. **Five optional puzzle mechanics** — intentionally parked while Chloe tries the climb/flight prototype; when resumed, define them under D20 to support D19 without duplicating required traversal verbs.
-2. **Specific security-system concept, operators and boss identities** — Chloe decides, keeping them distinct from the AI species.
-3. **Reduced playable scope and schedule** — Chloe decides ambition and cuts, after the movement sandbox is playtested.
-4. **Exact Quaternius pack/version and AI material design** — evaluate against the future playable scope; resource material/props remain deferred until then.
-5. **Design document language** — Chloe decides before the document is finalized.
+1. **Five optional mechanics** — after the climb/flight playtest, choose for fun and identity; D20's old examples may inspire but do not need to serve a story objective.
+2. **Robot-enemy designs/behaviors and three boss identities/placement** — details remain open.
+3. **Reduced playable scope and schedule** — Chloe decides ambition/cuts after movement playtest.
+4. **Exact Quaternius pack/version and asset scope** — wait for mechanics and the re-baseline.
+5. **Design document language** — Chloe decides before finalizing it.
 
 ## Evidence
 
@@ -130,7 +131,7 @@ Phase list: P0 scaffold — **done** · Integration + Mode B premise, characters
 
 ## Scope/schedule re-baseline is pending
 
-The complete 2026-12-04 playable scope and phase schedule are still unbaselined. Chloe explicitly authorized one bounded movement-prototype exception on 2026-11-12: a generic first-person sandbox comparing climb and flight. Do not treat this exception as permission to implement unrelated gameplay or claim the full schedule is feasible. Quaternius is chosen as the base, but exact package contents/import are unverified. D16's arthropod-inspired procedural embodiment/remote-settlement activity remains exploratory; D17 selects resource gathering/transport as the first observed behavior, while D18 defers material/props. The AI's goals/niche remain open. D19 sets an observation/puzzle-led core loop; D20 selects human-infrastructure puzzle mechanics as the five-mechanic family, but exact mechanics and security details are still open. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked).
+The complete 2026-12-04 playable scope and phase schedule remain unbaselined. D21 authorizes only the bounded climb/flight movement sandbox; do not treat D22's mechanics-first direction as approval for unrelated implementation. D22 makes the current frame a robot-AI-controlled place with brain-interface hacking, movement and robot enemies; previous coexistence/observation/AI-ecology ideas are optional subtext. D19/D20 are superseded where they constrained play to observation or restoring a safe channel. Five optional mechanics and robot-enemy/boss designs remain open. Quaternius is still the eventual base, but exact package contents/import are unverified. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked).
 
 ## Nothing shared
 

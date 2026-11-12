@@ -1,8 +1,8 @@
 # Action/Adventure — build plan
 
-Revision 12 · 2026-11-12 · Chloe authorized one bounded movement-prototype phase: compare climb and sustained flight in a generic-block sandbox, with precise/readable control. This is not whole-project scope or schedule approval. The **2026-12-04** deadline remains hard; all non-movement gameplay beyond this prototype stays behind scope/schedule re-baselining. D20's five optional human-infrastructure puzzle mechanics remain undefined; D19's observation/puzzle-led loop remains the direction. D18's resource-material design stays deferred. D15 chooses Quaternius as the eventual premade base; exact pack and AI goals/niche remain open; see `docs/DECISIONS.md`.
+Revision 13 · 2026-11-12 · D22 replaces the narrative-led coexistence/observation frame with a lean robot-AI-controlled setting and mechanics-first action/adventure: a human with an embodied brain interface hacks systems, traverses levels and defeats robot enemies. Earlier worldbuilding is optional subtext, not a gameplay constraint. D21's bounded climb/flight sandbox remains the only approved prototype; whole-project scope/schedule are still unbaselined against the hard **2026-12-04** deadline.
 
-Status: **P0 (scaffold) landed; bounded movement comparison built.** The sandbox scene has a climb wall and flight route. Next: human playtest of both routes and movement feedback; then iterate movement. The wider playable scope/schedule, five optional puzzle mechanics and human-security details remain open.
+Status: **P0 scaffold landed; bounded movement comparison built.** The sandbox scene has climb and flight routes. Next: Chloe playtests both and reports what feels fun/unclear; iterate movement before defining more mechanics. No broader gameplay implementation or asset import is authorized before scope/schedule re-baselining. See D22 for superseded narrative decisions and `docs/DECISIONS.md` for current/open design state.
 
 ## 0. Facts this plan is built on (verified 2026-11-07)
 
@@ -15,17 +15,13 @@ Status: **P0 (scaffold) landed; bounded movement comparison built.** The sandbox
 | **Deadline: 2026-12-04 (Friday)** | Chloe's message in chat, 2026-11-10; `date -d 2026-12-04 '+%A'` |
 | Time available: 24 calendar days / 18 weekdays from 2026-11-10 | calendar arithmetic in Python, 2026-11-10 |
 | Art must look like a game, with near-zero asset-authoring time (hers, 2026-11-07) | her message → §5 |
-| Chosen tone direction | Sci-fi coexistence; body/wire horror as occasional motif | D13, `docs/DECISIONS.md` |
+| Current game direction | D22: mechanics-first action/adventure in a place controlled by robot AI; human with embodied brain interface hacks systems, traverses levels and defeats robot enemies; narrative stays lean (Chloe, 2026-11-12) |
 | Code is **written fresh** — no files copied from `hero-shooter` (hers, 2026-11-07) | answer to Q6 |
 | Free disk on `/home` | `df -h /home` → 46 G free |
 
 ## 1. One-sentence goal
 
-A first-person action/adventure where a linear story carries the player through a low-poly world — teaching six
-traversal verbs in a playable tutorial, gated by puzzles, fought through ranged and melee FSM enemies, ending in
-three different boss arenas and an epic finale — with every readout in the world (diegetic/spatial only) and
-everything animated, shipped as a Linux + Windows build on itch.io with a design document that matches what was
-built.
+A first-person action/adventure set in a place controlled by robot AI. The human player uses a brain interface to hack environmental systems, move through the levels and defeat robot enemies. The design priority is fun movement, hacking and combat mechanics; narrative stays lean and earlier worldbuilding remains optional subtext. The assignment's traversal, weapon, enemy, boss, animation, diegetic UI, build and documentation requirements still need to be scoped honestly against 2026-12-04.
 
 ## 2. Project identity
 
@@ -112,21 +108,21 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 | 7 | Puzzles open passages / grant items | `PuzzleActuator` + sources; each actuator drives a passage (door, bridge, lift) or an item grant | P3 |
 | 8 | Diegetic + spatial UI only | `DiegeticCanvas`/`SpatialPanel`, health on the body, objective as an in-world marker | P6 |
 | 9 | Characters, UI, scenery animated | Animator controllers on rigged kit characters; tweened diegetic UI; animated props | P7 |
-| 10 | Coherent core loop | `docs/LOOP.md`: inspect the human environment/interface → interpret clues and solve access puzzles → handle occasional human-built security encounters → restore the safe observation channel → observe the AI. Investigation/puzzles lead; assignment-required melee/ranged enemy behaviors and three boss fights remain scoped set pieces, not a license to make combat the loop's main emphasis. | P2 & ongoing |
+| 10 | Coherent core loop | `docs/LOOP.md`: mechanics-first action—move through levels, hack environmental systems via the brain interface, and defeat robot enemies. Exact cadence/reward structure should emerge from movement and gameplay tests; narrative is lean context, not the loop's constraint. Three boss fights remain assignment requirements, identities/scope still open. | P2 & ongoing |
 | 11 | Low poly, above Minecraft level | One CC0 kit family, faceted/PBR-lite materials, no photoreal attempts | P7 |
 | 12 | Lighting, fog, AO, occlusion culling, post, skybox | URP volume profile + baked/mixed lights per zone + Occlusion Culling bake | P9 |
 | 13 | Cinemachine, shaders, particles | CM virtual cameras per context; 2–3 Shader Graph shaders; particle systems | P1/P7 |
 | 14 | Wall run, double jump, prediction jump, impact, dash, grapple on enemies/items/traversal points | `PlayerMotor` states + `GrappleGun` with three target types | P1 |
 | 15 | Diegetic start and save | `DiegeticStart` terminal boots the run; `SaveShrine` writes `SaveSystem` (versioned JSON) | P6 |
 | 16 | Epic endgame | Finale: three-phase final encounter reusing every verb, on a collapsing arena | P8 |
-| 17 | +5 mechanics of choice | Family chosen: five human-infrastructure puzzle mechanics to restore the safe channel (D20); exact mechanics/rules are parked until the movement prototype is playtested, and they must not duplicate the six required traversal verbs | Scope TBD |
-| 18 | Free theme / theme selected by Chloe | Sci-fi coexistence; body/wire horror as occasional motif, not core style | D13; details in §5 |
+| 17 | +5 mechanics of choice | Define five mechanics for fun, distinctive movement/hacking/action play; exact choices follow playtesting. D20's old safe-channel examples are optional inspirations only (D22) | Scope TBD |
+| 18 | Free theme / theme selected by Chloe | Robot-AI-controlled place; embodied human uses a brain interface to hack, traverse and defeat robot enemies; keep narrative lean and mechanics central (D22) | D22 |
 
 ## 5. Mode B decisions — theme, art sourcing, mechanics and loop
 
-The chosen theme direction is human–AI coexistence in science fiction. Chloe's 2026-11-10 exploration seed included dissociation, psychological horror, room-sized computers and body/brain interfaces alongside an autonomous AI-descended species that is non-hostile and operates outside human domains. **Decision D4 (2026-11-10): human–AI coexistence is the story spine**, centered on the species' separate goals and mutual observation; interfaces provide human-side texture. **Decisions D5/D7 (2026-11-10): the player has direct access while remaining embodied, through a brain interface**; full mind upload/dual-state traversal is not implied. **Decision D8 (2026-11-10): the protagonist is a voluntary researcher/observer seeking to understand the AI species' independent goals. Decision D9 (2026-11-10): her first objective is to restore a safe observation channel at one interface site**, without intruding on the AI species. **Decision D10 (2026-11-10): the observation supports humans leaving the species independent and non-competing. Decision D11 (2026-11-10): every character, including the AI species, is presented as a woman. Decision D12 (2026-11-10): the AI species is distributed and non-humanoid, with feminine identities/voices; it must visibly animate as character actions. Decision D13 (2026-11-10): sci-fi coexistence is the tone; body/wire horror is occasional, not core. Decision D15 (2026-11-10): Quaternius is the premade base plus procedural visuals.** D16 explores arthropod-inspired machine bodies and remote-settlement activity. **D17 (2026-11-10)** chooses resource gathering/transport as the first distant observation; **D18 defers the resource's material design until playable scope is re-baselined.** The species' actual goal/niche remains open. The payoff remains a human-side change in understanding/policy rather than an AI rescue, and *Serial Experiments Lain* is an inspiration reference, not a request to copy its story. Exact Quaternius package(s) and production scope remain open; candidate research is in `docs/ASSET_CANDIDATES.md`. Explore broadly, then reduce scope before implementation; avoid adding scope later.
+**Current direction (D22, 2026-11-12).** Set the game in a place controlled by robot AI; a human with an embodied brain interface hacks environmental systems, moves through levels and defeats robot enemies. The design priority is a fun, mechanics-led action/adventure; narrative remains deliberately lean. D22 supersedes D4, D6, D8–D10 and D19 where they made coexistence, human security, research/observation or a policy payoff load-bearing; D20's safe-channel purpose is also superseded. D5/D7's embodied brain interface remains. D11's all-women presentation is not revisited here. Earlier coexistence, nonhuman-AI, body/wire and ecology ideas are optional undercurrent, not required worldbuilding or gameplay content.
 
-Asset workflow is partly settled: use generic blocks for early mechanics and Quaternius as the premade base. D16 explores AI machine bodies with procedurally animated stepping legs and chained/segmented, arthropod-inspired forms. D17 selects resource gathering/transport as their first observed behavior, which may hint at an ecological niche. D18 defers choosing the material and its visual design until the playable scope is re-baselined; do not add material-specific props or imply a specific need now. The AI's actual goals/niche remain open, as do the exact Quaternius pack/version and animation/geometry rules. Keep the AI visually distinct from human-built security systems, verify package/licence/Unity fit before import, and bound all custom geometry, VFX and behavior to the 2026-12-04 re-baselined scope. **Decision D6 (2026-11-10):** human-built containment/security systems around interface sites supply combat and bosses; specific mechanisms and identities remain open. **Decision D19 (2026-11-10):** the loop is observation/puzzle-led: inspect environment/interface, interpret clues and solve access puzzles, handle occasional security encounters, then observe the AI. Required melee/ranged enemy behaviors and three bosses remain, with placement and amount to be scoped. **Decision D20 (2026-11-10):** the five optional mechanics will be human-infrastructure puzzle tools for restoring the safe channel; examples include reroute/align/energize/sequence/redirect. Those words are not yet a locked mechanic list. Exact puzzle mechanics are parked until the movement prototype is played and movement can inform route design; do not duplicate the six required traversal verbs.
+Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is the eventual base plus a procedural-visual layer, with exact pack/import deferred until whole-project scope is bounded. D21's climb/flight sandbox is the only approved gameplay prototype; Chloe's playtest is next. D22 resets the game's frame to movement, environmental hacking and robot combat. D19's observation loop and D20's safe-channel puzzle purpose are superseded; the five optional mechanics remain undefined and should be chosen for fun and mechanical identity after testing movement, not to satisfy old lore. Robot-enemy designs and bosses remain open. Do not implement unrelated gameplay or import an asset pack before scope/schedule re-baselining.
 ## 6. Schedule — full project remains unbaselined
 
 The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. On 2026-11-12 Chloe explicitly authorized a bounded movement-prototype experiment before the full re-baseline: a generic sandbox comparing climb and flight, tuned toward precise/readable control. This authorizes only this movement work. After her playtest, re-baseline remaining scope, cuts and gates against the deadline before starting unrelated gameplay or importing packs.
@@ -140,20 +136,19 @@ The 2026-12-04 deadline remains hard. The former schedule is superseded and must
 
 ## 7. Cut list — superseded pending re-baseline
 
-The previous cut order is not approved for the 2026-12-04 deadline. Reconsider cuts and retained requirements once the core loop and procedural-visual scope are settled; the prior list is preserved in git history.
+The previous cut order is not approved for the 2026-12-04 deadline. Reconsider cuts and retained requirements after the movement playtest and mechanics-first scope re-baseline; the prior list is preserved in git history.
 
 ## 8. Decisions
 
-**Answered 2026-11-10:** deadline **2026-12-04**; premade assets from a popular open library are acceptable after theme/narrative are clearer; generic blocks are acceptable for early mechanics; human–AI coexistence is the story spine; embodied researcher/observer seeks to restore safe observation; human security systems supply combat; all characters are women-presented; the AI species is distributed/non-humanoid with feminine identities/voices; sci-fi coexistence is the tone, with body/wire horror only occasional; Quaternius is the premade base and procedural visuals are wanted; arthropod-inspired procedurally animated AI machine bodies and remote settlements are an exploratory direction; resource gathering/transport is the first observed behavior; core loop is observation/puzzle-led (D19); five optional mechanics are human-infrastructure puzzle tools for restoring the safe channel (D20). Resource material/props and the AI's purpose/ecological niche remain deferred/unresolved.
+**Answered 2026-11-12:** D22's mechanics-first direction: a robot-AI-controlled place; a human with an embodied brain interface hacks environmental systems, traverses levels and defeats robot enemies; fun mechanics are primary and narrative stays lean. Prior coexistence/research/observation details are optional subtext, not required worldbuilding or gameplay constraints. The bounded climb/flight movement sandbox remains the only approved prototype; the hard deadline is **2026-12-04**. Quaternius remains the selected eventual asset base; exact pack/version and scope are open.
 
 **Still owed:**
 
-1. Define the five optional D20 puzzle mechanics after the climb/flight playtest; do not duplicate the mandatory traversal verbs.
-2. Specific human security-system concept, operators and boss identities.
-3. Re-baseline playable scope and schedule against 2026-12-04 after the movement playtest; Chloe decides ambition and cuts.
-4. Exact Quaternius pack/version; select after re-baselining so the asset need is bounded.
-5. AI resource material/visual design, intentionally deferred until playable scope is re-baselined (D18); true goal/niche remains open.
-6. The design document's language: PT-BR, English, or both.
+1. Chloe's playtest of climb and flight; then define five optional mechanics around what feels fun and distinct, not the superseded D20 safe-channel story.
+2. Robot-enemy designs, behaviors and the three required boss identities/placement.
+3. Re-baseline playable scope and phase schedule against 2026-12-04 after movement playtest; Chloe decides ambition/cuts.
+4. Exact Quaternius pack/version and asset scope, after re-baselining.
+5. Design document language: PT-BR, English, or both.
 
 ## 9. Risks
 

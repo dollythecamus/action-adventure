@@ -1,10 +1,10 @@
 # Asset candidates and alternatives — decision research
 
-**Status:** D15 chooses Quaternius as the premade base plus procedural visuals. D16 explores arthropod-inspired, segmented, procedural machine bodies; D17 chooses resource gathering/transport as the first observed behavior; D18 defers the material/props until playable scope is re-baselined (D19 has since set the high-level loop emphasis). AI goals/niche remain unresolved. Exact Quaternius pack/version is open. No candidate pack was downloaded or imported. Other libraries are fallback options if exact coverage or fit is insufficient.
+**Status:** D22 sets a mechanics-first action game in a place controlled by robot AI; a human with a brain interface hacks systems, traverses levels and defeats robot enemies. Earlier D16/D17 machine ecology and D3/D4 coexistence ideas are optional subtext only. D15's Quaternius base plus procedural visuals remains a direction, but exact pack/content fit must be judged against playtested mechanics and re-baselined scope. No candidate pack was downloaded or imported.
 
 ## Decision frame
 
-The chosen direction is sci-fi coexistence, with body/wire horror as an occasional motif. The first playable objective is one human interface site; the non-hostile AI species must remain visually distinct from human-built security systems. The assignment also requires visible character animation, spatial VFX and sound, so an environment-only kit is not sufficient by itself.
+The design direction is a mechanics-first action/adventure in a robot-AI-controlled place. Candidate packs should be assessed for usable environments, hacking/puzzle props, robots, animation and sound only after the movement playtest and scope re-baseline. The old coexistence premise and non-hostile AI separation are optional inspiration, not restrictions on asset choice or enemy identity.
 
 The Kenney images show objects beyond room modules.[1][2][14]
 
