@@ -1,11 +1,8 @@
 # Action/Adventure — build plan
 
-Revision 2 · 2026-11-07 · supersedes revision 1. What changed and why: the deadline is known ("mid-December",
-assumed **2026-12-15**); there is **no presentation** — so the oral defence is gone and the graded surface is a
-build, a design document and an itch.io page; code is **written fresh**, nothing copied from `hero-shooter`
-(her Q6); art is imported, not authored, but must not look like programmer art; and theme, art family and the
-five free mechanics are **deferred to the mode-B session on 2026-11-08 10:00**.
-Status: **P0 (scaffold) landed.** No gameplay code. Next phase waits on the mode-B decisions.
+Revision 12 · 2026-11-12 · Chloe authorized one bounded movement-prototype phase: compare climb and sustained flight in a generic-block sandbox, with precise/readable control. This is not whole-project scope or schedule approval. The **2026-12-04** deadline remains hard; all non-movement gameplay beyond this prototype stays behind scope/schedule re-baselining. D20's five optional human-infrastructure puzzle mechanics remain undefined; D19's observation/puzzle-led loop remains the direction. D18's resource-material design stays deferred. D15 chooses Quaternius as the eventual premade base; exact pack and AI goals/niche remain open; see `docs/DECISIONS.md`.
+
+Status: **P0 (scaffold) landed; bounded movement comparison built.** The sandbox scene has a climb wall and flight route. Next: human playtest of both routes and movement feedback; then iterate movement. The wider playable scope/schedule, five optional puzzle mechanics and human-security details remain open.
 
 ## 0. Facts this plan is built on (verified 2026-11-07)
 
@@ -15,10 +12,10 @@ Status: **P0 (scaffold) landed.** No gameplay code. Next phase waits on the mode
 | Build targets possible today: **Linux x86_64, Windows x86_64, Android** | `ls <editor>/Editor/Data/PlaybackEngines/` |
 | Project created from the **URP blank** template, headless, and imported twice | `Logs/import-1.log`, `Logs/import-2.log` → `Exiting batchmode successfully now!`, 0 `error CS` |
 | Packages resolved: URP 17.6.0, Input System 1.19.0, Cinemachine (bundled **6.6.0**, the 3.x API), Timeline 6.6.0, ProBuilder 6.1.2, AI Navigation 2.0.12, uGUI 2.6.0, Test Framework 1.8.0, MCP for Unity v10.0.0, built-in modules | `Packages/packages-lock.json` (43 packages) |
-| **Deadline: mid-December**, no presentation, itch.io page wanted, design document required (hers, 2026-11-07) | her message; exact date unconfirmed — **assumed 2026-12-15, a Tuesday** |
-| Time available: **37 calendar days / 27 weekdays** from 2026-11-07 to that assumption | `date -d 2026-12-15 '+%A'`; weekday count in Python |
+| **Deadline: 2026-12-04 (Friday)** | Chloe's message in chat, 2026-11-10; `date -d 2026-12-04 '+%A'` |
+| Time available: 24 calendar days / 18 weekdays from 2026-11-10 | calendar arithmetic in Python, 2026-11-10 |
 | Art must look like a game, with near-zero asset-authoring time (hers, 2026-11-07) | her message → §5 |
-| Free, licence-clean sources that are rigged **and** animated: **KayKit** (CC0, characters + 161 humanoid animations, FBX/glTF), **Quaternius** (CC0 packs + Universal Animation Library for retargeting), **Mixamo** (free with an Adobe ID, royalty-free for games, no Creative Cloud subscription) | KayKit itch pages (CC0 badge + animation list); Quaternius pack pages via the Free-Game-Dev-Assets catalogue (CC0, verified 2026-10); Adobe Mixamo FAQ |
+| Chosen tone direction | Sci-fi coexistence; body/wire horror as occasional motif | D13, `docs/DECISIONS.md` |
 | Code is **written fresh** — no files copied from `hero-shooter` (hers, 2026-11-07) | answer to Q6 |
 | Free disk on `/home` | `df -h /home` → 46 G free |
 
@@ -98,8 +95,7 @@ Rules that keep it buildable in six weeks and readable afterwards:
 4. **Diegetic-only rule (row 8), enforced mechanically:** no `Screen Space - Overlay` canvas may exist except the
    pause/options screen; the gate is `grep -rn "RenderMode.ScreenSpaceOverlay" Assets` → pause menu only. Health,
    ammo, magic charge and objective text are world-space or on the body.
-5. **One art family, imported not authored.** A single CC0 kit family + a single animation source, converted to
-   URP once. Mixing packs is exactly what makes a low-poly game read as an asset flip.
+5. **Asset workflow:** use generic blocks for early mechanics prototypes, then a Quaternius premade base plus a deliberately small procedural-visual identity layer. Check the exact pack contents, licence, visual coherence and Unity compatibility before import. The dominant procedural visual language and final pack/version remain undecided; keep custom geometry/VFX bounded to the agreed Dec 4 scope.
 
 ## 4. Requirement → system map
 
@@ -116,102 +112,55 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 | 7 | Puzzles open passages / grant items | `PuzzleActuator` + sources; each actuator drives a passage (door, bridge, lift) or an item grant | P3 |
 | 8 | Diegetic + spatial UI only | `DiegeticCanvas`/`SpatialPanel`, health on the body, objective as an in-world marker | P6 |
 | 9 | Characters, UI, scenery animated | Animator controllers on rigged kit characters; tweened diegetic UI; animated props | P7 |
-| 10 | Coherent core loop | `docs/LOOP.md`: explore → puzzle → fight → boss → story beat → new verb/item; tuned via SOs | P2 & ongoing |
+| 10 | Coherent core loop | `docs/LOOP.md`: inspect the human environment/interface → interpret clues and solve access puzzles → handle occasional human-built security encounters → restore the safe observation channel → observe the AI. Investigation/puzzles lead; assignment-required melee/ranged enemy behaviors and three boss fights remain scoped set pieces, not a license to make combat the loop's main emphasis. | P2 & ongoing |
 | 11 | Low poly, above Minecraft level | One CC0 kit family, faceted/PBR-lite materials, no photoreal attempts | P7 |
 | 12 | Lighting, fog, AO, occlusion culling, post, skybox | URP volume profile + baked/mixed lights per zone + Occlusion Culling bake | P9 |
 | 13 | Cinemachine, shaders, particles | CM virtual cameras per context; 2–3 Shader Graph shaders; particle systems | P1/P7 |
 | 14 | Wall run, double jump, prediction jump, impact, dash, grapple on enemies/items/traversal points | `PlayerMotor` states + `GrappleGun` with three target types | P1 |
 | 15 | Diegetic start and save | `DiegeticStart` terminal boots the run; `SaveShrine` writes `SaveSystem` (versioned JSON) | P6 |
 | 16 | Epic endgame | Finale: three-phase final encounter reusing every verb, on a collapsing arena | P8 |
-| 17 | +5 mechanics of choice | Ranked set in §5 — **decided in mode B 2026-11-08**, pinned by P2 | P2–P6 |
-| 18 | Free theme | **Decided in mode B 2026-11-08**; shapes art and level heights only, not the architecture | P0 |
+| 17 | +5 mechanics of choice | Family chosen: five human-infrastructure puzzle mechanics to restore the safe channel (D20); exact mechanics/rules are parked until the movement prototype is playtested, and they must not duplicate the six required traversal verbs | Scope TBD |
+| 18 | Free theme / theme selected by Chloe | Sci-fi coexistence; body/wire horror as occasional motif, not core style | D13; details in §5 |
 
-## 5. Deferred to the mode-B session (2026-11-08 10:00)
+## 5. Mode B decisions — theme, art sourcing, mechanics and loop
 
-Three decisions, all hers. They share one constraint: she does not want session time spent authoring assets, and
-she refuses a programmer-art look. **Theme and art family are therefore one decision, not two** — a theme the
-free kits cannot dress is a theme that costs modelling days.
+The chosen theme direction is human–AI coexistence in science fiction. Chloe's 2026-11-10 exploration seed included dissociation, psychological horror, room-sized computers and body/brain interfaces alongside an autonomous AI-descended species that is non-hostile and operates outside human domains. **Decision D4 (2026-11-10): human–AI coexistence is the story spine**, centered on the species' separate goals and mutual observation; interfaces provide human-side texture. **Decisions D5/D7 (2026-11-10): the player has direct access while remaining embodied, through a brain interface**; full mind upload/dual-state traversal is not implied. **Decision D8 (2026-11-10): the protagonist is a voluntary researcher/observer seeking to understand the AI species' independent goals. Decision D9 (2026-11-10): her first objective is to restore a safe observation channel at one interface site**, without intruding on the AI species. **Decision D10 (2026-11-10): the observation supports humans leaving the species independent and non-competing. Decision D11 (2026-11-10): every character, including the AI species, is presented as a woman. Decision D12 (2026-11-10): the AI species is distributed and non-humanoid, with feminine identities/voices; it must visibly animate as character actions. Decision D13 (2026-11-10): sci-fi coexistence is the tone; body/wire horror is occasional, not core. Decision D15 (2026-11-10): Quaternius is the premade base plus procedural visuals.** D16 explores arthropod-inspired machine bodies and remote-settlement activity. **D17 (2026-11-10)** chooses resource gathering/transport as the first distant observation; **D18 defers the resource's material design until playable scope is re-baselined.** The species' actual goal/niche remains open. The payoff remains a human-side change in understanding/policy rather than an AI rescue, and *Serial Experiments Lain* is an inspiration reference, not a request to copy its story. Exact Quaternius package(s) and production scope remain open; candidate research is in `docs/ASSET_CANDIDATES.md`. Explore broadly, then reduce scope before implementation; avoid adding scope later.
 
-**Theme × art family, coupled options:**
+Asset workflow is partly settled: use generic blocks for early mechanics and Quaternius as the premade base. D16 explores AI machine bodies with procedurally animated stepping legs and chained/segmented, arthropod-inspired forms. D17 selects resource gathering/transport as their first observed behavior, which may hint at an ecological niche. D18 defers choosing the material and its visual design until the playable scope is re-baselined; do not add material-specific props or imply a specific need now. The AI's actual goals/niche remain open, as do the exact Quaternius pack/version and animation/geometry rules. Keep the AI visually distinct from human-built security systems, verify package/licence/Unity fit before import, and bound all custom geometry, VFX and behavior to the 2026-12-04 re-baselined scope. **Decision D6 (2026-11-10):** human-built containment/security systems around interface sites supply combat and bosses; specific mechanisms and identities remain open. **Decision D19 (2026-11-10):** the loop is observation/puzzle-led: inspect environment/interface, interpret clues and solve access puzzles, handle occasional security encounters, then observe the AI. Required melee/ranged enemy behaviors and three bosses remain, with placement and amount to be scoped. **Decision D20 (2026-11-10):** the five optional mechanics will be human-infrastructure puzzle tools for restoring the safe channel; examples include reroute/align/energize/sequence/redirect. Those words are not yet a locked mechanic list. Exact puzzle mechanics are parked until the movement prototype is played and movement can inform route design; do not duplicate the six required traversal verbs.
+## 6. Schedule — full project remains unbaselined
 
-- **A. Stylised dungeon/ruin — KayKit family (CC0).** Rigged characters (adventurers, skeletons), 161 humanoid
-  animations covering locomotion, melee, ranged and hits; dungeon and forest kits in one gradient-atlas style.
-  A ruin that grew over itself, arenas at three depths, wall-run and grapple read naturally on broken masonry.
-  **Recommended:** highest look-per-hour, and the clips for every verb the brief names already exist.
-- **B. Stylised sci-fi/industrial — Quaternius kits (CC0)** + Mixamo for humanoid clips. Closest to what she has
-  built before (the substation level), but the free sci-fi kits are thin on vertical ruin geometry.
-- **C. Buy a pack (Synty POLYGON-class, ~US$25–50).** Best look-per-hour of all; costs money and needs a licence
-  read. Only if A and B both look wrong to her on sight.
+The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. On 2026-11-12 Chloe explicitly authorized a bounded movement-prototype experiment before the full re-baseline: a generic sandbox comparing climb and flight, tuned toward precise/readable control. This authorizes only this movement work. After her playtest, re-baseline remaining scope, cuts and gates against the deadline before starting unrelated gameplay or importing packs.
 
-**The five free mechanics** (ranked by grade-per-hour; each ~0.5 day because it piggybacks a system the brief
-already forces) — she picks or swaps:
+| Status | Work |
+|---|---|
+| Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
+| Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
+| Next | Chloe's playtest and movement feedback; then scope/schedule re-baseline for remaining work |
 
-- **A. Perfect-dodge time-slow** — dodge inside a 0.25 s window → time slows 3× for 1 s. Reuses `PlayerStatus` +
-  `Time.timeScale`. *Recommended.*
-- **B. Charge finisher** — damage dealt fills a meter; at full, executes a low-health enemy with a Cinemachine beat.
-- **C. Dialogue choices that set story flags** — two or three points change a line and which door opens.
-- **D. Lore collectibles → codex at the start terminal** — reuses the diegetic terminal row 15 already needs.
-- **E. Traversal-chain flow meter** — wall-run → double jump → grapple chains score; demonstrates row 10 rather
-  than asserting it.
 
-Cut candidates (never start before P7): stealth with vision cones (~2 d), parry (~1.5 d), rideable creature (~3 d),
-crafting (~3 d), day/night cycle (~1 d, looks good, grades nothing).
+## 7. Cut list — superseded pending re-baseline
 
-**Core loop shape** (row 10) is decided in the same session, because it is what the design document opens with.
-
-## 6. Schedule
-
-Deadline assumed **2026-12-15 (Tue)**; the plan targets **finished 2026-12-12 (Sat)** so the last weekend is
-buffer, not development. One phase per session (`docs/WORKING_RULES.md`). At 2–3 sessions a week this schedule has
-little slack; at 3 a week it has two spare sessions.
-
-| When | Phase | Output | Gate |
-|---|---|---|---|
-| 2026-11-08 10:00 | **Mode B #1** | theme + art family + 5 mechanics + core loop; `DESIGN.md` skeleton; first `DECISIONS.md` entries; first pack downloaded | Her sign-off on each decision; decisions written; pack imported once |
-| Nov 9–11 | **P1 — the movement game** | FP rig + all six verbs in `99_Gym.unity`, Cinemachine FP cam, first shader | She plays 10 min: every verb fires, no clipping, no falling through geometry |
-| Nov 12–15 | **P2 — combat** | Pooled projectiles, three weapon strategies, `Health`, `EnemyBrain` (5 states) + ranged & melee bodies; 5 mechanics pinned | Probe: 200 shots fired, pool count constant; state log shows all 5 states; she kills 10 enemies |
-| Nov 16–18 | **P3 — puzzles** | Actuators + 3 puzzle types, each unlocking a real passage | Each puzzle opens its passage from player input only |
-| Nov 19–21 | **P4 — narrative** | Scene chain, dialogue, tutorial director, first two cutscenes | Boot → tutorial → zone 2 with no console errors; dialogue flags set |
-| Nov 23–27 | **P5 — bosses** | Boss brain + 3 bosses + 3 arenas | Each boss can kill and be killed; each shows ≥2 phases |
-| Nov 28–30 | **P6 — diegetic UI + save** | World-space readouts, start terminal, save shrine | `grep ScreenSpaceOverlay` → pause menu only; save survives a restart |
-| Dec 1–4 | **P7 — art & animation** | Kit characters with animator controllers, animated props/UI, 2–3 shaders, particles | Every character animated; no T-posing; one art family only |
-| Dec 5–7 | **P8 — endgame** | Finale sequence | Final boss reachable and beatable in one run |
-| Dec 8–9 | **P9 — lighting & polish** | Volume profile, fog/AO/skybox, occlusion bake, low-poly pass | Frame budget measured; fog and AO visible in every zone; occlusion bake completes |
-| Dec 10–11 | **P10 — design document + itch page** | `DESIGN.md` finished, cover + ≥3 screenshots, page copy, two uploads | Page live with both builds downloadable; document matches the build |
-| **Dec 12** | **P11 — freeze** | Builds frozen, submission confirmed | Both builds launch from a clean folder; document and page final |
-| Dec 12–15 | buffer | fixes for broken things only | — |
-
-Buffer rule: anything unfinished at the end of its slot moves to §7 that evening — **never forward**.
-
-## 7. Cut list (decided in advance, in this order)
-
-1. Boss 3 becomes the two-phase finale boss (it already has to be the epic one).
-2. Cutscene count drops from ~5 to 3: intro, mid, finale.
-3. Magic weapon becomes a second ranged variant rather than its own damage model.
-4. Occlusion culling baked only on the two largest zones.
-5. One of the three puzzle types.
-6. The 5 free mechanics shrink to 3 that are already half-built (time-slow, finisher, flow meter).
-7. Zone count drops from 6 to 4 — arenas unchanged (bosses are a graded row; zone count is not).
+The previous cut order is not approved for the 2026-12-04 deadline. Reconsider cuts and retained requirements once the core loop and procedural-visual scope are settled; the prior list is preserved in git history.
 
 ## 8. Decisions
 
-**Answered 2026-11-07:** deadline mid-December (assumed 2026-12-15) · no presentation · itch.io page yes ·
-design document required, coherent with theme and decisions · Linux + Windows · code written fresh · art imported
-rather than authored but not programmer art · everything design-taste goes to mode B on 2026-11-08 10:00.
+**Answered 2026-11-10:** deadline **2026-12-04**; premade assets from a popular open library are acceptable after theme/narrative are clearer; generic blocks are acceptable for early mechanics; human–AI coexistence is the story spine; embodied researcher/observer seeks to restore safe observation; human security systems supply combat; all characters are women-presented; the AI species is distributed/non-humanoid with feminine identities/voices; sci-fi coexistence is the tone, with body/wire horror only occasional; Quaternius is the premade base and procedural visuals are wanted; arthropod-inspired procedurally animated AI machine bodies and remote settlements are an exploratory direction; resource gathering/transport is the first observed behavior; core loop is observation/puzzle-led (D19); five optional mechanics are human-infrastructure puzzle tools for restoring the safe channel (D20). Resource material/props and the AI's purpose/ecological niche remain deferred/unresolved.
 
 **Still owed:**
 
-1. The exact deadline date (assumed 2026-12-15 — one line to the professor settles it).
-2. Theme + art family + five mechanics + core loop — mode B #1.
-3. The design document's language: PT-BR, English, or both (it is graded, and the course is pt-BR).
+1. Define the five optional D20 puzzle mechanics after the climb/flight playtest; do not duplicate the mandatory traversal verbs.
+2. Specific human security-system concept, operators and boss identities.
+3. Re-baseline playable scope and schedule against 2026-12-04 after the movement playtest; Chloe decides ambition and cuts.
+4. Exact Quaternius pack/version; select after re-baselining so the asset need is bounded.
+5. AI resource material/visual design, intentionally deferred until playable scope is re-baselined (D18); true goal/niche remains open.
+6. The design document's language: PT-BR, English, or both.
 
 ## 9. Risks
 
 | Risk | Mitigation |
 |---|---|
-| 27 weekdays, 11 phases, three other live projects | one phase per session; ordered cut list; art imported, not authored |
-| Art consistency across packs | one family only (KayKit *or* Quaternius), one animation source, URP conversion once in P1 |
-| Animation workload (row 9) | clips come from the pack (161 humanoid animations) — retarget, don't author; Mixamo only for gaps |
+| Deadline and unbaselined wider scope: 22 calendar days (from 2026-11-12) and 18 assignment requirements; only the bounded movement experiment is approved | Re-baseline remaining scope; do not promise all rows without a feasible plan |
+| **Asset fit / animation workload** | Quaternius is the selected foundation, but exact package contents/Unity fit and procedural-visual effort are unverified; select pack(s), then bound a representative procedural prototype to the re-baselined scope |
 | Three bosses is the largest single block | one `BossBrain` + phase table; arenas in separate scenes |
 | Diegetic-only UI fights every quick HUD decision | mechanical grep gate; readouts designed in P1, not retrofitted |
 | Design document left to the end stops matching the build | `DESIGN.md` is written in each phase's docs step; P10 is a pass over it, not its first draft |

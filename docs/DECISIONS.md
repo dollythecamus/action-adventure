@@ -1,0 +1,266 @@
+# Decisions — action-adventure
+
+Mode B (human pass), **decisions-only**: no build step in this session. 2026-11-10 · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · checkpoint `mode-b/2026-11-10` = `88c6b18ab87853ce0282b3f50366e3556d6151c2` (pre-session tree).
+
+This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled** sections are the agent's interpretation of what the choice changes in the plan.
+
+---
+
+## D1 — Asset sourcing and early prototyping
+
+**Choice.** Once theme and narrative are more settled, search a popular open asset library (Kenny's is an example) for premade assets including 3D, textures and sounds; generic blocks are acceptable for early mechanic prototypes.
+
+**Her rationale (verbatim from chat).** "accepted the option of using premade assets (3d, textures, sounds etc) from some popular open source asset library (something like Kenny's) once the theme and narrative are more set. we should search for those assets when fixing this decision but for a initial phase, it's acceptable to use prototyping generic blocks to test the first mechanics before art"
+
+**Replaces.** The plan's previous coupling of theme to an already-selected KayKit or Quaternius family and importing that family before P1.
+
+**Reconciled.** The premise can lead asset selection rather than being constrained by the packs previously proposed. Initial mechanics may be tested with generic blockout geometry; asset discovery was deferred until the world/narrative became specific enough to judge fit. D15 now selects Quaternius as the premade base plus a procedural visual-identity layer; the exact pack/version, licence verification and import remain pending scope re-baseline.
+
+## D2 — Deadline
+
+**Choice.** Project deadline: 2026-12-04 (Friday).
+
+**Her rationale (verbatim from chat).** "and got a set deadline for it: december 4th"
+
+**Replaces.** The plan's assumed mid-December date of 2026-12-15.
+
+**Reconciled.** The former plan schedule is no longer valid. Scope and gates must be re-baselined before implementation; do not infer that all 18 requirements plus the previous deliverables can fit by the new date.
+
+## D3 — World/story seed (OPEN; exploratory, not locked canon)
+
+**Seed from Chloe (verbatim from chat).** "as just seeds? a dissociation story in sci-fi and psych horror, room size computers with dangling colorful wires tangled around human bodies, uploading human minds to run on computers or connected with a brain interface. i'm getting inspiration from the anime serial experiments lain, ok. crash it with an impersonal robot species of beings that evolved from ai development and lost human control, but with their unnaligned goals, they didn't become hostile to humans but ignoring it and acting outside human domains independently- like not competing for niche resources as both of the social intelligent species on earth, but just isolated and doing their own thing, humans observe their actions but as long as the two species are both isolated and non-competing, remain in harmony. all characters are women prefered to go all out with these ideas but going forward we are better with reducing scoped design than having to create more later-"
+
+**Current reading (agent, to confirm).** Treat these as a broad exploration seed, not a locked premise: psych-horror around dissociation and human/computer interfaces; a self-directed AI-descended species that is autonomous but not an enemy; coexistence through non-overlap rather than conflict. The all-women cast is part of the seed and needs confirmation when we consolidate the premise. The stated workflow preference is to brainstorm generously, then cut scope early and avoid adding scope later. Lain is an inspiration reference, not a request to reproduce its story or characters.
+
+**Reconciled.** This replaces the old dungeon/sci-fi pack-led premise framing with a human/AI world question. Asset search remains deferred until the premise is clearer. The key unresolved design choice is where the player's emotional focus sits: personal identity/body-interface horror, interspecies observation/coexistence, or a deliberate braid; that choice affects narrative focus and feasible scope.
+
+---
+
+## D4 — Main emotional spine
+
+**Choice.** Human–AI coexistence is the story's spine: center the two species' separate goals and mutual observation; use interfaces as the human-side texture.
+
+**Her rationale (selected option text, verbatim).** "Human–AI coexistence as the spine: center the two species' separate goals and mutual observation; use interfaces as the human-side texture. Distinctive social sci-fi, but needs more worldbuilding and may soften the personal horror."
+
+**Replaces.** The open narrative-focus choice in D3; it chooses coexistence over personal dissociation horror as the primary emotional weight.
+
+**Reconciled.** The AI-descended species remains non-hostile and is not automatically an enemy. Keep the body/interface horror as support for the human perspective. Because the assignment still requires melee/ranged enemies and three boss fights, we must choose a separate source for combat and boss encounters rather than making the AI species hostile by default.
+
+---
+
+## D5 — Player's relationship to the species
+
+**Choice.** Give the player unusually direct access to the AI-descended species through a brain interface or an uploaded mind.
+
+**Her rationale (selected option text, verbatim).** "A person with unusually direct access to the AI species (through a brain interface or uploaded mind): puts mutual observation in the foreground, but makes the player/AI boundary and the required combat much harder to keep coherent."
+
+**Replaces.** The open player-viewpoint question from D4; the player is not merely an outside observer.
+
+**Reconciled.** The human–AI coexistence spine gains a direct experiential bridge, making mutual observation playable rather than only something seen at a distance. D7 selects an embodied brain interface, not a mind upload; the combat/boss source remains human-built security systems rather than the AI species.
+
+---
+
+## D6 — Source of combat and bosses
+
+**Choice.** Use human-built containment/security systems around interface sites—drones, defense rigs or other human-made mechanisms—as the enemy/boss source; keep these visually and narratively distinct from the autonomous AI species.
+
+**Her rationale (selected option text, verbatim).** "Human-built containment/security systems around interface sites (Recommended): drones, defense rigs or other human-made mechanisms can supply enemy FSMs and bosses while the AI species stays non-hostile. Fits the computer/body imagery, but we must make these threats visually and narratively distinct from the AI species."
+
+**Replaces.** The open question of what the required melee/ranged enemies and three boss fights would be; the AI-descended species remains non-hostile.
+
+**Reconciled.** The assignment's combat requirements now have a compatible source without turning the coexistence partner into an antagonist. The enemy design must read clearly as human technology, not the AI species. The specific mechanism, operators and boss identities remain open.
+
+---
+
+## D7 — Form of direct access
+
+**Choice.** The player remains embodied and connects to the AI species through a brain interface.
+
+**Her rationale (selected option text, verbatim).** "Brain interface while remaining embodied (Recommended): supports the first-person action/adventure and lets the player observe/communicate across the boundary; less direct identity-loss than a full upload."
+
+**Replaces.** The open D5 question of brain interface vs mind upload vs both; full mind upload and dual-state transitions are not the chosen baseline.
+
+**Reconciled.** First-person movement and human-built security encounters can stay physically grounded while the interface enables observation/communication with the AI species. Dissociation can still appear as the interface distorts perception, but full uploaded-world traversal is not implied. Treat any upload sequence as out of scope unless later explicitly chosen.
+
+---
+
+## D8 — Protagonist's reason for connecting
+
+**Choice.** The player is a voluntary researcher/observer who seeks to understand the AI species' independent goals.
+
+**Her rationale (selected option text, verbatim).** "A voluntary researcher/observer seeking to understand the AI species' independent goals (Recommended): directly supports mutual observation and can respect their separation; needs a concrete playable task so the protagonist does not feel passive."
+
+**Replaces.** The open question of why the embodied protagonist uses the brain interface and what she wants from contact.
+
+**Reconciled.** The protagonist's intent aligns with the premise of non-hostile, independent species and does not assume the AI needs saving or defeating. A specific playable objective is still required; it must make the player act while preserving the AI species' separation and agency.
+
+---
+
+## D9 — First playable objective
+
+**Choice.** Restore a safe observation channel at one interface site; navigate, solve and clear the human-built security systems to observe the AI species without intruding on it.
+
+**Her rationale (selected option text, verbatim).** "Restore a safe observation channel at one interface site (Recommended): the researcher must navigate, solve, and clear human-built security systems to observe the AI species without intruding on it. This connects the plot to playable action while staying geographically contained; the risk is a small objective that needs a meaningful consequence."
+
+**Replaces.** The open question of what makes the researcher active; she now has a geographically contained task tied to traversal, puzzles and the chosen security-system combat source.
+
+**Reconciled.** This sets a strong prototype-sized slice without committing to a whole multi-zone campaign. Observation must remain safe and non-intrusive, consistent with the AI species' autonomy. D10 establishes the consequence as evidence supporting human independence/non-competition; its on-screen staging remains open.
+
+---
+
+## D10 — Consequence of restoring observation
+
+**Choice.** The observation provides evidence that supports humans leaving the AI species independent and non-competing.
+
+**Her rationale (selected option text, verbatim).** "The observation provides evidence that supports humans leaving the AI species independent and non-competing: reinforces the coexistence thesis and is easy to stage in one site; the payoff is quieter than a dramatic revelation."
+
+**Replaces.** The open question of what changes when the safe observation channel is restored.
+
+**Reconciled.** The payoff is a human-side change in understanding/policy, not a demand that the AI species change its goals or rescue humans. Keep the consequence tangible enough to matter in the playable slice even though it is quieter than a twist or battle.
+
+## D11 — Cast presentation
+
+**Choice.** Every character, including the AI species, is presented as a woman.
+
+**Her rationale (selected option text, verbatim).** "Every character, including the AI species, is presented as a woman: most literal reading of 'all characters are women', but it makes the AI species' gender expression a deliberate part of its design."
+
+**Replaces.** The open question of whether the all-women cast was only a seed.
+
+**Reconciled.** Women are the presentation for both human and AI characters. D12 resolves the AI's visible/audible form as distributed, non-humanoid presences with feminine identities/voices; D15 adds a procedural visual-identity layer on a Quaternius base. Exact assets and how that identity is expressed remain open.
+
+---
+
+## D12 — AI species' feminine/non-human presentation
+
+**Choice.** Present the AI species as distributed, non-humanoid presences with feminine identities/voices.
+
+**Her rationale (selected option text, verbatim).** "Distributed, non-humanoid presences with feminine identities/voices (Recommended): preserves their non-human independence and makes them visibly unlike the human-built security enemies; the cost is that character presence must be conveyed through spatial signals, sound and behavior rather than readable humanoid acting."
+
+**Replaces.** The open question of how the AI species is represented as women.
+
+**Reconciled.** Their non-human embodiment and feminine identities/voices are settled; D16 extends this into an exploratory direction of physical, arthropod-inspired machine bodies with procedural articulation and legged motion. Their actions should read as intentional character behavior, not decoration; sound and spatial VFX remain important. Their exact goal/niche is still open.
+
+---
+
+## D13 — Narrative tone and body/wire imagery
+
+**Choice.** Keep science-fiction coexistence as the tone; use body/wire horror imagery as occasional motifs, not as a core style rule.
+
+**Rationale.** The exact selected option text was not preserved in the handoff; no rationale is recorded here.
+
+**Replaces.** The open question of whether psychological horror and room-sized computer/body-wire imagery define the whole tone.
+
+**Reconciled.** The world is not locked to horror aesthetics. D15 sets the asset direction as Quaternius foundation + procedural visual identity; the exact pack/style/technique remain open. Body/wire elements remain optional accents, not a requirement that should drive the asset choice.
+
+## D14 — Keep the asset search open; compare non-pack approaches
+
+**Choice.** Keep Quaternius in consideration, but continue searching for more candidates and explore alternatives to premade asset packs before selecting a source or workflow.
+
+**Her rationale (verbatim from chat).** "quaternius looks interesting that seem more complete with a variety of assets, not just level buildings. but prefer to keep looking for more candidates and an exploration of alternative options to pre-made asset packs"
+
+**Replaces.** The immediate next step of choosing a visual direction from the first shortlist; the shortlist is expanded, not rejected.
+
+**Reconciled.** The requested broader comparison has been completed and recorded in `docs/ASSET_CANDIDATES.md`. D15 supersedes D14's unresolved asset direction: Quaternius is now the premade base, with a procedural-identity layer; other libraries remain fallback options if exact coverage or fit is inadequate.
+
+---
+
+## D15 — Quaternius base with procedural visual identity
+
+**Choice.** Use Quaternius as the premade asset base and add procedural visual identity using VFX/shaders, some procedural geometry and animated visuals.
+
+**Her rationale (verbatim from chat).** "having Quaternius as a solid base. add to that the procedural identity with VFX shaders / some procedural geometry / animated visuals. understand that it adds to scope but procedural visuals are a particular interest that i like to explore."
+
+**Replaces.** The unresolved asset-approach choice from D1/D14; Quaternius becomes the chosen library foundation, while the request to compare alternatives is complete.
+
+**Reconciled.** This chooses a direction, not a specific Quaternius pack/version or detailed art/technical design. D16 gives the procedural-identity layer an exploratory embodiment in articulated arthropod-inspired machine bodies, but exact movement/shape rules remain open. The procedural identity's target, dominant visual language and production budget remain open. The procedural work knowingly adds scope and must be bounded against the 2026-12-04 deadline before implementation. Do not download/import a pack until the scope is re-baselined.
+
+---
+
+## D16 — Procedurally animated machine bodies and distant ecology
+
+**Current direction (exploratory, not final canon).** Give the AI species physical, non-humanoid machine bodies with procedurally animated stepping legs and chained/segmented joints, taking form inspiration from arthropods such as centipedes. They move through natural environments, interact with each other, avoid human settlements and build their own settlements in places humans cannot access or do not interfere with. Their goals and ecological niche are intentionally still unresolved; they may remain unclear from distant observation.
+
+**Her wording (verbatim from chat).** "AI machine bodies animated procedurally. stepping legs, chained segmented jointed body like centipedes. getting form inspiration with arthopod body shapes. the machines act in the natural environment and interacting with each other, avoiding human settlements, creating their own settlements in places innaccessible or not interfered by humans. unclear goals from distant observation - im still thinking about what is their goal and niche, really"
+
+**Replaces / extends.** Extends D12's abstract distributed non-humanoid presentation with embodied machine creatures and observable behavior, while keeping their non-hostile independence and feminine identities/voices. It refines D15's procedural-identity direction; it does not set rig design, exact anatomy, or a gameplay encounter.
+
+**Reconciled.** Their apparent ecology can be witnessed without requiring the player to enter their settlements or define their purpose yet. D17 selects resource gathering/transport as a first observable behavior, but leaves the material and reason unresolved. Procedural animation can communicate character actions and cooperation for the assignment, while the species remains distinct from human-built security threats. The goal/niche is a design question, not a gap to fill by invention; keep all asset and behavior work inside the Dec 4 re-baselined scope.
+
+---
+
+## D17 — First distant observation: resource gathering or transport
+
+**Choice.** The AI machines are first observed gathering resources or transporting materials; it is a clue toward their niche, not an explanation of their goal.
+
+**Her rationale (selected option text, verbatim).** "Resource gathering or transport: offers clues toward an ecological niche, but starts implying what they need and adds resource props/behavior."
+
+**Replaces.** The open question of what the player first sees of the species' behavior from afar.
+
+**Reconciled.** This accepts the storytelling implication and the added prop/behavior work while keeping the resource itself, purpose and ecological niche unresolved. D18 explicitly defers the material's visual design until the core loop and playable scope are clearer. Do not add a specific material as if it were chosen; bound any later props/behavior to the re-baselined 2026-12-04 scope.
+
+---
+
+## D18 — Defer resource-material design until scope is clearer
+
+**Choice.** Keep resource gathering/transport as the observed behavior, but postpone choosing and designing the material until the core loop and playable scope are clearer.
+
+**Her rationale (selected option text, verbatim).** "Leave the material design for later, after the core loop/scope are clearer; keep only resource-gathering as a behavior decision for now."
+
+**Replaces.** The immediate open question of what the resource is and how recognizable it should be.
+
+**Reconciled.** For now, record only the behavior. Do not author or import resource-specific props or assign ecological meaning; revisit the material when the core loop and deadline scope can price that addition. The species' true goal/niche remains open.
+
+---
+
+## D19 — Observation/puzzle-led core-loop emphasis
+
+**Choice.** Center the core loop on inspecting the environment and interface, interpreting clues and solving access puzzles, handling occasional human-built security encounters, then observing the AI machines.
+
+**Her rationale (selected option text, verbatim).** "Observation/puzzle-led: inspect the environment and interface → interpret clues/solve access puzzles → handle occasional security encounters → observe the machines. Strongest coexistence focus, but combat still needs enough weight for the assignment."
+
+**Replaces.** The unresolved core-loop emphasis and the earlier unapproved explore → puzzle → fight → boss → story beat → new verb/item sequence in the plan.
+
+**Reconciled.** The experience's center of gravity is investigation and puzzle-solving, not combat. The assignment's melee/ranged enemy behaviors and three boss fights remain requirements; their amount/placement must be scoped and re-baselined rather than removed or allowed to take over the loop. Resource materials/props remain deferred under D18.
+
+---
+
+## D20 — Environmental puzzle toolkit for the five optional mechanics
+
+**Choice.** The five optional mechanics collectively manipulate human infrastructure to restore the safe observation channel; the selected option named reroute, align, energize, sequence and redirect as illustrative verbs.
+
+**Her rationale (selected option text, verbatim).** "Environmental puzzle toolkit: five verbs manipulate human infrastructure—reroute, align, energize, sequence, or redirect systems to restore the safe channel. Tactile and puzzle-rich, but creates more puzzle content and interaction logic to build."
+
+**Replaces.** The open question of what broad role the five optional mechanics should serve. This does not yet lock the exact five mechanics or their individual rules; the listed verbs remain examples until separately confirmed.
+
+**Reconciled.** The optional mechanics support the D19 investigation/puzzle-led loop and act on human-built systems, not the AI species. The six mandatory traversal verbs and required melee/ranged/magic categories remain separate. The added interaction/puzzle-authoring cost must be addressed in the playable-scope re-baseline. D21 later authorized a bounded climb/flight movement prototype only; D20's puzzle-mechanic implementation remains parked.
+
+---
+
+## D21 — Movement prototype starts with climb and flight
+
+**Choice.** Start developing movement in a sandbox rather than defining the five optional puzzle mechanics first. Build a small climb-versus-flight comparison and prioritize precise, readable control.
+
+**Her wording (verbatim, 2026-11-12).** "don't need exact mechanics definitions. i'd rather we just start developing now and figure it out along the way. start by movement mechanics, and a sandbox scene. offload this\nabstractly, my ideas is the puzzle focused levels will involve fancy movement mechanics. something like a climb or flight to reach somewhere far. take this seed and let's start developing"
+
+**Follow-up choices.** "Build a small test of both, then compare"; "Precise, readable control for solving routes."
+
+**Scope.** This explicitly authorizes a bounded movement prototype (first-person controller plus climb/flight sandbox). It does not approve the previous whole-project scope or schedule, nor implementation of unrelated gameplay before that is re-baselined. The prototype uses provisional serialized movement values to test the chosen control direction; their feel remains unvalidated until Chloe plays it.
+
+---
+
+## Left mechanical (agent's call, not asked)
+
+- Date interpretation is 2026-12-04 because the live project is active in 2026 and the stated deadline is December 4; `date` confirms Friday.
+- Generic blocks are treated as prototype-only, not as final art, because Chloe explicitly allowed them to test early mechanics before art.
+
+## Still open (not decided here)
+
+1. **Exact five optional mechanics and their individual rules** — parked until Chloe playtests the climb/flight prototype; keep them as human-infrastructure puzzle verbs under D20, supporting D19 without duplicating required traversal verbs.
+2. **Specific security-system concept, operators and boss identities** — Chloe decides, keeping them distinct from the AI species.
+3. **Reduced playable scope and schedule** — Chloe decides ambition and cuts after the movement playtest; this still gates unrelated gameplay.
+4. **Exact Quaternius pack/version and AI material design** — evaluate against the re-baselined scope; material/props intentionally deferred until then.
+5. **Design document language** — Chloe decides before the document is finalized.
+
+## Taste debt
+
+- 2026-11-06 · P0 scaffold (mode A) · working slug `action-adventure` · decision needed: project title after theme.

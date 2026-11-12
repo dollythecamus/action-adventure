@@ -1,29 +1,20 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-07 00:40 (-03) · session `20261106_204821_4957cccd` (default profile)
+Updated: 2026-11-12 09:56 (-03) · session `local-8da597a43bdddcaf529fe73f9857e11c3dc16102114a011f6fa4f2af29cb9dc3` (default profile)
 
-**Status:** P0 scaffold complete and committed (`fbc2333`, plus the two docs commits). Unity 6000.6.3f1 URP
-project imports clean (**0 `error CS`**, `Logs/import-1.log`, `import-2.log`), folder tree in place. **No
-gameplay code exists.** Plan revision 2 is calendar-bound: deadline **mid-December, assumed 2026-12-15 (Tue)**,
-no presentation, graded surface = build + design document + itch.io page. Working-method trial in force
-(`docs/WORKING_RULES.md` rev 1); no project execution until she calls a mode.
+**Status:** P0 scaffold complete and committed (`fbc2333`, plus the two docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded, first-person movement comparison prototype (climbing + flight) is now built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe has not yet playtested its feel. Deadline is **2026-12-04 (Friday)**. The whole-project scope/schedule remains unbaselined; Chloe's 2026-11-12 authorization covers this movement sandbox only. Working-method trial remains in force (`docs/WORKING_RULES.md` rev 1); session mode is Offloading.
 
-**Next action:** reschedule **Mode B #1** — the slot booked for 2026-11-08 10:00 passed without the session
-running (checked 2026-11-08 21:08). Agenda is ready and unchanged: `docs/MODE_B_2026-11-08.md`. Nothing in the
-project moves before it.
+**Next action:** Chloe tries both sandbox routes and reports feel/clarity; then continue movement iteration. Puzzle mechanics, security details and broader scope/schedule remain open.
 
-Stage list (from `docs/PLAN.md` §6):
-P0 scaffold — **done** · Mode B #1 — next · P1 movement gym — remaining · P2 combat — remaining ·
-P3 puzzles — remaining · P4 narrative — remaining · P5 bosses — remaining · P6 diegetic UI + save — remaining ·
-P7 art & animation — remaining · P8 endgame — remaining · P9 lighting & polish — remaining ·
-P10 design document + itch page — remaining · P11 freeze & submit — remaining.
+Phase list: P0 scaffold — **done** · Integration + Mode B premise, characters, objective, threat source and tone — **decided** · asset research — **done** · Quaternius base + procedural identity — **chosen** · D16 arthropod-inspired bodies/remote-settlement activity — **exploratory direction** · D17 resource gathering/transport as first observation — **chosen** · D18 material design deferred until playable scope — **decided** · D19 observation/puzzle-led core-loop emphasis — **decided** · D20 environmental puzzle family for five optional mechanics — **decided** · bounded movement sandbox (climb + flight) — **built, awaiting playtest** · continued movement iteration — **next** · five optional puzzle mechanics, security details and full scope/schedule — **remaining**.
 
 ## Key dates
 
 | Date | Weekday | What | Who set it |
 |---|---|---|---|
-| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop. **Slot passed without the session running** (checked 2026-11-08 21:08); needs a new time | hers, 2026-11-07 |
-| ~2026-12-15 | Tuesday | **Deadline — "mid December", exact date unconfirmed** | course brief; the date is an assumption until she confirms |
+| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop. Slot passed without the session running; superseded by this session | hers, 2026-11-07 |
+| 2026-12-04 | Friday | **Project deadline** | Chloe, 2026-11-10 |
+| ~2026-12-15 | Tuesday | **Superseded deadline assumption** — prior "mid December" interpretation | agent, 2026-11-07; superseded 2026-11-10 by Dec 4 |
 
 ## Requirements log
 
@@ -43,6 +34,7 @@ P10 design document + itch page — remaining · P11 freeze & submit — remaini
 
 ## Decisions
 
+- 2026-11-10 — **Premade open-library assets are accepted after theme/narrative are more settled**; early mechanic tests may use generic block prototypes. Search for suitable 3D, texture, and sound assets only after the setting/narrative direction is clearer. Chloe's choice; replaces the plan's forced coupling of theme to a preselected KayKit/Quaternius family and importing that pack before P1.
 - 2026-11-06 — Project is a **new repo** at `/home/chloe/projects/action-adventure`, not a branch or a
   folder of `hero-shooter`. Working slug `action-adventure`; renameable until the first push, after the theme
   is chosen.
@@ -80,13 +72,53 @@ P10 design document + itch page — remaining · P11 freeze & submit — remaini
   (`two-mode-work`) so other sessions load them. Written with the per-project adoption rule and a bootstrap
   template; the local `docs/WORKING_RULES.md` stays the project's own copy, not a mirror.
   Same check: the **mode B #1 slot (2026-11-08 10:00) passed without the session running** — no decision
-  recorded, no `mode-b/2026-11-08` tag, tree clean. It needs a new time.
+  recorded, no `mode-b/2026-11-08` tag, tree clean. Superseded by the current session.
+- **2026-11-10 20:57** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe set the project deadline to **December 4** (recorded as 2026-12-04, Friday). Accepted production direction: once theme and narrative are more settled, source premade 3D/textures/sounds from a popular open asset library (Kenny's is an example); early mechanic prototypes may use generic blocks. This replaces the plan's assumption that a particular KayKit or Quaternius family must be coupled to the theme and imported before movement prototyping. No library is chosen yet; browse only after the world premise is clearer.
+- **2026-11-10 21:17** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe offered a **tentative world/story seed, not yet canon**: dissociation in sci-fi/psychological horror; room-sized computers and colorful wires connected to human bodies; mind uploads/brain interfaces; *Serial Experiments Lain* as inspiration; and an autonomous, impersonal AI-descended species that is not hostile and remains separate from humans. She also proposed all characters being women. Working-process preference: explore the ideas broadly, then reduce playable scope early rather than adding more later. See D3 in `docs/DECISIONS.md`; emotional focus and which parts become canon remain open.
+
+- **2026-11-10 21:19** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose **human–AI coexistence as the story spine** (see D4 in `docs/DECISIONS.md`): the species' separate goals and mutual observation are central; interfaces provide the human-side texture. The AI species remains non-hostile by default. The initial fit problem with required combat/bosses was resolved by D6 below; the AI species is not assumed hostile.
+
+- **2026-11-10 21:25** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose a player with **unusually direct access to the AI species**, through brain interface or uploaded mind (exact mechanism later resolved by D7). This replaces the outside-observer viewpoint proposal, makes coexistence playable at close range, and sharpens the encounter-source question; D6 chose human-built security systems rather than making the non-hostile AI species the enemies by assumption.
+
+- **2026-11-10 21:28** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose **human-built containment/security systems around interface sites** (drones, defense rigs or similar human mechanisms) as the source of combat and bosses, explicitly keeping them distinct from the non-hostile AI species. This resolves the assignment/fiction conflict without turning the coexistence partner into an enemy; detailed systems and boss identities remain open (D6).
+
+- **2026-11-10 21:30** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose an **embodied brain-interface player**, rather than a full mind upload or dual-state world (D7). This keeps first-person movement grounded while enabling observation/communication across the human–AI boundary; full uploaded-world traversal is not assumed.
+
+- **2026-11-10 21:33** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose a **voluntary researcher/observer seeking to understand the AI species' independent goals** (D8). This motivates direct access without presuming hostility. The concrete playable task was then open; **superseded by D9**.
+
+- **2026-11-10 21:35** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose the first playable objective: **restore a safe observation channel at one interface site** by navigating, solving and clearing human-built security systems without intruding on the AI species (D9). This gives a bounded playable slice; its meaningful consequence was open, then **resolved by D10**.
+
+- **2026-11-10 21:38** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe decided the observation outcome supports humans leaving the AI species **independent and non-competing** (D10), and decided **every character, including the AI species, is presented as a woman** (D11). The species' form/voice/avatar design remains open and must reflect that presentation without erasing their non-human nature.
+
+- **2026-11-10 21:41** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose the AI species' presentation as **distributed, non-humanoid presences with feminine identities/voices** (D12). This preserves non-human independence and separates them from human security machines. Their signals/behavior must still visibly read as animated characters for the assignment; sound and spatial VFX matter.
+
+- **2026-11-10 21:46** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe decided **sci-fi coexistence is the tone; body/wire horror is an occasional motif, not a core style rule** (D13). The premise is now clear enough to start researching licensed/open asset candidates; final style/pack remains Chloe's decision after visual review.
+
+- **2026-11-10 21:51** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · broad, source-verified comparison of Kenney, Quaternius and Poly Haven candidates is documented in `docs/ASSET_CANDIDATES.md`, with publisher preview images and checked licence/coverage details. No pack was downloaded/imported or chosen; Chloe owns the visual-direction choice after reviewing the previews. That immediate visual-choice next action was superseded at 22:16 by D14's request to expand the search and compare non-pack approaches.
+
+- **2026-11-10 22:16** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe's choice: keep Quaternius interesting but continue searching and compare alternatives to premade asset packs (D14). The expanded comparison, including more pack families and pack/hybrid/custom/procedural approaches, is documented in `docs/ASSET_CANDIDATES.md`. No pack or workflow selected; no candidate imported.
+
+- **2026-11-10 22:26** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose Quaternius as the solid premade base plus procedural identity—VFX/shaders, some procedural geometry, animated visuals—and acknowledged the added scope while saying procedural visuals are a particular interest. Recorded as D15; exact pack and procedural visual choices remain open; no downloads/imports.
+
+- **2026-11-10 23:02** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe gave an exploratory direction for AI embodiment: procedurally animated, arthropod-inspired machine bodies with stepping legs/segmented joints; they interact in nature, avoid human settlements and form remote ones. Their purpose/niche remains unclear to her from distant observation (D16). Recorded as exploratory, not fixed canon; no implementation.
+
+- **2026-11-10 23:07** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe selected resource gathering/transport as the AI's first behavior observed from a distance, accepting that it hints at a niche and adds resource props/behavior (D17). D18 defers the actual material/props until the core loop and scope are clearer; purpose/niche remain unresolved.
+
+- **2026-11-10 23:17** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose to defer material design until core loop/scope are clearer, keeping only resource gathering as a behavior decision (D18).
+
+- **2026-11-10 23:24** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe chose an observation/puzzle-led core-loop emphasis: inspect environment/interface, interpret clues/solve access puzzles, handle occasional security encounters, then observe the machines. Required enemy/boss content remains but must not make combat the loop's center (D19).
+
+## 2026-11-12 requirement and verification
+
+- **2026-11-12 09:51** · session `local-8da597a43bdddcaf529fe73f9857e11c3dc16102114a011f6fa4f2af29cb9dc3` · Chloe switched this project session from Integration to Offloading and authorized a bounded movement prototype now instead of waiting to specify the five puzzle mechanics. Her choices: compare climb and flight in a sandbox; prioritize precise/readable control. This is a scoped exception, not full scope/schedule approval. See D21 and `docs/features/movement-sandbox.md`.
 
 ## Open questions (hers)
 
-1. **Exact deadline date** — "sometime mid December"; plan assumes 2026-12-15.
-2. **Mode B #1** (2026-11-08 10:00): theme + art family, five mechanics, core loop.
-3. **Design document language** — PT-BR, English, or both.
+1. **Five optional puzzle mechanics** — intentionally parked while Chloe tries the climb/flight prototype; when resumed, define them under D20 to support D19 without duplicating required traversal verbs.
+2. **Specific security-system concept, operators and boss identities** — Chloe decides, keeping them distinct from the AI species.
+3. **Reduced playable scope and schedule** — Chloe decides ambition and cuts, after the movement sandbox is playtested.
+4. **Exact Quaternius pack/version and AI material design** — evaluate against the future playable scope; resource material/props remain deferred until then.
+5. **Design document language** — Chloe decides before the document is finalized.
 
 ## Evidence
 
@@ -96,16 +128,25 @@ P10 design document + itch page — remaining · P11 freeze & submit — remaini
 - `Assets/_Project/**` folder tree exists; `Assets/Settings/` holds the template's URP PC/Mobile assets and
   volume profile.
 
-## Nothing blocked, nothing shared
+## Scope/schedule re-baseline is pending
 
-Single-author repo (Chloe). No second workstream, so the ledger stays tracked in `docs/`.
+The complete 2026-12-04 playable scope and phase schedule are still unbaselined. Chloe explicitly authorized one bounded movement-prototype exception on 2026-11-12: a generic first-person sandbox comparing climb and flight. Do not treat this exception as permission to implement unrelated gameplay or claim the full schedule is feasible. Quaternius is chosen as the base, but exact package contents/import are unverified. D16's arthropod-inspired procedural embodiment/remote-settlement activity remains exploratory; D17 selects resource gathering/transport as the first observed behavior, while D18 defers material/props. The AI's goals/niche remain open. D19 sets an observation/puzzle-led core loop; D20 selects human-infrastructure puzzle mechanics as the five-mechanic family, but exact mechanics and security details are still open. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked).
+
+## Nothing shared
+
+Single-author repo (Chloe); the ledger stays tracked in `docs/`.
 
 ## Taste debt
 
 | Date | Defaulted in | Value taken | Decision it needs |
 |---|---|---|---|
 | 2026-11-06 | P0 scaffold (mode A) | Working slug `action-adventure`; project name not chosen | Theme + game title (PLAN §8 Q2) |
+| 2026-11-12 | Movement sandbox | Provisional values: walk 5 m/s, ground acceleration 24 m/s², jump height 1.4 m, gravity −22 m/s², mouse sensitivity 0.08, climb speed 3.2 m/s, wall reach 1.05 m, flight speed 6 m/s, flight acceleration 18 m/s² | Chloe playtests and retunes movement feel |
 
 ## Issues
 
 _none raised yet._
+
+## Last verified
+
+2026-11-12 — Unity 6000.6.3f1 open Editor compiled the new scripts and built/saved `Assets/_Project/Scenes/99_MovementSandbox.unity`. MCP reported the scene active and clean with one player movement controller; Play mode reported a grounded player at (-7.00, 0.05, 0.00), and the Game view showed the two traversal routes and readable control sign. C# compile errors: 0; play-mode C# exceptions: 0. Flight-toggle probe: injected F edge reached controller Update and set `FlightEnabled=True`. Movement-route feel and actual human play remain unverified. Unity's `GPUResidentDrawer` unsupported-platform warning is present. Unrelated changes to ProBuilder settings, quality settings and `notes.md` remain untouched.
