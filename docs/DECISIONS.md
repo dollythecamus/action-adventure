@@ -260,6 +260,20 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 ---
 
+## D23 — Two new cross-class requirements: level design + 3D animation, and the prioritization rule
+
+**Two new assignments use this project as the final product.** The initial 18-row brief came from the **programming class**; two more assignments come from separate classes and must land in the same deliverable:
+
+**a) Level design.** A design document arguing for a level, with blueprints. Deliverable: `docs/LEVEL_DESIGN.md` (or equivalent) plus blueprint imagery. This is a standalone graded artifact — it needs to be readable as a design argument, not only as engine data.
+
+**b) 3D animation.** 3 enemy characters in 3D, 1 of them a boss, with 8 animated actions distributed across the three (the exact per-character split is open; must add up to 8 distinct animated actions total). All characters are enemies (not neutral NPCs), and at least one is a boss-tier character.
+
+**Prioritization rule (hers, verbatim intent).** "Recommended and not diminishing to the result: to make other parts of the game (like the 2 other bosses in requirements) less polished / focused. Really prioritize the delivery of those specific requirements." Interpretation: the programming-class brief still requires three bosses total, but only the boss that counts toward the animation-class requirement gets full polish. The other two programming-class bosses should be built to satisfy the requirement with deliberately lower polish/scope so time concentrates on the animation-class characters and the level-design document.
+
+**Reconciled.** The programming-class three-boss requirement is unchanged, but the *distribution of polish* is now asymmetric: one boss serves double duty (programming + animation class) and gets the bulk of the character/animation work; the remaining two programming-class bosses are satisfied with minimum viable design and simpler animations/AI. The level-design document is a graded artifact independent of whatever level is actually built in-engine — treat it as a first-class deliverable with its own schedule slot. The open question is which of the three programming-class bosses becomes the animation-class boss; that decision shapes enemy design, arena placement and the blueprint content.
+
+---
+
 ## Left mechanical (agent's call, not asked)
 
 - Date interpretation is 2026-12-04 because the live project is active in 2026 and the stated deadline is December 4; `date` confirms Friday.
@@ -268,10 +282,12 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 ## Still open (not decided here)
 
 1. **Five optional mechanics** — parked until Chloe playtests climb/flight; then choose for fun and mechanical identity, using D20's former examples only if they help.
-2. **Robot-enemy designs/behaviors and the three boss identities/placement** — fit the robot-AI setting; details remain Chloe's design choices.
+2. **Robot-enemy designs/behaviors and the three boss identities/placement** — fit the robot-AI setting; details remain Chloe's design choices. One of the three bosses becomes the animation-class showcase boss (D23); choosing which one shapes enemy design and arena placement.
 3. **Reduced playable scope and schedule** — Chloe decides ambition/cuts after the movement playtest; whole-project work remains gated.
 4. **Exact Quaternius pack/version and asset scope** — select after mechanics and scope are clear.
 5. **Design document language** — Chloe decides before the document is finalized.
+6. **Level-design class deliverable** — which level to argue for; blueprint format; language. Awaiting the class rubric/brief if there is one beyond Chloe's description.
+7. **3D-animation class deliverable** — per-character split of the 8 animated actions across the 3 characters; which programming-class boss is the animation-class boss; whether the 2 non-boss characters are regular enemies or something else.
 
 ## Taste debt
 

@@ -104,10 +104,10 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 | 3 | Playable tutorial | `TutorialDirector` + `TutorialStep` assets, gated on doing the verb, not on reading it | P4 |
 | 4 | FP camera, melee/ranged/magic | `FirstPersonRig` (Cinemachine) + `WeaponBase` with three strategies | P1/P2 |
 | 5 | Ranged/Melee enemies, FSM ×5 states | `EnemyBrain` + `StateMachine`: Search, Chase, Attack, Flee, Return; attack strategy per body type | P2 |
-| 6 | Three boss fights, arenas on the map | `BossBrain` + `BossDefinition` phase table, 3 prefabs, 3 arena scenes at different heights | P5 |
+| 6 | Three boss fights, arenas on the map | `BossBrain` + `BossDefinition` phase table, 3 prefabs, 3 arena scenes at different heights. **D23 polish split**: one boss is the animation-class showcase (full polish); the other two are minimum-viable to satisfy the programming-class requirement | P5 |
 | 7 | Puzzles open passages / grant items | `PuzzleActuator` + sources; each actuator drives a passage (door, bridge, lift) or an item grant | P3 |
 | 8 | Diegetic + spatial UI only | `DiegeticCanvas`/`SpatialPanel`, health on the body, objective as an in-world marker | P6 |
-| 9 | Characters, UI, scenery animated | Animator controllers on rigged kit characters; tweened diegetic UI; animated props | P7 |
+| 9 | Characters, UI, scenery animated | Animator controllers on rigged kit characters; tweened diegetic UI; animated props. **D23**: the 3 animation-class enemies (1 boss + 2 non-boss) carry the bulk of this requirement's character-animation weight, with 8 distinct animated actions distributed across them | P7 |
 | 10 | Coherent core loop | `docs/LOOP.md`: mechanics-first action—move through levels, hack environmental systems via the brain interface, and defeat robot enemies. Exact cadence/reward structure should emerge from movement and gameplay tests; narrative is lean context, not the loop's constraint. Three boss fights remain assignment requirements, identities/scope still open. | P2 & ongoing |
 | 11 | Low poly, above Minecraft level | One CC0 kit family, faceted/PBR-lite materials, no photoreal attempts | P7 |
 | 12 | Lighting, fog, AO, occlusion culling, post, skybox | URP volume profile + baked/mixed lights per zone + Occlusion Culling bake | P9 |
@@ -117,6 +117,8 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 | 16 | Epic endgame | Finale: three-phase final encounter reusing every verb, on a collapsing arena | P8 |
 | 17 | +5 mechanics of choice | Define five mechanics for fun, distinctive movement/hacking/action play; exact choices follow playtesting. D20's old safe-channel examples are optional inspirations only (D22) | Scope TBD |
 | 18 | Free theme / theme selected by Chloe | Robot-AI-controlled place; embodied human uses a brain interface to hack, traverse and defeat robot enemies; keep narrative lean and mechanics central (D22) | D22 |
+| **19** | **Level design document + blueprints (level design class, D23)** | `docs/LEVEL_DESIGN.md` (or equivalent): a standalone design argument with blueprint imagery. Separate graded artifact | Docs |
+| **20** | **3D animation — 3 enemies, 1 boss, 8 animated actions (3D animation class, D23)** | 3 rigged+animated enemy characters; 1 is the animation-class boss (full polish); 2 non-boss enemies; 8 distinct animated actions distributed across the three. Separate graded artifact | P7 / animation |
 
 ## 5. Mode B decisions — theme, art sourcing, mechanics and loop
 
@@ -140,15 +142,17 @@ The previous cut order is not approved for the 2026-12-04 deadline. Reconsider c
 
 ## 8. Decisions
 
-**Answered 2026-11-12:** D22's mechanics-first direction: a robot-AI-controlled place; a human with an embodied brain interface hacks environmental systems, traverses levels and defeats robot enemies; fun mechanics are primary and narrative stays lean. Prior coexistence/research/observation details are optional subtext, not required worldbuilding or gameplay constraints. The bounded climb/flight movement sandbox remains the only approved prototype; the hard deadline is **2026-12-04**. Quaternius remains the selected eventual asset base; exact pack/version and scope are open.
+**Answered 2026-11-12:** D22's mechanics-first direction: a robot-AI-controlled place; a human with an embodied brain interface hacks environmental systems, traverses levels and defeats robot enemies; fun mechanics are primary and narrative stays lean. Prior coexistence/research/observation details are optional subtext, not required worldbuilding or gameplay constraints. The bounded climb/flight movement sandbox remains the only approved prototype; the hard deadline is **2026-12-04**. Quaternius remains the selected eventual asset base; exact pack/version and scope are open. **D23 (2026-11-12): two additional cross-class requirements (level design document + blueprints; 3D animation — 3 enemies, 1 boss, 8 actions total) are recorded. Prioritization rule: polish concentrates on the animation-class characters (especially the boss among them) and the level-design document; the other 2 programming-class bosses are deliberately lower-polish to protect delivery.**
 
 **Still owed:**
 
 1. Chloe's playtest of climb and flight; then define five optional mechanics around what feels fun and distinct, not the superseded D20 safe-channel story.
-2. Robot-enemy designs, behaviors and the three required boss identities/placement.
-3. Re-baseline playable scope and phase schedule against 2026-12-04 after movement playtest; Chloe decides ambition/cuts.
+2. Robot-enemy designs, behaviors and the three required boss identities/placement — now also shaped by D23: one of the three bosses becomes the animation-class showcase and should be chosen with this in mind.
+3. Re-baseline playable scope and phase schedule against 2026-12-04 after movement playtest; Chloe decides ambition/cuts. D23's prioritization rule is part of that re-baseline.
 4. Exact Quaternius pack/version and asset scope, after re-baselining.
 5. Design document language: PT-BR, English, or both.
+6. Level-design assignment: which level to argue for, what blueprint format, and deliverable language (ties into Q5 and the level-design class rubric — rubric not yet provided).
+7. 3D-animation assignment: per-character split of the 8 animated actions, and which of the three programming-class bosses is the animation-class boss (ties into Q2).
 
 ## 9. Risks
 
@@ -157,6 +161,7 @@ The previous cut order is not approved for the 2026-12-04 deadline. Reconsider c
 | Deadline and unbaselined wider scope: 22 calendar days (from 2026-11-12) and 18 assignment requirements; only the bounded movement experiment is approved | Re-baseline remaining scope; do not promise all rows without a feasible plan |
 | **Asset fit / animation workload** | Quaternius is the selected foundation, but exact package contents/Unity fit and procedural-visual effort are unverified; select pack(s), then bound a representative procedural prototype to the re-baselined scope |
 | Three bosses is the largest single block | one `BossBrain` + phase table; arenas in separate scenes |
+| **Cross-class scope: 3 assignments, 1 deadline (D23)** | Polish split: animation-class boss gets full work; other 2 programming-class bosses are minimum-viable; level-design document is a standalone artifact. Re-baseline the schedule against this asymmetric load |
 | Diegetic-only UI fights every quick HUD decision | mechanical grep gate; readouts designed in P1, not retrofitted |
 | Design document left to the end stops matching the build | `DESIGN.md` is written in each phase's docs step; P10 is a pass over it, not its first draft |
 | itch.io page ships builds that do not run on another machine | P11 gate launches both builds from a clean folder |
