@@ -149,6 +149,17 @@ Single-author repo (Chloe); the ledger stays tracked in `docs/`.
 
 _none raised yet._
 
+## 2026-11-13 12:5x — remote created, D23 docs committed
+
+- `github.com/dollythecamus/action-adventure` created **private** (coursework default; make it public with
+  `gh repo edit dollythecamus/action-adventure --visibility public`), `origin` set, `main` pushed:
+  `c7fad4f` = `git ls-remote origin main`, 124 tracked files, 2 LFS objects uploaded. **Before today this repo
+  had no remote at all — it had no backup.**
+- Committed the pending D23 docs block (`docs/DECISIONS.md`, `docs/PLAN.md`, `docs/PROJECT_LEDGER.md`) as
+  `c7fad4f` so the remote carries the current three-class scope. `notes.md` and the two `ProjectSettings`
+  edits are hers and were left uncommitted and untouched.
+- No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
+
 ## Last verified
 
 2026-11-12 21:1x (-03) — nightly review, read-only. The D23 block above is real: `docs/DECISIONS.md`
