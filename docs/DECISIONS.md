@@ -279,6 +279,22 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 - Date interpretation is 2026-12-04 because the live project is active in 2026 and the stated deadline is December 4; `date` confirms Friday.
 - Generic blocks are treated as prototype-only, not as final art, because Chloe explicitly allowed them to test early mechanics before art.
 
+## D24 — After the first playtest: climb must top out, flight becomes a directional dash
+
+**Her verdict (verbatim, 2026-11-13).** "i played the sandbox. feels awkward and bad. climbing doesn't let the player actually go over and on top of the wall, and flying is not meant to be a freefly without limits. we can have a quick dash flight that goes in any direction so the player can propell themselves up. i'm still thinking what the movement is going to be set as."
+
+**Choice.** Climb gains a **mantle** so it ends standing on the ledge. The free-fly toggle is **removed** and replaced by a **bounded directional dash**: a short burst along the look direction that can be aimed up to gain height, with one dash per airtime and a cooldown, after which gravity owns the player again. `F` starts it; `Space` biases it upward.
+
+**Her second instruction, same session (verbatim).** "let's keep testing but also developing more of the features. the awkward will be more filled out when there's stuff to do with all the planned mechanics."
+
+**Consequence.** Movement alone is not where the feel question gets answered, so the slice that follows adds the first pass at D22's loop (hack console → security door → sentry drones → data spike). This is not a whole-project re-baseline.
+
+**Explicitly still open.** "i'm still thinking what the movement is going to be set as" — the movement set as a whole is undecided. Dash speed/duration/cooldown, air-charge count, dash-on-look vs dash-on-input, and mantle duration are the agent's provisional defaults, logged in the ledger's Taste debt and expected to change on her next playtest.
+
+**Note on the flight removal.** The 2026-11-12 prototype's sustained flight was never a design choice — it was the thing being compared against climbing. Its removal is not a reversal of a decision she made.
+
+---
+
 ## Still open (not decided here)
 
 1. **Five optional mechanics** — parked until Chloe playtests climb/flight; then choose for fun and mechanical identity, using D20's former examples only if they help.
