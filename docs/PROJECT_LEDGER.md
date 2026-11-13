@@ -159,9 +159,25 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
 
 The complete 2026-12-04 playable scope and phase schedule remain unbaselined. D21 authorizes only the bounded climb/flight movement sandbox; do not treat D22's mechanics-first direction as approval for unrelated implementation. D22 makes the current frame a robot-AI-controlled place with brain-interface hacking, movement and robot enemies; previous coexistence/observation/AI-ecology ideas are optional subtext. D19/D20 are superseded where they constrained play to observation or restoring a safe channel. Five optional mechanics and robot-enemy/boss designs remain open. Quaternius is still the eventual base, but exact package contents/import are unverified. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked). **2026-11-13:** a fourth path appeared — `ProjectSettings/URPProjectSettings.asset` gained one field (`m_ProjectSettingFolderPath: URPDefaultResources`) written by the running editor during this session; it is not hers and was deliberately left uncommitted.
 
+## Documents
+
+| Doc | Role | Authority |
+|---|---|---|
+| `docs/DESIGN.md` | the design as it is; edited in place, `TBD` marks open slots | claims to win over any other project file that disagrees. **Landed 2026-11-13 20:39 in commit `dd33b7e`, authored as Chloe but not written by this session** — and it already quotes this session's numbers (dash 20 m/s / 0.18 s / 0.45 s cooldown / 1 air dash / 0.32 kept; mantle 0.3 s, rise ≤ 1.55 m; sentry patrol 1.7, chase 2.9, sight 14, contact 1.5 m / 12 dmg), so whoever wrote it read this session's uncommitted code. Its movement, hack (`Q`, hold) and sentry content matches what is built. |
+| `docs/DECISIONS.md` | reasoning, alternatives, dates behind a choice | history; a decision here does not override DESIGN.md |
+| `docs/PLAN.md` | the build plan | intent; superseded where DESIGN.md differs |
+| `docs/features/*.md` | what is built, and how it was verified | state of a system as built |
+
+**Design-vs-build gap found 2026-11-13:** DESIGN.md §3.6 says the player is "stationary and vulnerable"
+while linking. `HackConsole` does not enforce that — the player can walk away mid-hack and the progress
+simply pauses out of range. Either the code enforces the cost or DESIGN.md drops the claim; that is a
+design decision, not a mechanical one.
+
 ## Nothing shared
 
-Single-author repo (Chloe); the ledger stays tracked in `docs/`.
+Single-author repo (Chloe); the ledger stays tracked in `docs/`. A second writer was active in this tree
+during the 2026-11-13 session (see Documents), so a future session should re-read `git log` before
+assuming this ledger is the newest statement in the repo.
 
 ## Taste debt
 
