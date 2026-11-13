@@ -1,12 +1,12 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-12 14:34 (-03) · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b`
+Updated: 2026-11-13 20:52 (-03) · session `local-151191a7ee6a16325423b78a36786e6f00ce0fb5bec6d0fba8a2f428bbf3c6b3`
 
-**Status:** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode is Offloading.
+**Status:** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Nobody has played the new build yet.** The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode is Offloading.
 
-**Next action:** Chloe playtests climb and flight and reports what feels fun or unclear; then tune movement. After that, define hacking/combat mechanics around play, not the superseded narrative; re-baseline whole-project scope before unrelated gameplay.
+**Next action:** Chloe's **second playtest** of the rebuilt `99_MovementSandbox` — climb tops out now, `F` is a dash (not flight), and there is a console/door/two-sentry/vault slice to do something with. From her words: settle the movement set, judge dash distance against the platform gaps, and say whether combat/hack numbers read. Then re-baseline whole-project scope to 2026-12-04 (still owed; still the gate on unrelated work).
 
-Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration — **next after playtest** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · whole-project scope/schedule — **to be re-baselined before further implementation**.
+Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration (mantle + directional dash) — **built + probe-verified 2026-11-13, awaiting her playtest** · first gameplay slice (hack console + security door + sentry drones + data spike) — **built + probe-verified 2026-11-13, unplayed** · movement-set and combat-number tuning — **next after her playtest** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · whole-project scope/schedule — **to be re-baselined before further implementation**.
 
 ## Key dates
 
@@ -114,6 +114,21 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
 - **2026-11-12 14:34** · session `local-307c58e4d74f380fbadb54aa5f1ef5d022699a0ace912563035732d1cdd1b71b` · Chloe narrowed the narrative to a robot-AI-controlled place; a human with a brain interface hacks systems, moves through levels and defeats robot enemies. She wants fun and cool mechanics to be the focus and narrative construction not to constrain gameplay. Earlier themes are optional undercurrent. Recorded as D22; supersedes the current-story constraints in D4, D6, D8–D10, D19 and D20. D21's bounded movement prototype remains the only authorized gameplay implementation.
 - **2026-11-12 15:15** · session current · **Two new cross-class requirements** (D23): (a) a **level design** assignment — a design document arguing for a level, with blueprints; (b) a **3D animation** assignment — **3 enemy characters in 3D, 1 of them a boss, 8 animated actions distributed across the three**. Both use this project as the final product. The initial project requirements came from the programming class; these two come from separate classes. **Prioritization strategy**: concentrate polish on the animation-class characters (especially the boss among them) and the level-design document; deliberately reduce polish/scope on the other 2 programming-class bosses to protect delivery of these specific requirements. See D23 in `docs/DECISIONS.md`.
 
+## 2026-11-13 requirements and playtest
+
+- **2026-11-13 20:28** · session `local-151191a7ee6a16325423b78a36786e6f00ce0fb5bec6d0fba8a2f428bbf3c6b3` · **First human playtest of the climb/flight sandbox** (hers, verbatim): "i played the
+  sandbox. feels awkward and bad. climbing doesn't let the player actually go over and on top of the wall, and flying
+  is not meant to be a freefly without limits. we can have a quick dash flight that goes in any direction so the
+  player can propell themselves up. i'm still thinking what the movement is going to be set as." Two findings:
+  climbing must top out onto the surface; flight must become a bounded directional dash. The movement set as a whole
+  is **not decided** — nothing built here is a final movement design.
+- **2026-11-13 20:28** · same session · **Her read on the awkwardness, plus a scope instruction** (verbatim): "let's keep testing
+  but also developing more of the features. the awkward will be more filled out when there's stuff to do with all
+  the planned mechanics." So: keep iterating on feel through playtests, and in parallel build the planned mechanics —
+  the bare gym is not where the feel question gets answered. This widens work beyond D21's movement-only prototype
+  within this sandbox; it is **not** a re-baseline of the whole project (still owed before 2026-12-04). Mechanic
+  choices the brief does not fix are the agent's, with taste defaults logged in Taste debt.
+
 ## Open questions (hers)
 
 1. **Five optional mechanics** — after the climb/flight playtest, choose for fun and identity; D20's old examples may inspire but do not need to serve a story objective.
@@ -129,10 +144,20 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
 - `Logs/import-2.log` → same two checks after the folder tree was created (`.meta` files generated).
 - `Assets/_Project/**` folder tree exists; `Assets/Settings/` holds the template's URP PC/Mobile assets and
   volume profile.
+- **2026-11-13** (live editor, MCP for Unity v10 on :8089, full commands in
+  `docs/tasks/2026-11-13_movement-and-slice.md`): 0 `error CS`; scene rebuilt 15 → 30 root children with
+  `missing=[]` across every serialized reference. Mantle: ledge probe returns the landing top at
+  `y=5.32` from player `y=4.00` and the mantle ends at `(-7.000, 5.320, 8.070)` grounded, with no
+  trigger from `y=0.5/2.0/3.3`. Dash: direction `(0.000, 0.707, 0.707)` on a 45°-up look, apex
+  `y=3.064`, settles back to `y=0.080` (bounded, no hover), `F` edge starts it (`DashesStarted` 0→1).
+  Contact damage 100 → 52 HP over 4 hits; 3 data spikes take a sentry 30 → 0 and destroy it (`Kills=1`);
+  hack at 0.8 s reads 0.50 progress and on completion opens the door (`blocker.enabled=false`, `1.50 →
+  4.70`), disarms its sentry and sets the label to `LINK ESTABLISHED`. **No human has played the new
+  build; feel is unvalidated.**
 
 ## Scope/schedule re-baseline is pending
 
-The complete 2026-12-04 playable scope and phase schedule remain unbaselined. D21 authorizes only the bounded climb/flight movement sandbox; do not treat D22's mechanics-first direction as approval for unrelated implementation. D22 makes the current frame a robot-AI-controlled place with brain-interface hacking, movement and robot enemies; previous coexistence/observation/AI-ecology ideas are optional subtext. D19/D20 are superseded where they constrained play to observation or restoring a safe channel. Five optional mechanics and robot-enemy/boss designs remain open. Quaternius is still the eventual base, but exact package contents/import are unverified. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked).
+The complete 2026-12-04 playable scope and phase schedule remain unbaselined. D21 authorizes only the bounded climb/flight movement sandbox; do not treat D22's mechanics-first direction as approval for unrelated implementation. D22 makes the current frame a robot-AI-controlled place with brain-interface hacking, movement and robot enemies; previous coexistence/observation/AI-ecology ideas are optional subtext. D19/D20 are superseded where they constrained play to observation or restoring a safe channel. Five optional mechanics and robot-enemy/boss designs remain open. Quaternius is still the eventual base, but exact package contents/import are unverified. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked). **2026-11-13:** a fourth path appeared — `ProjectSettings/URPProjectSettings.asset` gained one field (`m_ProjectSettingFolderPath: URPDefaultResources`) written by the running editor during this session; it is not hers and was deliberately left uncommitted.
 
 ## Nothing shared
 
@@ -144,10 +169,14 @@ Single-author repo (Chloe); the ledger stays tracked in `docs/`.
 |---|---|---|---|
 | 2026-11-06 | P0 scaffold (mode A) | Working slug `action-adventure`; project name not chosen | Theme + game title (PLAN §8 Q2) |
 | 2026-11-12 | Movement sandbox | Provisional values: walk 5 m/s, ground acceleration 24 m/s², jump height 1.4 m, gravity −22 m/s², mouse sensitivity 0.08, climb speed 3.2 m/s, wall reach 1.05 m, flight speed 6 m/s, flight acceleration 18 m/s² | Chloe playtests and retunes movement feel |
+| 2026-11-13 | Dash replaces free-fly | Provisional: dash speed 16 m/s, dash duration 0.16 s, cooldown 0.45 s, 1 air dash (refreshed on ground), mantle 0.28 s — chosen for legibility, not tuned | She decides the movement set; retune after her next playtest |
 
 ## Issues
 
-_none raised yet._
+| Date | Issue (their words) | Severity | Status |
+|---|---|---|---|
+| 2026-11-13 | "climbing doesn't let the player actually go over and on top of the wall" | blocks-use | accepted — mantle onto the ledge, built this session |
+| 2026-11-13 | "flying is not meant to be a freefly without limits. we can have a quick dash flight that goes in any direction so the player can propell themselves up" | friction | accepted — free-fly toggle removed, replaced by a bounded directional dash |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
 
@@ -162,6 +191,10 @@ _none raised yet._
 
 ## Last verified
 
+2026-11-13 20:5x (-03) — this session, live editor. Play mode entered and exited cleanly, 0 `error CS`, scene regenerated and re-wired with every serialized reference non-null. All six checks in `Evidence` were run against the running editor; the movement/hack probes drove intent methods (`StartDash`, `FireDataSpike`, `AdvanceHack`) where a held key cannot be simulated, and the `F`/contact paths were also driven through their device entries. The editor ran at ~0.1 s frames, which is why the dash arc was sampled at `Time.timeScale=0.2`. **Feel is unvalidated — no human played this build.**
+
+superseded 2026-11-13: the 2026-11-12 entry below described the climb/free-fly build, which no longer exists.
+
 2026-11-12 21:1x (-03) — nightly review, read-only. The D23 block above is real: `docs/DECISIONS.md`
 (20:39:52), `docs/PLAN.md` (20:39:57) and this ledger (20:38:40) all carry it, written by session
 `20261112_203728_b5f03e` whose only prompt is at 20:37 — so the "15:15" time on that requirements line is
@@ -172,3 +205,30 @@ untracked — the three pre-existing paths plus today's two docs writes. The Uni
 authoring session's, not re-run here.
 
 2026-11-12 — Unity 6000.6.3f1 open Editor compiled the new scripts and built/saved `Assets/_Project/Scenes/99_MovementSandbox.unity`. MCP reported the scene active and clean with one player movement controller; Play mode reported a grounded player at (-7.00, 0.05, 0.00), and the Game view showed the two traversal routes and readable control sign. C# compile errors: 0; play-mode C# exceptions: 0. Flight-toggle probe: injected F edge reached controller Update and set `FlightEnabled=True`. Movement-route feel and actual human play remain unverified. Unity's `GPUResidentDrawer` unsupported-platform warning is present. Unrelated changes to ProBuilder settings, quality settings and `notes.md` remain untouched.
+
+## 2026-11-13 20:3x — design document created (offloaded)
+
+- **Requirement (hers, verbatim):** "we should write a design document for project action-adventure. but this
+  document is operated differently than the other documents you write. it's edited and taken as true in itself
+  when read. and not adding to the document logs of when that design decision change… i want to read it and have
+  it taken as true about our project. first just have a template of a common design document, fill it out with
+  the current state of decisions about the project, offloaded this. and then let me edit to define that design."
+- `docs/DESIGN.md` created: a standard game-design-document skeleton (high concept, pillars, player, movement,
+  combat, hacking, core loop, enemies, bosses, puzzles, world structure, narrative, interface, art, animation,
+  audio, technical design, starting values, content inventory, requirement-coverage appendix) filled with the
+  decisions that exist.
+- **Operating rule encoded in the file itself:** read as true; edited in place; no revision history, no
+  superseded text, no decision IDs or dates inside the body — reasoning stays in `docs/DECISIONS.md`, build state
+  in this ledger. Every undecided item is an inline `TBD` (18 of them) so `grep TBD docs/DESIGN.md` is the
+  edit list.
+- Session `local-ce97ca6ae11602c01c93f1cc231f18d3ebe42c6a7dc1bc96b9134832189b87b2` · mode: Offloading ·
+  `README.md` reading order updated to put the design document second.
+- Numbers in §15 were read from the current scripts, not copied from this ledger (dash is 20 m/s in code, not
+  the 16 m/s taste-debt row above).
+- Whole-project scope/schedule re-baseline still owed, unchanged by this doc.
+
+## Design document open decisions (hers to edit)
+
+The 18 `TBD` slots in `docs/DESIGN.md` are the current design unknown list; they replace this ledger as the
+place to look for "what is not decided about the game". Open questions above that are scope/schedule rather
+than design (playable scope, cuts, asset scope, submission language) stay here.
