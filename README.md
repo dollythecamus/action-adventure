@@ -9,12 +9,14 @@ the editor and code, Chloe plays, gates each phase).
 Reading order:
 
 1. `docs/ASSIGNMENT.md` — the brief verbatim (pt-BR), its English translation, and the 18-row checklist.
-2. `docs/PLAN.md` — architecture, requirement-to-system map, the dated scope/schedule state, and remaining decisions.
-3. `docs/PROJECT_LEDGER.md` — what is true right now: status, next action, decisions, evidence.
-4. `docs/WORKING_RULES.md` — the two working modes (agent pass / human pass), decision classes, taste debt.
+2. `docs/DESIGN.md` — the design document. States the design as it is, edited in place, no changelog;
+   `TBD` marks every slot Chloe has not decided yet. Read this as true about the game.
+3. `docs/PLAN.md` — architecture, requirement-to-system map, the dated scope/schedule state, and remaining decisions.
+4. `docs/PROJECT_LEDGER.md` — what is true right now: status, next action, decisions, evidence.
+5. `docs/WORKING_RULES.md` — the two working modes (agent pass / human pass), decision classes, taste debt.
    In trial; supersedes nothing until she confirms it.
-5. `docs/ASSET_CANDIDATES.md` — source-verified comparison; Quaternius base chosen; exact pack and identity choices remain open.
-6. `docs/features/movement-sandbox.md` — controls, scope, verification and current limitations of the climb/flight prototype.
+6. `docs/ASSET_CANDIDATES.md` — source-verified comparison; Quaternius base chosen; exact pack and identity choices remain open.
+7. `docs/features/movement-sandbox.md` — controls, scope, verification and current limitations of the climb/flight prototype.
 
 Engine: **Unity 6000.6.3f1**, URP 17.6.0, Input System 1.19.0, Cinemachine (editor bundles 6.6.0),
 Timeline 6.6.0, ProBuilder 6.1.2, AI Navigation 2.0.12, MCP for Unity v10.0.0.
