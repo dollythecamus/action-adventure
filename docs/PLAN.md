@@ -230,7 +230,12 @@ Her wording: "climb yaw free, pitch clamped, mantle allows for slight drift clam
 script plays" — so the mantle is a script with a *small* amount of look authority left to the player,
 not a full lock and not free look.
 
-### 10.5 Mantle contract — fixes the "stuck in between"
+### 10.5 Mantle contract — **under revision, not decided** (her 2026-11-13 proposal: authored at level)
+
+> The runtime-resolution contract below is what an earlier round produced. Chloe's 2026-11-13 answer replaces it in
+> principle: mantle affordances belong to the **level**, not to a runtime probe. See §10.12. Keep this text only until
+> she picks the authoring unit, then rewrite this section in place.
+
 
 1. **One target, highest surface.** A downward ray fan (3 forward offsets × 3 lateral offsets) collects
    every walkable hit; the **highest** one above the current feet wins. The test wall being two cubes
@@ -297,6 +302,60 @@ now. and considering in the controller architecture how the movement state has t
 | Camera policy | pitch clamps measured per state; the mantle script ends with the camera facing the standing direction |
 | Body-rig seam | every state publishes a non-default `BodyPose` and the four events fire on their transitions |
 | Feel | her playtest — the only gate that cannot be probed |
+
+### 10.12 Authored mantle affordances — proposal (hers, 2026-11-13)
+
+**Her words.** "it would be better even for level design and the feedback problems we have to actually have it deffined at
+the level where the player can mantle in relation to a wall- this would be another architecture change and allows more
+options for the level design and movement. so the mantle contract test wouldn't depend on where the player is looking ever,
+or checking clearence for the surface, those things were already designed at the level."
+
+**What that means in code.** The motor stops inferring a ledge. A mantle becomes a move to an **authored exit pose**, and
+every place a mantle can happen exists because a designer put it there. Consequences:
+
+- The mantle probe, the highest-surface rule, the ray fan and the runtime clearance test in §10.5 all disappear.
+- Look direction cannot matter — there is nothing to interpret.
+- The camera script (§10.4) gets a target it can author against: the exit pose, not a guess.
+- A wall with no mantle data should not be climbable past a point, or the player climbs into a top with no exit — the exact
+  bug she hit. Climbability moves from "any vertical face" to "authored climbable geometry".
+
+**The three ways to author it** (choice belongs to her; costs are honest):
+
+| | Authoring unit | Where it lives in the editor | Cost |
+|---|---|---|---|
+| **A** | Per-ledge `MantlePoint` volume | A box trigger on its own `Mantle` layer hugging the lip, with a child `Exit` transform | One component per ledge; needs a manual pass on every climbable wall; most control |
+| **B** | Whole-wall `ClimbableSurface` | Component on the wall; the top edge derives from the renderer bounds or a top-edge child | Cheapest to author; a wall is one unit, so a wall with two lips at different heights cannot be expressed |
+| **C** | Prefab kit (`Ledge_PullUp_2m`, `Ledge_Vault_1m`, …) bundling wall + volume + exit | Prefab Browser, dragged in | Best for the level-design class deliverable (the kit *is* the level grammar); limits shapes to what the kit contains |
+
+**How the editor side actually works, either way** — this is the part that has to be built:
+
+1. **Layer.** A `Mantle` layer, so movement queries touch authored volumes and nothing else.
+2. **The component.** `MantlePoint` with: `exit` (child transform — the standing position, which is also where the camera
+   script ends), `entryNormal`, `width`, `heightBand` (how far up the face it can be grabbed), `usableFrom`
+   (Ground / Climb / Air), `style` (PullUp / ClimbOver / Vault), `duration`. Defaults come from one `MovementProfile` asset
+   so a kit stays consistent.
+3. **Scene-view gizmos.** The grab band drawn as a ribbon on the face, the exit as a standing figure + arrow, and the
+   clearance box around the exit. This is the fix for the *feedback* half of her complaint: the designer sees the mantle's
+   shape while editing, and the player's camera script has a pose to aim at.
+4. **A placement tool.** `Action Adventure/Mantle/Add point on selected edge`: takes the selected object (or the face under
+   the scene cursor), finds the lip by raycasting down the face, creates the volume sized to the face width, parents it to
+   the geometry, and drops the `Exit` child on the surface with a capsule-check result reported inline. Turns a 30-second
+   hand job into a click for every ledge in a blockout.
+5. **A validator.** `Action Adventure/Mantle/Validate`: reports per point — exit inside geometry, exit has no floor, entry
+   face blocked, duplicate/overlapping points, a climbable wall with no point. This is where "the level already designed it"
+   is *checked* rather than assumed, and it is the tool that stops geometry drift from silently creating unclimbable walls.
+6. **Runtime query.** `MantleRegistry` (built at scene load from the `Mantle` layer) → the climb state asks for a candidate
+   matched by facing, horizontal span and height band → the mantle plays to `exit.position` with `style` picking the curve.
+   No raycast fan, no clearance test, no dependence on look.
+
+**What this costs us.** Emergent mantling is gone: the player mantles where the level says so. For a hand-authored, linear,
+level-design-graded game that is a feature — routes become authorable and the blueprints can annotate every mantle. It does
+mean every climbable wall in the sandbox and every imported Quaternius piece needs a pass, which is why item 4 exists.
+
+**Open in this section:** which authoring unit (A/B/C), whether climbability is gated on authored data, and how much tooling
+lands in the same pass as the rewrite.
+
+---
 
 ### 10.11 Out of scope this pass
 
