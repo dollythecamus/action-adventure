@@ -1,9 +1,9 @@
 # Motor architecture — the rewritten movement layer
 
-**Status:** built 2026-11-13 on branch `motor-rewrite` (S1–S7 of `docs/PLAN.md` §10.14). **Compile-verified and
-scene-generated headless; not played by a human and no in-editor probe has been run.** Every behavioural gate in
-`PLAN.md` §10.10 is still **unrun** — see `docs/tasks/2026-11-13_motor-rewrite.md` for exactly what was and was not
-proven.
+**Status:** built 2026-11-13 on branch `motor-rewrite` (S1–S7 of `docs/PLAN.md` §10.14) and **probe-verified in the
+live editor the same night** — every behavioural gate in `PLAN.md` §10.10 was measured in play mode, four defects were
+found and fixed, and the numbers are in `docs/tasks/2026-11-13_motor-rewrite.md`. **Nobody has played it yet**: feel is
+her gate (S8), and it is the only one still open.
 
 This file describes the motor as built. It replaces `SandboxMovementController`, which is deleted (it survives in
 git at tag `mode-b-2026-11-13`). `docs/features/movement-sandbox.md` describes the previous generation.
@@ -26,7 +26,7 @@ Numbers live in two assets created by the scene builder: `Assets/_Project/Data/M
 | State | Built | Verb | Notes |
 |---|---|---|---|
 | `Locomotion` | yes | walk, sprint, crouch, prone | one state, four stances (`Tier`); capsule and eye height are set from the stance |
-| `Air` | yes | jump, fall, air control | the only place a jump starts; landing raises `Landed` with the fall speed |
+| `Air` | yes | jump, fall, air control | the only place a jump starts; landing raises `Landed` with the fall speed. Air control **steers, it does not brake**: with no movement input the momentum a dash left her with survives the fall (it used to be bled off at 8 m/s², which ate 1.8 m of every dash) |
 | `Dash` | yes | dash (conditional permanence, hers) | direction from movement input, `Space` adds lift, no input = straight up |
 | `Climb` | yes | climb | only on an authored `MantlePoint` — no point, no climb |
 | `Mantle` | yes | mantle | committed, two beats, ends on the authored exit |
@@ -103,9 +103,10 @@ does not open the motor again.
 ## The dash landing marker
 
 `Scripts/Player/Traversal/DashLandingMarker.cs` draws a world-space ring where a dash started now would put her
-down: it simulates the same burst (straight line for `dashDuration`, then the retained velocity under gravity) and
-stops on the first surface. It is visible only while airborne with a dash available, and it is the answer to "I have
-to look up to dash up, then don't know where I'm landing".
+down: it simulates the same burst (a straight line of `dashSpeed × dashDuration`, then the retained velocity with
+`v += gravity·dt` applied before each 60 Hz step — the same order and step the states use) and stops on the first
+surface. Measured against a real landing it is **0.147 m** off. It is visible only while airborne with a dash
+available, and it is the answer to "I have to look up to dash up, then don't know where I'm landing".
 
 ## Open the sandbox
 

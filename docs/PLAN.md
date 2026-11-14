@@ -168,12 +168,13 @@ The previous cut order is not approved for the 2026-12-04 deadline. Reconsider c
 
 ## 10. Motor architecture — the plan (decided 2026-11-13, mode B round 1)
 
-**Status: built 2026-11-13 on branch `motor-rewrite` (S1–S7), gates unrun.** Five decisions taken by Chloe
-(`DECISIONS.md` D25) after playtest 2; checkpoint tag `mode-b-2026-11-13` marks the tree before any of it. The code
-exists and compiles, the scene regenerates headless and the mantle validator reports 0 errors — but **no play-mode
-probe has been run and nothing has been played**, so every behavioural gate below is open.
-`docs/features/motor.md` is the built state; `docs/tasks/2026-11-13_motor-rewrite.md` holds the commands, the numbers
-and the gate list the next session must execute.
+**Status: built 2026-11-13 on branch `motor-rewrite` (S1–S7) and probe-verified in the live editor the same night.**
+Five decisions taken by Chloe (`DECISIONS.md` D25) after playtest 2; checkpoint tag `mode-b-2026-11-13` marks the
+tree before any of it. Every behavioural gate in §10.10 was measured in play mode (mantle 4/4 at 0.50 s, climb
+4.20 m/s, dash direction + marker 0.147 m, camera clamps ±82/±35/±45, stances 3.2/6.0/1.8/0.9, hang 2 s no slip,
+wall jump away + up, all four events), and the pass found and fixed four defects — see
+`docs/tasks/2026-11-13_motor-rewrite.md`. **S8, her playtest, is the only gate still open**; nothing merges to `main`
+until she says so. `docs/features/motor.md` is the built state.
 
 ### 10.1 Why a rewrite instead of more branches
 

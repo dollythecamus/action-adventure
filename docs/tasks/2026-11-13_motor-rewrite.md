@@ -63,7 +63,7 @@ $WRAP … -executeMethod MovementSandboxBuilder.Build -logFile Logs/build-scene-
 The climb exit landing on **y = 5.32** is the same top surface the retired runtime probe found on 2026-11-13; it is now
 authored data instead of a raycast result.
 
-## Gates that are explicitly NOT run
+## Gates that were NOT run at build time (superseded by the live pass below)
 
 `PLAN.md` §10.10. Nothing here is a feel or behaviour result — no play mode was entered, no probe executed:
 
@@ -91,3 +91,77 @@ authored data instead of a raycast result.
 are Chloe's pre-existing working-tree changes and were left untouched. `ProjectSettings/URPProjectSettings.asset`
 carries the editor-written `m_ProjectSettingFolderPath` field from the previous session; the headless runs rewrote it
 again and it was left uncommitted.
+
+---
+
+## Live probe pass — 2026-11-13 23:4x–23:54, the open editor
+
+Chloe opened the editor and said it was fine to probe. Everything below ran in **play mode** against
+`Assets/_Project/Scenes/99_MovementSandbox.unity` over MCP for Unity v10 on **:8089** (the editor's own
+auto-started server; dayboard still owns 8080).
+
+```
+PY=/home/chloe/.cache/uv/archive-v0/QTXP89Mi4iBL5njm/bin/python
+export MCP_UNITY_BASE=http://127.0.0.1:8089
+$PY unity_mcp_http.py health
+$PY unity_mcp_http.py refresh_unity '{"mode":"force","scope":"all","compile":"request","wait_for_ready":true}'
+$PY unity_mcp_http.py execute_menu_item '{"menu_path":"Action Adventure/Build Movement Sandbox"}'
+$PY unity_mcp_http.py manage_editor '{"action":"play"}'
+$PY unity_mcp_http.py --code-file probe-*.cs
+```
+
+Two probe techniques, because held keys cannot be injected:
+
+- **Intent + real frames** for anything the device path only *starts*: `StartDash(dir)`, `BeginMantle`,
+  `BeginClimb`, `FireDataSpike`, `AdvanceHack`, injected `MouseState` deltas through `rig.ApplyLook`.
+- **State pumps** for anything that needs a held key (`E`, `W`, `Ctrl`): `motor.enabled = false`, then
+  any state's `Tick(context, synthesisedInput, 1/60)` in a loop, re-reading `_state` after each deferred
+  `RequestState` exactly as `PlayerMotor.Update` does. Every pump below restores `motor.enabled = true`
+  and respawns her at the start position afterwards.
+
+### Results — every gate in §10.10
+
+| Gate | Measurement | Verdict |
+|---|---|---|
+| Wiring | 22 serialized reference fields across motor, rig, feedback, combat, marker, console, door | **0 nulls** |
+| Authored registry | 3 `MantlePoint`s, exits `(-7.00, 5.32, 8.10)` · `(2.00, 3.22, 2.15)` · `(8.55, 3.02, 4.00)` | as authored |
+| R1 gating | authored face → point found; bare `Vault Wall East` face → **false**; facing away → **false** | pass |
+| Mantle contract | from feet y = 3.3 / 3.6 / 4.0 / 4.6 → ends `(-7.00, 5.32–5.38, 8.10)`, **0.000–0.060 m** from the authored exit, **0.50 s** each, state `Locomotion`; no state rests between the two cubes | 4/4 pass |
+| Climb pacing | 1.050 m in 0.25 s = **4.20 m/s**; frame trace: `Climb` to y=5.07 (= exit − top-out window) → **`Mantle`** automatically → travels to the exit | pass |
+| Climb camera | pitch clamp **±35°**, FOV **78**, roll **−5°** toward the wall, arms alternating 0.29/0.81 | pass |
+| Dash direction | no input → **(0, 1, 0)** exactly; `W` → body forward (dot **1.000**); `D` → body right (dot **1.000**) | pass |
+| Dash landing marker | predicted `(2.244, 0, 0)`, landed `(2.391, 0.1, 0)` → **0.147 m** (gate 0.30) | pass |
+| Camera policy | standing **±82°**, climb **±35°**, prone **±45°** (FOV 75 / 78 / 72, eye 1.62 / 1.62 / 0.55) | pass |
+| Mantle camera script | starts on entry, ends after 0.5 s at **yaw 0.0** (the authored exit direction) and **pitch 8.0**; with 100 px/frame of adversarial look input the drift stays at **±8°** | pass |
+| Locomotion tiers | measured **3.20 / 6.00 / 1.80 / 0.90 m/s**, capsules **1.80 / 1.20 / 0.70 m**, eyes **1.62 / 1.15 / 0.55 m** | pass |
+| Headroom rule | crouched under the 1.35 m duct, `C` does **not** stand her up (stays 1.20 m, tier Crouch); in the open it does (1.80 m, tier Walk) | pass |
+| Wall hang | enters after **0.25 s** (hangDelay), holds **2 s with 0.000 m drift**, yaw limit 20°, arms 1/1 | pass |
+| Wall jump | `WallJump` → `Air`, **dy +0.16 m, dz −2.00 m** (away along the authored normal) | pass |
+| Pose seam | `Locomotion` crouch/lean/stride/bob, `Climb` 0.80/0.20, `Dash` 1.00/1.00, `WallHang` 1.00/1.00, `Mantle` pull beat | pass |
+| Events | `Landed` (12.17), `Dashed` (0.48), `Mantled` (1.00), `WallGrabbed` — all observed in `MotorFeedback`'s log | pass |
+| Slice regressions | data spike: sentry 30 → 0 in **3** shots (`kills=1`); contact damage **12**/hit (100 → 88 → 76 → 64); hack: progress **0.50** at 0.8 s, on completion `IsHacked`, `door.IsOpen`, `blocker.enabled=false`, wired sentry `disarmed`, label `LINK ESTABLISHED / vault open` | reproduce the retired session's numbers |
+| Feel (S8) | — | **still hers; nothing here is a feel verdict** |
+
+### Four defects the probe pass found and fixed
+
+1. **Air control braked the dash** — `AirState` accelerated toward a zero desired velocity with no input,
+   removing 1.8 m of the burst's momentum and making the landing unpredictable. Now it only steers when
+   there is movement input.
+2. **The landing marker over-predicted by 0.46 m** — its burst was integrated in 40 ms blocks (0.02 s
+   overshoot) and gravity lagged one step. It now mirrors the states' integration (straight burst, then
+   retained velocity with `v += g·dt` before each step at 60 Hz). Error is now 0.147 m.
+3. **Climb used the grab band as a descent limit** — with the default band `−0.2 … 2.6` this put the
+   clamp's minimum *above* its maximum, so any grab below the band bottom snapped her up ~1.8 m and
+   mantled immediately (it would have read as a teleport). The climb now spans from the height she
+   actually grabbed to the authored top-out.
+4. **Intent methods threw before `Awake`** — `PlayerCombat` calls `ResetMotion()` from death/respawn, and
+   one respawn landed across a domain reload: five `NullReferenceException`s at `PlayerMotor.cs:290`.
+   `ResetMotion`, `StartDash`, `BeginMantle` and `BeginClimb` now return early when the context is null.
+
+### Two probe artefacts, so nobody misreads them
+
+- A pump that does not re-read `_state` after a deferred request keeps ticking the *old* state; that is
+  what produced an early `CLIMB→TOP: state=Air` reading. With the state re-read the trace is
+  `Climb → Mantle → exit`, which is the real behaviour (`#30 Climb→Mantle y=5.07→5.07`).
+- Moving the player during a probe re-teleports her into a live sentry patrol; one run was hit for 12 dmg
+  three times mid-measurement. Damage was disabled for the movement probes that followed.
