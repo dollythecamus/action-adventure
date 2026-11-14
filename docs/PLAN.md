@@ -165,3 +165,142 @@ The previous cut order is not approved for the 2026-12-04 deadline. Reconsider c
 | Diegetic-only UI fights every quick HUD decision | mechanical grep gate; readouts designed in P1, not retrofitted |
 | Design document left to the end stops matching the build | `DESIGN.md` is written in each phase's docs step; P10 is a pass over it, not its first draft |
 | itch.io page ships builds that do not run on another machine | P11 gate launches both builds from a clean folder |
+
+## 10. Motor architecture — the plan (decided 2026-11-13, mode B round 1)
+
+**Status: planned, not implemented.** Five decisions taken by Chloe (`DECISIONS.md` D25) after playtest 2;
+checkpoint tag `mode-b-2026-11-13` marks the tree before any of it. Nothing in this section describes
+built code — `docs/features/movement-sandbox.md` is the built state.
+
+### 10.1 Why a rewrite instead of more branches
+
+`SandboxMovementController` is one `Update` with a chain of `if`s over private fields. It already
+carries grounded, climb, mantle and dash, and each verb it gains multiplies the branches. There is also
+no single owner of camera authority, FOV or feedback, so each of those gets sprinkled into whichever
+branch needs it. Her requirement was literal: "it needs a decent architecture behind it".
+
+### 10.2 Shape — five pieces, one owner each
+
+| Piece | Owns | Does not |
+|---|---|---|
+| `MotorInput` | one immutable snapshot per frame: move vector, look delta, held/pressed flags | read devices from anywhere else |
+| `PlayerMotor` | the state machine, `CharacterController`, velocities, which state is current | write the camera or FOV |
+| `IMotorState` (one class per verb, shared `MotorContext`) | `Enter`, `Tick`, `Exit` for that verb | know about other states |
+| `PlayerCameraRig` | yaw/pitch application, per-state clamp, scripted arcs, roll, FOV | decide when a state changes |
+| `MotorFeedback` | shake, FOV kick, and later body-rig pose + animation events | change movement |
+
+States emit events (`Landed`, `Dashed`, `Mantled`, `WallGrabbed`, `StateChanged`); the camera and
+feedback layer subscribe. This is the seam the body rig plugs into later without touching movement code.
+
+### 10.3 States declared now, implemented this pass
+
+Declared in the table so adding them later is a small job rather than a second rewrite:
+
+| State | This pass | Verb |
+|---|---|---|
+| `Locomotion` (tiers) | **build** | walk, sprint, crouch, prone |
+| `Air` | **build** | jump, fall |
+| `Dash` | **build** (reworked) | flight dash — untouched in kind, conditional in permanence |
+| `Climb` | **build** (reworked) | climb |
+| `Mantle` | **build** (reworked) | mantle |
+| `WallHang` | **build** | hanging from a wall |
+| `WallJump` | **build** | jumping from a wall |
+| `Vault` | declare only | crossing over obstacles |
+| `WallRun` | declare only | horizontal wall travel |
+| `Grapple` | declare only | — |
+| `Impact` | declare only | landing attack |
+| `Stealth` | **build as a modifier** | detected-speed rules; not a state of its own |
+
+Transitions are explicit and guarded: `Locomotion ⇄ Air` (grounded flag), `Air → Dash` (charge +
+cooldown), `Locomotion|Air → Climb` (wall reach + climbable normal), `Climb → Mantle` (mantle target
+found), `Climb → WallHang` (no upward input for N frames), `WallHang → WallJump` (jump pressed),
+`Climb|WallHang → Air` (wall lost), `Air → Impact` (landing above a fall-speed threshold).
+
+### 10.4 Camera policy per state (her answer)
+
+| State | Yaw | Pitch | Extra |
+|---|---|---|---|
+| Locomotion, Air, Dash | free | free | — |
+| Climb | free | clamped ±35° | 4–6° roll toward the wall |
+| Mantle | **scripted arc** | clamped ±6° drift | ends looking where she will stand |
+| WallHang | ±20° | clamped | — |
+| Prone | free | clamped ±45° | camera height follows the pose |
+
+Her wording: "climb yaw free, pitch clamped, mantle allows for slight drift clamped while the short
+script plays" — so the mantle is a script with a *small* amount of look authority left to the player,
+not a full lock and not free look.
+
+### 10.5 Mantle contract — fixes the "stuck in between"
+
+1. **One target, highest surface.** A downward ray fan (3 forward offsets × 3 lateral offsets) collects
+   every walkable hit; the **highest** one above the current feet wins. The test wall being two cubes
+   (wall top `y=5.0`, landing top `y=5.3`) stops being ambiguous by construction — the lower one is
+   discarded rather than raced against.
+2. **Clearance against the target only.** Today a clearance capsule test fails because the landing
+   slab's side sits inside the capsule while the probe is aiming at the *lower* wall top. With the
+   highest surface chosen and the clearance volume lifted to that surface, the conflict disappears.
+3. **Committed once started.** No re-evaluation mid-move and no interrupt except death, so there is no
+   "stuck between" state to be in.
+4. **Two beats**: a fast pull for the first 60 % of 0.5 s, then a settle, landing with her momentum kept.
+5. **Pitch never participates.** The probe reads `transform.forward` flattened. Recorded here so the
+   "looking up mantles better" observation is not re-litigated as a code path.
+
+### 10.6 Climb pacing (her answer)
+
+`climbSpeed` 4.2 m/s (from 3.2), so climb and mantle belong to the same body. Climb enters only on a
+climbable normal, follows the wall as it moves, and exits by mantling, by losing the wall, or by hanging.
+
+### 10.7 Dash (her answer)
+
+- **Direction is movement input**, camera-relative and horizontal; `Space` adds an upward component;
+  no input at all dashes straight up. Looking up no longer steers the dash — that removes the "look up,
+  lose your landing" failure.
+- **Landing marker**: a world-space ring on the first surface under the burst's ballistic end point,
+  visible while a dash is available and the player is airborne. It is the readability answer, not a HUD.
+- Cooldown 0.45 s and one dash per airtime carry over unchanged; distance stays 20 m/s × 0.18 s.
+
+### 10.8 FOV and feedback (her answer: "slightly higher FOV for that legibility")
+
+Base 75° → sprint 82°, dash 82°, climb 78°, prone 72°, blended over ~0.2 s. Camera shake on landing
+(scaled by fall speed), dash start and exit, and the mantle settle. All values live in one
+`FeedbackProfile` asset so tuning is one file, not a search.
+
+### 10.9 Body rig — **planned now, not built** (her instruction)
+
+"write the plans for hands + legs fully visible and building a placeholder body but don't implement it
+now. and considering in the controller architecture how the movement state has to animate the body rig."
+
+- **Two rigs, one pose source.** `PlayerBodyRig` (hips, chest, head, upper/lower arms, upper/lower legs,
+  all primitives) parented to the player root, visible when looking down; `ViewArmsRig` (forearms + hands)
+  parented to the camera for the in-view arms. Both read the same pose block, so they cannot disagree.
+- **The contract the motor must expose — built in this pass even though nothing renders:** every state
+  publishes a `BodyPose` each tick — `crouchAmount (0–1)`, `leanDegrees`, `bobPhase`, `strideLength`,
+  `leftArmReach`/`rightArmReach` (0–1, climb/hang), and `stateTag` — plus events (`Landed`, `Mantled`,
+  `Dashed`, `WallGrabbed`). If the motor ships without publishing this, the rig work later needs the
+  motor opened again, which is the failure this plan exists to prevent.
+- **State → pose mapping** (the table the rig will implement): locomotion cycles stride by horizontal
+  speed with bob scaled by tier; sprint adds 8° lean; crouch blends the pose to 1 and lowers camera
+  height; prone goes flat with a 72° FOV; climb alternates arm reach by vertical speed; hang is an idle
+  with both arms extended; dash throws both arms back and adds the shake; mantle plays the pull beat then
+  the settle.
+- **Art is not part of this.** The placeholder body stays primitive; real character animation belongs to
+  the animation-class requirement (D23) and its 8 actions, which is separate work.
+
+### 10.10 Gates
+
+| Step | Proof it worked |
+|---|---|
+| Motor refactor with no behaviour change | every existing probe result reproduced from `docs/tasks/2026-11-13_movement-and-slice.md` before any new verb lands |
+| Mantle contract | probe: from `y=4.00` at the two-cube wall, the chosen target is `y=5.32`; from every height in 3.3–4.6 the player ends standing on the landing; no state ever rests between the cubes |
+| Climb pacing | measured ascent rate ≈ 4.2 m/s and mantle 0.5 s ± one frame |
+| Dash rework | from a standstill with no input, dash direction is straight up; with `W` held it is camera-forward horizontal; marker position equals where the player lands within 0.3 m |
+| Camera policy | pitch clamps measured per state; the mantle script ends with the camera facing the standing direction |
+| Body-rig seam | every state publishes a non-default `BodyPose` and the four events fire on their transitions |
+| Feel | her playtest — the only gate that cannot be probed |
+
+### 10.11 Out of scope this pass
+
+Wall run, grapple, impact, prediction jump, vault, double jump, the permanence of the flight dash, and
+all real art or animation. Input keys for crouch/prone/hang are proposed (`C` crouch, `Ctrl` prone,
+`Space` wall-jump, `E` still climb) and are **taste defaults to confirm in the playtest**, not settled.
+

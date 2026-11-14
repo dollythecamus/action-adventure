@@ -58,7 +58,7 @@ for readability. Keyboard and mouse, through Unity's Input System.
 | `WASD` / arrows | move; mouse look |
 | `Space` | jump |
 | `E` | climb a climbable surface |
-| `F` | directional dash |
+| `F` | dash — along the movement input; `Space` adds lift. A landing marker shows where it ends |
 | `Q` (hold) | brain link to a console in reach |
 | Left mouse | attack |
 
@@ -73,14 +73,43 @@ usable in the same body, and any two of them can chain.
 | Jump, double jump | vertical, refreshing in air | reach and recover |
 | Prediction jump | jump aimed at where the player will be, not where she is | long, precise gaps |
 | Impact | landing that damages or staggers what is under it | arriving as an attack |
-| Dash (directional) | short, bounded burst in any direction, including up | the main "propel yourself" verb; the answer to a gap the jump cannot take |
+| Walk / sprint / crouch / prone | speed and silhouette tiers of the same locomotion | how much room she takes; what a room can hear and see |
+| Dash | short, bounded burst along the movement input, `Space` adding lift; a world-space marker shows the landing point | the main "propel yourself" verb; the answer to a gap the jump cannot take. **Permanence undecided** |
 | Wall run | horizontal travel along a wall | crossing a face, chaining into a climb |
 | Climb + mantle | ascend a climbable surface and top out onto it | vertical routes; must always end standing on something |
+| Wall hang | hold position on a climbable face without ascending | pausing to read the room before committing |
+| Wall jump | leave a wall face with an upward push | chaining faces; changing direction high up |
+| Obstacle cross (vault) | carry momentum over waist-high geometry | keeping a line through the room instead of around it |
+| Stealth | **a modifier, not a state**: movement tiers change what detects her | bypassing fights without spending them |
 | Grapple hook | pull to a traversal point, an item, or an enemy | the only verb that reaches across a room |
 | Climb/descend points | authored spots that connect two heights | structure the level designer controls |
 
 The movement set is not finished. Feel is under test, and the numbers below are starting values, not
 a design.
+
+**Camera during movement.** Look authority is authored per state rather than globally free:
+
+| State | Yaw | Pitch |
+|---|---|---|
+| Locomotion, air, dash | free | free |
+| Climb | free | clamped to ±35°, with a slight roll into the wall |
+| Mantle | a scripted arc with a small clamped drift | clamped |
+| Wall hang | ±20° | clamped |
+| Prone | free | clamped |
+
+The mantle is the one moment she does not fully own the camera: the arc ends looking where she will be
+standing, because the disorientation of arriving somewhere unknown is worse than losing half a second of
+control.
+
+**Field of view.** Base 75°, raised while moving fast (sprint and dash 82°, climb 78°) and lowered when
+prone (72°), blended rather than snapped. FOV is feedback here, not decoration: it is how speed and
+posture are felt without a HUD.
+
+**Body in view.** Hands and forearms are always visible, legs when she looks down, and a placeholder body
+carries the silhouette. Movement states drive that rig — stride from speed, lean from sprint, arms
+reaching while climbing, both arms back during a dash — so the player can read her own movement without
+looking at an instrument. Camera shake marks landing, dash and the end of a mantle.
+The numbers live in one profile asset; they are tuning, not design.
 
 ### 3.4 Combat set
 

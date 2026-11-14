@@ -295,6 +295,24 @@ This decision log keeps Chloe's wording verbatim where quoted; all **Reconciled*
 
 ---
 
+## D25 — Motor architecture decisions (mode B, round 1, 2026-11-13 21:28)
+
+Asked after playtest 2, five questions batched, each with a recommendation and what it blocked. Her answers:
+
+1. **Scope of this pass** — *(hybrid)* "Crouch/prone + walk/sprint tiers + wall hang + wall jump; climb/mantle rebuilt into the same motor; flight dash untouched." Every verb on her list gets a declared state; only these get tuned now.
+2. **Camera policy** — "climb yaw free, pitch clamped, mantle allows for slight drift clamped while the short script plays." Not a full look lock on the mantle, and not free look either: a scripted arc with a small clamped drift.
+3. **Dash** — "Dash along your movement input (horizontal), with Space adding the upward component; plus a world-space ground marker showing where the burst will put you." Looking up stops being how she goes up, which is the point: that was the cause of the disorientation.
+4. **Climb and mantle pacing** — "Climb 4.2 m/s (from 3.2), mantle 0.5 s with a fast pull then a settle, reaching the ledge with momentum kept."
+5. **In-view body** — "write the plans for hands + legs fully visible and building a placeholder body but don't implement it now. and considering in the controller architecture how the movement state has to animate the body rig."
+
+**Settled by this.** The motor is rewritten as a state machine with one owner per concern (movement, camera, feedback) rather than extended branch by branch; the plan and its gates are `docs/PLAN.md` §10. The mantle's ambiguity is treated as a geometry-resolution bug with a contract: highest walkable surface wins, clearance checked against that surface, and a started mantle is committed and uninterruptible.
+
+**Deliberately not settled.** Input keys for the new verbs (`C` crouch, `Ctrl` prone, `Space` wall-jump are proposed defaults), and every FOV/shake/camera-clamp number — all logged as taste debt for her next playtest. The flight dash's existence is still conditional ("maybe, undecided if we'll use it").
+
+**Body rig: planned, not built.** Her explicit instruction. The part that *is* built this pass is the seam it needs — every state publishes a pose block and the four movement events — because retrofitting that later means reopening the motor.
+
+---
+
 ## Still open (not decided here)
 
 1. **Five optional mechanics** — parked until Chloe playtests climb/flight; then choose for fun and mechanical identity, using D20's former examples only if they help.
