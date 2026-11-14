@@ -17,7 +17,7 @@ namespace ActionAdventure.Traversal
         [Header("Prediction")]
         [SerializeField] private LayerMask surfaceMask = ~0;
         [SerializeField] private float maxDistance = 45f;
-        [SerializeField] private float stepTime = 0.04f;
+        [SerializeField] private float stepTime = 0.0167f;
         [SerializeField] private float groundOffset = 0.03f;
 
         public bool HasLanding { get; private set; }
@@ -71,29 +71,42 @@ namespace ActionAdventure.Traversal
             if (visual != null && visual.gameObject.activeSelf != visible) visual.gameObject.SetActive(visible);
         }
 
-        /// <summary>Where a dash started right now would put her down. Public so a probe can compare it with the real landing.</summary>
+        /// <summary>
+        /// Where a dash started right now would put her down. Public so a probe can compare it with the real landing.
+        /// The integration mirrors the states exactly: a straight burst of speed × duration, then the retained
+        /// velocity under gravity added before each step (the order <c>MotorContext.MoveWithGravity</c> uses), stepped
+        /// at the same rate the motor runs. An earlier version stepped the burst in 40 ms blocks and lagged gravity by
+        /// one step, which read 0.46 m long against a measured landing.
+        /// </summary>
         public bool PredictDashLanding(PlayerMotor player, out Vector3 point)
         {
             point = Vector3.zero;
+            if (player == null || player.Context == null) return false;
 
             MovementProfile profile = player.Context.Profile;
-            Vector3 position = player.transform.position + Vector3.up * 0.1f;
             Vector3 direction = player.PreviewDashDirection;
             float dashTime = Mathf.Max(0.02f, profile.dashDuration);
+            float dashSpeed = profile.dashSpeed;
+            float keep = dashSpeed * profile.dashExitRetain;
 
+            Vector3 planar = new Vector3(direction.x, 0f, direction.z) * keep;
+            Vector3 velocity = direction * dashSpeed;
+            Vector3 position = player.transform.position + Vector3.up * 0.1f;
+
+            float dashLeft = dashTime;
             float travelled = 0f;
-            float elapsed = 0f;
 
-            while (travelled < maxDistance)
+            while (travelled < maxDistance && dashLeft > -1f)
             {
-                Vector3 velocity;
-                if (elapsed < dashTime)
-                    velocity = direction * profile.dashSpeed;
-                else
-                    velocity = new Vector3(direction.x, direction.y, direction.z) * (profile.dashSpeed * profile.dashExitRetain)
-                               + Vector3.up * (profile.gravity * (elapsed - dashTime));
+                bool bursting = dashLeft > 0f;
+                float stepDt = bursting ? Mathf.Min(stepTime, dashLeft) : stepTime;
 
-                Vector3 step = velocity * stepTime;
+                if (bursting)
+                    velocity = direction * dashSpeed;
+                else
+                    velocity = planar + Vector3.up * (velocity.y + profile.gravity * stepDt);
+
+                Vector3 step = velocity * stepDt;
                 float distance = step.magnitude;
                 if (distance < 0.0001f) break;
 
@@ -107,7 +120,14 @@ namespace ActionAdventure.Traversal
 
                 position += step;
                 travelled += distance;
-                elapsed += stepTime;
+
+                if (bursting)
+                {
+                    dashLeft -= stepDt;
+                    // the burst is over: the rest of the flight starts from the retained velocity
+                    if (dashLeft <= 0.00001f)
+                        velocity = planar + Vector3.up * (direction.y * keep);
+                }
             }
 
             return false;

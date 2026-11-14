@@ -15,6 +15,7 @@ namespace ActionAdventure.Player
         private Vector3 _volumeCenter;
         private Vector3 _lateralAxis;
         private float _planeOffset;
+        private float _grabHeight;
         private float _halfWidth;
         private float _idleTime;
         private float _armPhase;
@@ -52,6 +53,7 @@ namespace ActionAdventure.Player
 
             _idleTime = 0f;
             _armPhase = 0f;
+            _grabHeight = context.FeetPosition.y;
 
             context.PlanarVelocity = Vector3.zero;
             context.VerticalVelocity = 0f;
@@ -98,8 +100,10 @@ namespace ActionAdventure.Player
 
             Vector3 feet = context.FeetPosition;
             float exitY = _point.Exit.position.y;
-            float minY = exitY + _point.HeightBandLow;
             float maxY = exitY - context.Profile.mantleTopOutWindow;
+            // The authored band says where a grab is legal, not how far she may climb down: the climb runs from the
+            // height she actually grabbed at to the authored top-out. Releasing E is how she leaves early.
+            float minY = Mathf.Min(_grabHeight, maxY - 0.05f);
 
             float verticalInput = input.Move.y;
             float lateralInput = input.Move.x;

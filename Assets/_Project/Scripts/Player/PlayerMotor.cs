@@ -220,6 +220,7 @@ namespace ActionAdventure.Player
         /// </summary>
         public bool StartDash(Vector3 direction)
         {
+            if (_context == null) return false;   // intent called before Awake (a respawn during a domain reload)
             if (!CanDash) return false;
 
             if (direction.sqrMagnitude < 0.0001f) direction = ComputeDashDirection(_input);
@@ -265,7 +266,7 @@ namespace ActionAdventure.Player
         /// <summary>Begins the committed mantle on an authored point. Called by Climb, Air or a probe.</summary>
         public bool BeginMantle(MantlePoint point)
         {
-            if (point == null) return false;
+            if (point == null || _context == null) return false;
             if (_context.Current == MotorStateId.Mantle) return false;
 
             _context.ActivePoint = point;
@@ -276,7 +277,7 @@ namespace ActionAdventure.Player
         /// <summary>Climb entry on an authored point (no point, no climb — R1).</summary>
         public bool BeginClimb(MantlePoint point)
         {
-            if (point == null) return false;
+            if (point == null || _context == null) return false;
             if (_context.Current == MotorStateId.Climb || _context.Current == MotorStateId.Mantle) return false;
 
             _context.ActivePoint = point;
@@ -287,6 +288,10 @@ namespace ActionAdventure.Player
         /// <summary>Used by respawn and by probes: clears stored momentum and leaves any verb.</summary>
         public void ResetMotion()
         {
+            // PlayerCombat calls this from death/respawn, which can land before this component has run Awake
+            // (seen across a domain reload: NullReferenceException at this line, five times in one play session).
+            if (_context == null) return;
+
             _context.PlanarVelocity = Vector3.zero;
             _context.VerticalVelocity = -1f;
             _context.DashCooldownLeft = 0f;

@@ -48,8 +48,15 @@ namespace ActionAdventure.Player
 
             _fallSpeed = Mathf.Abs(context.VerticalVelocity);
 
-            Vector3 desired = context.DesiredDirection(input.Move) * context.Profile.walkSpeed;
-            context.AccelerateTowards(desired, context.Profile.airAcceleration, dt);
+            // Air control steers, it does not brake: with no movement input the momentum a dash left her with
+            // survives the fall. Decelerating toward zero here ate the whole dash (measured: 1.8 m of the burst
+            // lost) and made the landing marker's ballistic prediction wrong by the same amount.
+            if (input.HasMove)
+            {
+                Vector3 desired = context.DesiredDirection(input.Move) * context.Profile.walkSpeed;
+                context.AccelerateTowards(desired, context.Profile.airAcceleration, dt);
+            }
+
             context.MoveWithGravity(dt, 1f);
 
             context.Pose.State = MotorStateId.Air;
