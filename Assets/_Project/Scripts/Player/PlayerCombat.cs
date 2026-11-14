@@ -13,7 +13,7 @@ namespace ActionAdventure.Player
     {
         [Header("References")]
         [SerializeField] private Transform view;
-        [SerializeField] private SandboxMovementController movement;
+        [SerializeField] private PlayerMotor movement;
 
         [Header("Health")]
         [SerializeField] private float maxHealth = 100f;
@@ -45,7 +45,7 @@ namespace ActionAdventure.Player
             _spawnPosition = transform.position;
             _spawnRotation = transform.rotation;
             if (view == null && Camera.main != null) view = Camera.main.transform;
-            if (movement == null) movement = GetComponent<SandboxMovementController>();
+            if (movement == null) movement = GetComponent<PlayerMotor>();
         }
 
         private void Update()

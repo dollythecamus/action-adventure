@@ -2,21 +2,30 @@
 using ActionAdventure.Enemies;
 using ActionAdventure.Player;
 using ActionAdventure.Systems;
+using ActionAdventure.Traversal;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// The sandbox is generated, never hand-edited: this menu item rebuilds the whole scene, including the authored
+/// mantle points, the profiles and every serialized reference. After any motor change, run it before playing.
+/// </summary>
 public static class MovementSandboxBuilder
 {
     private const string ScenePath = "Assets/_Project/Scenes/99_MovementSandbox.unity";
     private const string ArtFolder = "Assets/_Project/Art/Materials/MovementSandbox";
+    private const string DataFolder = "Assets/_Project/Data";
 
     [MenuItem("Action Adventure/Build Movement Sandbox")]
     public static void Build()
     {
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-        GameObject root = new GameObject("Movement Sandbox — Climb + Dash + Slice");
+        GameObject root = new GameObject("Movement Sandbox — Motor + Authored Traversal + Slice");
+
+        MovementProfile movementProfile = LoadOrCreateAsset<MovementProfile>(DataFolder + "/MovementProfile.asset");
+        FeedbackProfile feedbackProfile = LoadOrCreateAsset<FeedbackProfile>(DataFolder + "/FeedbackProfile.asset");
 
         Material floorMat = MakeMaterial("Sandbox Floor", new Color(0.22f, 0.25f, 0.29f));
         Material climbMat = MakeMaterial("Climb Test — Amber", new Color(0.86f, 0.48f, 0.15f));
@@ -27,10 +36,12 @@ public static class MovementSandboxBuilder
         Material droneMat = MakeMaterial("Sentry Drone", new Color(0.55f, 0.2f, 0.2f));
         Material vaultMat = MakeMaterial("Vault Wall", new Color(0.30f, 0.33f, 0.38f));
         Material goalMat = MakeMaterial("Vault Goal", new Color(0.35f, 0.9f, 0.5f));
+        Material stanceMat = MakeMaterial("Stance Test — Violet", new Color(0.42f, 0.3f, 0.62f));
+        Material hangMat = MakeMaterial("Hang Test — Green", new Color(0.24f, 0.6f, 0.44f));
 
-        // ---------- movement routes (unchanged from the 2026-11-12 prototype) ----------
-        Cube(root.transform, "Ground", new Vector3(0f, -0.5f, 10f), new Vector3(36f, 1f, 38f), floorMat);
-        Cube(root.transform, "Climb Wall", new Vector3(-7f, 2.5f, 8f), new Vector3(5f, 5f, 0.7f), climbMat);
+        // ---------- ground and the two traversal routes ----------
+        Cube(root.transform, "Ground", new Vector3(0f, -0.5f, 10f), new Vector3(44f, 1f, 44f), floorMat);
+        GameObject climbWall = Cube(root.transform, "Climb Wall", new Vector3(-7f, 2.5f, 8f), new Vector3(5f, 5f, 0.7f), climbMat);
         Cube(root.transform, "Climb Landing", new Vector3(-7f, 4.9f, 11f), new Vector3(5f, 0.8f, 6f), climbMat);
         Cube(root.transform, "Climb Approach Marker", new Vector3(-7f, 0.08f, 4.6f), new Vector3(4f, 0.12f, 0.3f), markerMat);
         Cube(root.transform, "Climb Top Marker", new Vector3(-7f, 5.34f, 13.1f), new Vector3(4f, 0.12f, 0.3f), markerMat);
@@ -43,8 +54,23 @@ public static class MovementSandboxBuilder
         Cube(root.transform, "Dash Height Marker 2", new Vector3(5.4f, 4f, 10f), new Vector3(0.15f, 8f, 0.15f), markerMat);
         Cube(root.transform, "Dash Height Marker 3", new Vector3(2.4f, 6.5f, 14f), new Vector3(0.15f, 13f, 0.15f), markerMat);
 
+        // ---------- stance tests: a duct she must crouch through, a gap she must crawl through ----------
+        Cube(root.transform, "Crouch Duct Roof", new Vector3(-14f, 1.65f, 10f), new Vector3(5f, 0.6f, 3.5f), stanceMat);
+        Cube(root.transform, "Crouch Duct Wall A", new Vector3(-16.7f, 1.3f, 11.9f), new Vector3(0.6f, 2.6f, 0.6f), stanceMat);
+        Cube(root.transform, "Crouch Duct Wall B", new Vector3(-11.3f, 1.3f, 11.9f), new Vector3(0.6f, 2.6f, 0.6f), stanceMat);
+        Cube(root.transform, "Crouch Duct Wall C", new Vector3(-16.7f, 1.3f, 8.1f), new Vector3(0.6f, 2.6f, 0.6f), stanceMat);
+        Cube(root.transform, "Crouch Duct Wall D", new Vector3(-11.3f, 1.3f, 8.1f), new Vector3(0.6f, 2.6f, 0.6f), stanceMat);
+
+        Cube(root.transform, "Prone Gap Roof", new Vector3(-14f, 1.15f, 16f), new Vector3(5f, 0.6f, 3.5f), stanceMat);
+        Cube(root.transform, "Prone Gap Wall A", new Vector3(-16.7f, 1.3f, 17.9f), new Vector3(0.6f, 2.6f, 0.6f), stanceMat);
+        Cube(root.transform, "Prone Gap Wall B", new Vector3(-11.3f, 1.3f, 17.9f), new Vector3(0.6f, 2.6f, 0.6f), stanceMat);
+
+        // ---------- hang + wall-jump test: one authored face, no top-out shortcut ----------
+        GameObject hangWall = Cube(root.transform, "Hang Wall", new Vector3(2f, 1.6f, 2f), new Vector3(5f, 3.2f, 0.6f), hangMat);
+        Cube(root.transform, "Hang Wall Approach", new Vector3(2f, 0.08f, -0.4f), new Vector3(4f, 0.12f, 0.3f), markerMat);
+
         // ---------- gameplay slice: hack console → security door → vault ----------
-        Cube(root.transform, "Vault Wall West", new Vector3(8.7f, 1.5f, 4f), new Vector3(0.6f, 3f, 6.6f), vaultMat);
+        GameObject vaultWest = Cube(root.transform, "Vault Wall West", new Vector3(8.7f, 1.5f, 4f), new Vector3(0.6f, 3f, 6.6f), vaultMat);
         Cube(root.transform, "Vault Wall East", new Vector3(15.3f, 1.5f, 4f), new Vector3(0.6f, 3f, 6.6f), vaultMat);
         Cube(root.transform, "Vault Wall Back", new Vector3(12f, 1.5f, 7.3f), new Vector3(6.6f, 3f, 0.6f), vaultMat);
         Cube(root.transform, "Vault Goal Pad", new Vector3(12f, 0.2f, 5.2f), new Vector3(3f, 0.4f, 3f), goalMat);
@@ -55,52 +81,50 @@ public static class MovementSandboxBuilder
         GameObject consolePillar = Cube(root.transform, "Hack Console", new Vector3(12f, 1.1f, -3f), new Vector3(0.9f, 2.2f, 0.9f), consoleMat);
         GameObject consoleRing = Cylinder(root.transform, "Console Ring", new Vector3(12f, 1.9f, -3f), new Vector3(0.9f, 0.08f, 0.9f), consoleMat);
 
-        GameObject consoleLabelObject = new GameObject("Console Status — world label");
-        consoleLabelObject.transform.SetParent(root.transform);
-        consoleLabelObject.transform.position = new Vector3(12f, 3.05f, -3f);
-        consoleLabelObject.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        TextMesh consoleLabel = consoleLabelObject.AddComponent<TextMesh>();
-        consoleLabel.text = "BRAIN INTERFACE\nconsole";
-        consoleLabel.characterSize = 0.055f;
-        consoleLabel.fontSize = 42;
-        consoleLabel.anchor = TextAnchor.MiddleCenter;
-        consoleLabel.alignment = TextAlignment.Center;
-        consoleLabel.color = new Color(0.85f, 0.93f, 1f);
-
-        GameObject goalLabelObject = new GameObject("Vault Goal — world label");
-        goalLabelObject.transform.SetParent(root.transform);
-        goalLabelObject.transform.position = new Vector3(12f, 1.1f, 5.2f);
-        goalLabelObject.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
-        TextMesh goalLabel = goalLabelObject.AddComponent<TextMesh>();
-        goalLabel.text = "VAULT GOAL";
-        goalLabel.characterSize = 0.07f;
-        goalLabel.fontSize = 42;
-        goalLabel.anchor = TextAnchor.MiddleCenter;
-        goalLabel.alignment = TextAlignment.Center;
-        goalLabel.color = new Color(0.6f, 1f, 0.75f);
+        TextMesh consoleLabel = WorldLabel(root.transform, "Console Status — world label", new Vector3(12f, 3.05f, -3f),
+            "BRAIN INTERFACE\nconsole", 0.055f, new Color(0.85f, 0.93f, 1f));
+        TextMesh goalLabel = WorldLabel(root.transform, "Vault Goal — world label", new Vector3(12f, 1.1f, 5.2f),
+            "VAULT GOAL", 0.07f, new Color(0.6f, 1f, 0.75f));
 
         // ---------- player ----------
         GameObject player = new GameObject("Player — First Person");
         player.transform.SetParent(root.transform);
         player.transform.position = new Vector3(-7f, 0.05f, 0f);
         player.transform.rotation = Quaternion.identity;
-        CharacterController cc = player.AddComponent<CharacterController>();
-        cc.height = 1.8f;
-        cc.radius = 0.32f;
-        cc.center = new Vector3(0f, 0.9f, 0f);
-        cc.stepOffset = 0.3f;
-        cc.slopeLimit = 48f;
-        SandboxMovementController movement = player.AddComponent<SandboxMovementController>();
+
+        CharacterController controller = player.AddComponent<CharacterController>();
+        controller.height = movementProfile.standHeight;
+        controller.radius = movementProfile.bodyRadius;
+        controller.center = new Vector3(0f, movementProfile.standHeight * 0.5f, 0f);
+        controller.stepOffset = 0.3f;
+        controller.slopeLimit = 48f;
+
+        GameObject pivotObject = new GameObject("Camera Pivot");
+        pivotObject.transform.SetParent(player.transform);
+        pivotObject.transform.localPosition = new Vector3(0f, movementProfile.eyeStand, 0f);
+
+        GameObject cameraObject = new GameObject("Player Camera");
+        cameraObject.transform.SetParent(pivotObject.transform);
+        cameraObject.transform.localPosition = Vector3.zero;
+        cameraObject.tag = "MainCamera";
+        Camera camera = cameraObject.AddComponent<Camera>();
+        camera.fieldOfView = feedbackProfile.baseFov;
+        camera.nearClipPlane = 0.08f;
+        cameraObject.AddComponent<AudioListener>();
+
+        PlayerCameraRig rig = player.AddComponent<PlayerCameraRig>();
+        rig.Configure(player.transform, pivotObject.transform, camera, movementProfile, feedbackProfile);
+
+        PlayerMotor motor = player.AddComponent<PlayerMotor>();
+        MotorFeedback feedback = player.AddComponent<MotorFeedback>();
         PlayerCombat combat = player.AddComponent<PlayerCombat>();
 
-        GameObject camera = new GameObject("Player Camera");
-        camera.transform.SetParent(player.transform);
-        camera.transform.localPosition = new Vector3(0f, 1.62f, 0f);
-        camera.tag = "MainCamera";
-        Camera cam = camera.AddComponent<Camera>();
-        cam.fieldOfView = 75f;
-        cam.nearClipPlane = 0.08f;
-        camera.AddComponent<AudioListener>();
+        // ---------- dash landing marker ----------
+        GameObject markerRoot = new GameObject("Dash Landing Marker");
+        markerRoot.transform.SetParent(root.transform);
+        GameObject ring = Cylinder(markerRoot.transform, "Ring", Vector3.zero, new Vector3(1.15f, 0.02f, 1.15f),
+            MakeMaterial("Dash Marker — Cyan", new Color(0.3f, 0.95f, 1f)));
+        DashLandingMarker marker = markerRoot.AddComponent<DashLandingMarker>();
 
         // ---------- sentries ----------
         SentryDrone sentryOne = BuildSentry(root.transform, "Sentry 1", new Vector3(10.2f, 1.5f, -5.2f),
@@ -110,26 +134,50 @@ public static class MovementSandboxBuilder
 
         HackConsole console = consolePillar.AddComponent<HackConsole>();
 
+        // ---------- authored mantle points (the level decides where a mantle exists) ----------
+        MantlePoint climbPoint = MantleTooling.PlacePoint(climbWall, Vector3.back,
+            1.9f, -0.2f, 3.2f, movementProfile.mantleDefaultDuration, MantleStyle.ClimbOver, MantleSource.Any, false);
+
+        MantlePoint hangPoint = MantleTooling.PlacePoint(hangWall, Vector3.back,
+            1.9f, -0.3f, 3.4f, movementProfile.mantleDefaultDuration, MantleStyle.PullUp, MantleSource.Any, false);
+
+        MantlePoint vaultPoint = MantleTooling.PlacePoint(vaultWest, Vector3.right,
+            1.9f, -0.2f, 2.4f, movementProfile.mantleDefaultDuration, MantleStyle.ClimbOver, MantleSource.Climb, false);
+
         // ---------- wiring (AddComponent never fills references) ----------
-        Wire(movement, "view", camera.transform);
-        Wire(combat, "view", camera.transform);
-        Wire(combat, "movement", movement);
+        Wire(motor, "profile", movementProfile);
+        Wire(motor, "feedback", feedbackProfile);
+        Wire(motor, "rig", rig);
+        Wire(feedback, "motor", motor);
+        Wire(feedback, "rig", rig);
+        Wire(feedback, "profile", feedbackProfile);
+        Wire(combat, "view", cameraObject.transform);
+        Wire(combat, "movement", motor);
+        Wire(marker, "motor", motor);
+        Wire(marker, "visual", ring.transform);
         Wire(door, "blocker", doorObject.GetComponent<Collider>());
         Wire(sentryOne, "target", player.transform);
         Wire(sentryTwo, "target", player.transform);
         Wire(console, "player", player.transform);
-        Wire(console, "view", camera.transform);
+        Wire(console, "view", cameraObject.transform);
         Wire(console, "door", door);
         Wire(console, "statusLabel", consoleLabel);
         Wire(console, "ringRenderer", consoleRing.GetComponent<Renderer>());
         WireArray(console, "wiredSentries", new Object[] { sentryOne, sentryTwo });
 
-        AssertWired(movement, "view");
+        AssertWired(motor, "profile", "feedback", "rig");
+        AssertWired(feedback, "motor", "rig", "profile");
+        AssertWired(rig, "body", "pivot", "view", "profile", "feedback");
         AssertWired(combat, "view", "movement");
+        AssertWired(marker, "motor", "visual");
         AssertWired(sentryOne, "target", "bodyRenderer");
         AssertWired(sentryTwo, "target", "bodyRenderer");
         AssertWired(console, "player", "view", "door", "statusLabel", "ringRenderer", "wiredSentries");
         AssertWired(door, "blocker");
+
+        if (climbPoint == null) Debug.LogError("MovementSandboxBuilder: the climb wall got no mantle point — it cannot be climbed.");
+        if (hangPoint == null) Debug.LogError("MovementSandboxBuilder: the hang wall got no mantle point.");
+        if (vaultPoint == null) Debug.LogError("MovementSandboxBuilder: the vault west wall got no mantle point.");
 
         // ---------- light, labels, ambience ----------
         GameObject lightObject = new GameObject("Sandbox Directional Light");
@@ -139,20 +187,12 @@ public static class MovementSandboxBuilder
         light.type = LightType.Directional;
         light.intensity = 1.15f;
 
-        GameObject text = new GameObject("Controls — world label");
-        text.transform.SetParent(root.transform);
-        text.transform.position = new Vector3(-10.5f, 2.6f, 2.8f);
-        TextMesh label = text.AddComponent<TextMesh>();
-        label.text = "WASD move  |  Mouse look  |  SPACE jump\n" +
-                     "HOLD E at a wall: climb (tops out — keep holding E)\n" +
-                     "F: DASH in the look direction  (Space+F = up)\n" +
-                     "LMB: data spike   |   Q at the console: hack\n" +
-                     "ESC unlocks the mouse";
-        label.characterSize = 0.033f;
-        label.fontSize = 36;
-        label.anchor = TextAnchor.MiddleCenter;
-        label.alignment = TextAlignment.Center;
-        label.color = Color.white;
+        TextMesh label = WorldLabel(root.transform, "Controls — world label", new Vector3(-10.5f, 2.6f, 2.8f),
+            "WASD move  |  SHIFT sprint  |  C crouch  |  HOLD CTRL prone\n" +
+            "SPACE jump  |  F dash (movement direction, SPACE adds lift)\n" +
+            "HOLD E at an authored wall: climb → mantles at the top\n" +
+            "While climbing: SPACE wall-jumps, standing still hangs\n" +
+            "LMB: data spike   |   Q at the console: hack   |   ESC: mouse", 0.033f, Color.white);
 
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
         RenderSettings.ambientSkyColor = new Color(0.36f, 0.4f, 0.47f);
@@ -168,7 +208,41 @@ public static class MovementSandboxBuilder
         EditorSceneManager.SaveScene(scene, ScenePath);
         AddToBuildSettings(ScenePath);
         AssetDatabase.SaveAssets();
-        Debug.Log("Movement sandbox built at " + ScenePath + " with climb, dash and the hack/vault slice.");
+
+        System.Collections.Generic.List<MantleTooling.MantleIssue> issues = MantleTooling.Validate();
+        Debug.Log("Movement sandbox built at " + ScenePath + " — motor states, authored mantle points, dash marker, " +
+                  "stance tests, hang wall and the hack/vault slice. Mantle validator: " +
+                  (issues.Count == 0 ? "clean." : issues.Count + " issue(s), see the Mantle Validator window."));
+    }
+
+    private static T LoadOrCreateAsset<T>(string path) where T : ScriptableObject
+    {
+        T existing = AssetDatabase.LoadAssetAtPath<T>(path);
+        if (existing != null) return existing;
+
+        if (!AssetDatabase.IsValidFolder("Assets/_Project")) AssetDatabase.CreateFolder("Assets", "_Project");
+        if (!AssetDatabase.IsValidFolder(DataFolder)) AssetDatabase.CreateFolder("Assets/_Project", "Data");
+
+        T created = ScriptableObject.CreateInstance<T>();
+        AssetDatabase.CreateAsset(created, path);
+        return created;
+    }
+
+    private static TextMesh WorldLabel(Transform parent, string name, Vector3 position, string text, float characterSize, Color color)
+    {
+        GameObject labelObject = new GameObject(name);
+        labelObject.transform.SetParent(parent);
+        labelObject.transform.position = position;
+        labelObject.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+
+        TextMesh mesh = labelObject.AddComponent<TextMesh>();
+        mesh.text = text;
+        mesh.characterSize = characterSize;
+        mesh.fontSize = 36;
+        mesh.anchor = TextAnchor.MiddleCenter;
+        mesh.alignment = TextAlignment.Center;
+        mesh.color = color;
+        return mesh;
     }
 
     private static SentryDrone BuildSentry(Transform parent, string name, Vector3 start, Vector3 patrolA, Vector3 patrolB, Material material)

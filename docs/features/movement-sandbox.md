@@ -1,5 +1,10 @@
 # Movement sandbox — exploratory prototype
 
+**Currency note (2026-11-13):** this file describes the `SandboxMovementController` generation. That controller is
+**deleted** — the movement layer was rewritten as a state machine and is described in
+`docs/features/motor.md`. What follows is history plus the environment description; where the two disagree, `motor.md`
+and the code win.
+
 **Status:** built 2026-11-12; **revised 2026-11-13** after Chloe's first playtest. Free-fly is gone (it
 was the wrong shape) and climb now tops out onto the ledge. Prototype, not approved final movement
 feel. Source: `Assets/_Project/Scenes/99_MovementSandbox.unity`; editor-scene generator:
