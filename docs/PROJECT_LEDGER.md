@@ -1,12 +1,12 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-13 20:52 (-03) · session `local-151191a7ee6a16325423b78a36786e6f00ce0fb5bec6d0fba8a2f428bbf3c6b3`
+Updated: 2026-11-13 21:19 (-03) · session `local-151191a7ee6a16325423b78a36786e6f00ce0fb5bec6d0fba8a2f428bbf3c6b3`
 
-**Status:** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Nobody has played the new build yet.** The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode is Offloading.
+**Status:** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action:** Chloe's **second playtest** of the rebuilt `99_MovementSandbox` — climb tops out now, `F` is a dash (not flight), and there is a console/door/two-sentry/vault slice to do something with. From her words: settle the movement set, judge dash distance against the platform gaps, and say whether combat/hack numbers read. Then re-baseline whole-project scope to 2026-12-04 (still owed; still the gate on unrelated work).
+**Next action:** **mode B round 1** — five batched decisions that gate the motor rewrite are with her (verb scope for this pass, camera constraint policy, dash direction + landing readability, climb/mantle pacing, in-view body feedback); **no controller work until she answers**. Then the motor state-machine rewrite off checkpoint tag `mode-b-2026-11-13`, built and verified state by state, one commit for the tuning session. Whole-project scope to 2026-12-04 still owed.
 
-Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration (mantle + directional dash) — **built + probe-verified 2026-11-13, awaiting her playtest** · first gameplay slice (hack console + security door + sentry drones + data spike) — **built + probe-verified 2026-11-13, unplayed** · movement-set and combat-number tuning — **next after her playtest** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · whole-project scope/schedule — **to be re-baselined before further implementation**.
+Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration (mantle + directional dash) — **built + probe-verified 2026-11-13, awaiting her playtest** · first gameplay slice (hack console + security door + sentry drones + data spike) — **built + probe-verified 2026-11-13, unplayed** · motor architecture rewrite (named states, per-state camera/FOV/feedback, the fuller verb set) — **next, mode B, awaiting her 5 answers** · movement-set and combat-number tuning — **after the rewrite, one tuning session, one commit** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · whole-project scope/schedule — **to be re-baselined before further implementation**.
 
 ## Key dates
 
@@ -129,6 +129,31 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
   within this sandbox; it is **not** a re-baseline of the whole project (still owed before 2026-12-04). Mechanic
   choices the brief does not fix are the agent's, with taste defaults logged in Taste debt.
 
+## 2026-11-13 21:0x — playtest 2 and mode B
+
+- **2026-11-13 21:19** · session `local-151191a7ee6a16325423b78a36786e6f00ce0fb5bec6d0fba8a2f428bbf3c6b3` · **Second playtest (hers, verbatim fragments):** "climbing mantle is inconsistent and feels
+  weird"; "the rate going up is too slow, and the mantle is quick in comparison"; the test wall "is constructed weird,
+  it's two pieces" (wall cube + top floor cube) so "the climbing state gets ambiguous about which cube piece it's getting
+  the track to mantle and gets stuck in between"; "not sure where to look when mantling ... looking up above the wall
+  mantles more consistently but looking more down gets stuck"; "if i look up, i'm disoriented about where i actually am
+  stepping once i mantle". Dash: "flying dash is fine ... it gets up and i can go up the platforms", but "disorienting
+  sometimes because i have to look up to dash up, then don't know where i'm landing". Enemies/hacking: "all fine for now
+  ... good to have some base for it".
+- **2026-11-13 21:19** · same session · **Movement set to carry (hers, verbatim):** "stealth movement, crouching, walking,
+  sprinting, climbing, mantling, jumping from wall, hanging from wall, prone crawling, jumping, crossing over obstacles,
+  flight dash (maybe, undecided if we'll use it) etc, we continue prototyping". **Flight dash is conditional** — it
+  exists, its permanence is undecided.
+- **2026-11-13 21:19** · same session · **Architecture requirement (hers, verbatim):** "there needs to be changes to that player
+  controller to take in more movement options and constrained in some specific ways sometimes. we'll add more movement
+  options soon, it needs a decent architecture behind it." One motor with named states and explicit transitions,
+  per-state look constraints and a channel for feedback — not more branches in one `Update`.
+- **2026-11-13 21:19** · same session · **Feedback requirement (hers, verbatim):** "all this movement will need some animation and
+  feedback to the player, for legibility of what's happening. like some arms and legs moving in front of the camera,
+  camera shaking sometimes"; "when climbing and in some other movements we can constrain the camera look while that
+  movement happens"; "perhaps a slightly higher FOV for that legibility too."
+- **2026-11-13 21:19** · same session · **Mode switch:** "go mode B for defining these types of decisions" → **Human pass** from now
+  on: options with costs first, build second, one commit per tuning session off checkpoint tag `mode-b-2026-11-13`.
+
 ## Open questions (hers)
 
 1. **Five optional mechanics** — after the climb/flight playtest, choose for fun and identity; D20's old examples may inspire but do not need to serve a story objective.
@@ -193,6 +218,11 @@ assuming this ledger is the newest statement in the repo.
 |---|---|---|---|
 | 2026-11-13 | "climbing doesn't let the player actually go over and on top of the wall" | blocks-use | accepted — mantle onto the ledge, built this session |
 | 2026-11-13 | "flying is not meant to be a freefly without limits. we can have a quick dash flight that goes in any direction so the player can propell themselves up" | friction | accepted — free-fly toggle removed, replaced by a bounded directional dash |
+| 2026-11-13 | "climbing mantle is inconsistent and feels weird" | friction | open — motor rewrite; her #1 complaint about this build |
+| 2026-11-13 | "the rate going up is too slow, and the mantle is quick in comparison" | friction | open — climb/mantle pacing mismatch |
+| 2026-11-13 | "the climbing state gets ambiguous about which cube piece it's getting the track to mantle and gets stuck in between" | blocks-use | open — a climb route cannot be relied on; the top surface must be resolved across colliders |
+| 2026-11-13 | "if i look up, i'm disoriented about where i actually am stepping once i mantle" | friction | open — asks for the camera to be constrained during the movement |
+| 2026-11-13 | "i have to look up to dash up, then don't know where i'm landing" | friction | open — dash landing readability |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
 
@@ -206,6 +236,21 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-13 21:0x (-03) — nightly review, read-only. **Six commits landed today**: `c7fad4f` and `d4787d6`
+(12:27/12:29 — D23 cross-class scope, the new remote), `dd33b7e` (20:39 — `docs/DESIGN.md`, 17,030 bytes,
+read-as-true skeleton), then `601f221` + `cc597b1` + `a174a48` (20:52–20:53 — mantle/dash replacement,
+hack console → security door → two sentries → data spike slice, ledger). `main` is level with `origin/main`
+(`a174a48`), so every commit is pushed. Working tree after the session: `99_MovementSandbox.unity`,
+`ProjectSettings/Packages/com.unity.probuilder/Settings.json`, `ProjectSettings/QualitySettings.asset` and
+`ProjectSettings/URPProjectSettings.asset` modified (4 paths) plus `notes.md` untracked (hers, 2026-11-10,
+untouched).
+The live-editor probes, the 0-`error CS` result and the slice's behaviour are **the authoring session's
+evidence, not re-run by this review**; the ledger itself says feel is unvalidated and nobody has played
+the new build. Issues: **2 open, 1 blocks-use** — the climb row ("climbing doesn't let the player actually
+go over and on top of the wall") and the free-fly row, both raised by her playtest today and marked
+`accepted`, not `fixed`: until she replays, neither is verified by the person who raised it. The
+2026-12-04 deadline is unchanged and whole-project scope is still unbaselined.
 
 2026-11-13 20:5x (-03) — this session, live editor. Play mode entered and exited cleanly, 0 `error CS`, scene regenerated and re-wired with every serialized reference non-null. All six checks in `Evidence` were run against the running editor; the movement/hack probes drove intent methods (`StartDash`, `FireDataSpike`, `AdvanceHack`) where a held key cannot be simulated, and the `F`/contact paths were also driven through their device entries. The editor ran at ~0.1 s frames, which is why the dash arc was sampled at `Time.timeScale=0.2`. **Feel is unvalidated — no human played this build.**
 
