@@ -313,6 +313,32 @@ Asked after playtest 2, five questions batched, each with a recommendation and w
 
 ---
 
+## D26 — Mantle affordances authored at the level (mode B, round 2, 2026-11-13 21:45)
+
+Her proposal, unprompted after reading the runtime mantle contract: "it would be better even for level design and the
+feedback problems we have to actually have it deffined at the level where the player can mantle in relation to a wall- this
+would be another architecture change and allows more options for the level design and movement. so the mantle contract test
+wouldn't depend on where the player is looking ever, or checking clearence for the surface, those things were already
+designed at the level." Then, asked how it is authored in the editor, three answers:
+
+1. **Authoring unit** — "Per-ledge `MantlePoint` volume with an authored exit transform." A prefab kit can be built on top later; the per-ledge volume is the primitive.
+2. **Gating** — "Only walls carrying mantle data are climbable — no data means no climb, so a wall can never be climbed into a top that has no exit." This deletes the failure class she hit in playtest 2 rather than guarding against it.
+3. **Tooling** — "All three: gizmos, the click-to-place tool, and the validator that reports bad exits and climbable walls with no point."
+
+**Consequences.** The runtime ledge probe, the highest-surface rule, the ray fan and the clearance test are all deleted; the
+mantle target is authored data and look direction cannot participate. The validator becomes the place where "the level
+already designed it correctly" is *checked*. Full design, data model, editor workflow and the implementation sequence:
+`docs/PLAN.md` §10.5, §10.12, §10.14.
+
+**Cost accepted.** Emergent mantling is gone: she mantles where the level says so. Every existing wall — and every imported
+Quaternius piece later — needs a pass, which is why the placement tool is part of the same pass.
+
+**Process.** Immediately after these answers she halted implementation: "halt, dont build now. just write plans." Two seed
+files written before the halt were moved out of `Assets/` unpicked and uncompiled, and the pass now waits on an explicit go.
+This is her standing rule (halt = stop writes immediately, wait for a go), not a change of direction.
+
+---
+
 ## Still open (not decided here)
 
 1. **Five optional mechanics** — parked until Chloe playtests climb/flight; then choose for fun and mechanical identity, using D20's former examples only if they help.

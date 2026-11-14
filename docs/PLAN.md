@@ -230,25 +230,29 @@ Her wording: "climb yaw free, pitch clamped, mantle allows for slight drift clam
 script plays" — so the mantle is a script with a *small* amount of look authority left to the player,
 not a full lock and not free look.
 
-### 10.5 Mantle contract — **under revision, not decided** (her 2026-11-13 proposal: authored at level)
+### 10.5 Mantle contract — **authored at the level** (decided 2026-11-13)
 
-> The runtime-resolution contract below is what an earlier round produced. Chloe's 2026-11-13 answer replaces it in
-> principle: mantle affordances belong to the **level**, not to a runtime probe. See §10.12. Keep this text only until
-> she picks the authoring unit, then rewrite this section in place.
+Her call, and it replaces the runtime-probe contract entirely: "it would be better even for level design and the feedback
+problems we have to actually have it deffined at the level where the player can mantle in relation to a wall". The level
+says where a mantle exists and where it ends; the motor only decides *whether she is in a position to use it*.
 
+**Rules.** These are the contract; the implementation must not add inference back.
 
-1. **One target, highest surface.** A downward ray fan (3 forward offsets × 3 lateral offsets) collects
-   every walkable hit; the **highest** one above the current feet wins. The test wall being two cubes
-   (wall top `y=5.0`, landing top `y=5.3`) stops being ambiguous by construction — the lower one is
-   discarded rather than raced against.
-2. **Clearance against the target only.** Today a clearance capsule test fails because the landing
-   slab's side sits inside the capsule while the probe is aiming at the *lower* wall top. With the
-   highest surface chosen and the clearance volume lifted to that surface, the conflict disappears.
-3. **Committed once started.** No re-evaluation mid-move and no interrupt except death, so there is no
-   "stuck between" state to be in.
-4. **Two beats**: a fast pull for the first 60 % of 0.5 s, then a settle, landing with her momentum kept.
-5. **Pitch never participates.** The probe reads `transform.forward` flattened. Recorded here so the
-   "looking up mantles better" observation is not re-litigated as a code path.
+| # | Rule | Why |
+|---|---|---|
+| R1 | A wall is **climbable only** if it (or a child) carries a `MantlePoint`. No point, no climb. | The "climbed into a top with no exit" state cannot be authored by accident — this is the fix for her stuck case, not a guard around it |
+| R2 | The mantle target is `point.Exit.position`, authored. | Look direction, ray hits and geometry never decide where she ends up |
+| R3 | The motor never raycasts for a top surface, never tests ledge clearance, never ranks surfaces. | Those became authoring-time questions (the validator, §10.12) |
+| R4 | A started mantle is **committed**: no re-evaluation, no interrupt except death. | Removes the in-between state by construction |
+| R5 | Grab conditions are authored too: `entryNormal`, horizontal `reach`, and the feet-height band that may grab. | A mantle is a designed affordance, so its limits are design data |
+| R6 | Two beats over `duration`: rise 0–60 %, travel 42–100 %, momentum kept on exit. | Her answer: fast pull then settle |
+| R7 | Camera plays `PlayMantleScript(exit, duration)` — an **8° clamped drift** budget, ending pitched ~8° down at the landing. | Her answer: "slight drift clamped while the short script plays" |
+| R8 | An unreachable exit is an **authoring error**, reported by the validator — never discovered by a player. | Moves the failure to the only person who can fix it |
+
+**Numbers:** climb **4.2 m/s** (hers, from 3.2); mantle **0.5 s** default, per-point override.
+
+**Deleted by this decision:** the ray fan, the highest-surface rule, the runtime clearance test, and the earlier note that
+"pitch never participates" — with nothing to interpret, that is now vacuous rather than a guarantee.
 
 ### 10.6 Climb pacing (her answer)
 
@@ -303,63 +307,108 @@ now. and considering in the controller architecture how the movement state has t
 | Body-rig seam | every state publishes a non-default `BodyPose` and the four events fire on their transitions |
 | Feel | her playtest — the only gate that cannot be probed |
 
-### 10.12 Authored mantle affordances — proposal (hers, 2026-11-13)
+### 10.12 Authored mantle affordances — the design and the editor tooling (decided)
 
-**Her words.** "it would be better even for level design and the feedback problems we have to actually have it deffined at
-the level where the player can mantle in relation to a wall- this would be another architecture change and allows more
-options for the level design and movement. so the mantle contract test wouldn't depend on where the player is looking ever,
-or checking clearence for the surface, those things were already designed at the level."
+**Status: decided 2026-11-13**, three answers from her: per-ledge `MantlePoint` with an authored exit · climbability gated
+on the data · all three editor tools (gizmos, click-to-place, validator). Nothing implemented — see §10.14 for sequence.
 
-**What that means in code.** The motor stops inferring a ledge. A mantle becomes a move to an **authored exit pose**, and
-every place a mantle can happen exists because a designer put it there. Consequences:
+#### The data model
 
-- The mantle probe, the highest-surface rule, the ray fan and the runtime clearance test in §10.5 all disappear.
-- Look direction cannot matter — there is nothing to interpret.
-- The camera script (§10.4) gets a target it can author against: the exit pose, not a guess.
-- A wall with no mantle data should not be climbable past a point, or the player climbs into a top with no exit — the exact
-  bug she hit. Climbability moves from "any vertical face" to "authored climbable geometry".
+One component, placed on the level geometry:
 
-**The three ways to author it** (choice belongs to her; costs are honest):
+| Field | Meaning | Default |
+|---|---|---|
+| `exit` | child transform: where her feet end up, and the camera script's target | snapped to the top surface |
+| `entryNormal` | which face may be grabbed from | face normal |
+| `reach` | horizontal grab distance, feet → volume | 1.9 m |
+| `heightBandLow` / `heightBandHigh` | feet-height range, relative to the exit height, that may grab | −0.2 / 2.6 m |
+| `duration` | seconds for the move | 0.5 s |
+| `style` | `PullUp` / `ClimbOver` / `Vault` — picks the curve now, the animation later | PullUp |
+| `usableFrom` | `Climb` / `Air` / `Ground` / `Any` | Any |
 
-| | Authoring unit | Where it lives in the editor | Cost |
-|---|---|---|---|
-| **A** | Per-ledge `MantlePoint` volume | A box trigger on its own `Mantle` layer hugging the lip, with a child `Exit` transform | One component per ledge; needs a manual pass on every climbable wall; most control |
-| **B** | Whole-wall `ClimbableSurface` | Component on the wall; the top edge derives from the renderer bounds or a top-edge child | Cheapest to author; a wall is one unit, so a wall with two lips at different heights cannot be expressed |
-| **C** | Prefab kit (`Ledge_PullUp_2m`, `Ledge_Vault_1m`, …) bundling wall + volume + exit | Prefab Browser, dragged in | Best for the level-design class deliverable (the kit *is* the level grammar); limits shapes to what the kit contains |
+Requirements on the object: a `BoxCollider` set as a trigger, on a dedicated **`Mantle` layer**, so movement queries touch
+authored volumes and nothing else. The volume is parented to the geometry, so it moves with it.
 
-**How the editor side actually works, either way** — this is the part that has to be built:
+#### Editor workflow — what a level designer actually does
 
-1. **Layer.** A `Mantle` layer, so movement queries touch authored volumes and nothing else.
-2. **The component.** `MantlePoint` with: `exit` (child transform — the standing position, which is also where the camera
-   script ends), `entryNormal`, `width`, `heightBand` (how far up the face it can be grabbed), `usableFrom`
-   (Ground / Climb / Air), `style` (PullUp / ClimbOver / Vault), `duration`. Defaults come from one `MovementProfile` asset
-   so a kit stays consistent.
-3. **Scene-view gizmos.** The grab band drawn as a ribbon on the face, the exit as a standing figure + arrow, and the
-   clearance box around the exit. This is the fix for the *feedback* half of her complaint: the designer sees the mantle's
-   shape while editing, and the player's camera script has a pose to aim at.
-4. **A placement tool.** `Action Adventure/Mantle/Add point on selected edge`: takes the selected object (or the face under
-   the scene cursor), finds the lip by raycasting down the face, creates the volume sized to the face width, parents it to
-   the geometry, and drops the `Exit` child on the surface with a capsule-check result reported inline. Turns a 30-second
-   hand job into a click for every ledge in a blockout.
-5. **A validator.** `Action Adventure/Mantle/Validate`: reports per point — exit inside geometry, exit has no floor, entry
-   face blocked, duplicate/overlapping points, a climbable wall with no point. This is where "the level already designed it"
-   is *checked* rather than assumed, and it is the tool that stops geometry drift from silently creating unclimbable walls.
-6. **Runtime query.** `MantleRegistry` (built at scene load from the `Mantle` layer) → the climb state asks for a candidate
-   matched by facing, horizontal span and height band → the mantle plays to `exit.position` with `style` picking the curve.
-   No raycast fan, no clearance test, no dependence on look.
+1. **Place.** Select the wall/ledge geometry, run **Action Adventure → Mantle → Add Point On Selected Edge**. The tool finds
+   the lip (downward ray along the face from the selection's bounds), creates a child `Mantle Point` sized to that face,
+   sets the layer and trigger, and drops an `Exit` child on the surface using a capsule check whose result it prints. One
+   click per lip; a whole blockout is minutes. Undo-registered.
+2. **See.** The component draws its own gizmos in the Scene view: volume wire, grab band as a line up the face, an entry ray
+   showing reach, and the exit as a sphere + a 1.8 m standing line. Authored data is legible **before** Play — this is the
+   half of the feedback problem that runtime cannot fix.
+3. **Check.** **Action Adventure → Mantle → Validate** reports, per point: missing exit · exit inside geometry (capsule
+   check) · no floor under the exit · entry face blocked · band entirely above the wall top (unreachable) · duration ≤ 0 ·
+   two points closer than 0.3 m · and **climbable-looking vertical faces with no point within 3 m**. Failures are printed as
+   one summary and each bad point is selected on click.
+4. **Tune.** Numbers come from one `MovementProfile` asset, so a kit stays consistent and one edit moves every mantle.
 
-**What this costs us.** Emergent mantling is gone: the player mantles where the level says so. For a hand-authored, linear,
-level-design-graded game that is a feature — routes become authorable and the blueprints can annotate every mantle. It does
-mean every climbable wall in the sandbox and every imported Quaternius piece needs a pass, which is why item 4 exists.
+#### Runtime flow
 
-**Open in this section:** which authoring unit (A/B/C), whether climbability is gated on authored data, and how much tooling
-lands in the same pass as the rewrite.
+1. `E` held + a vertical face in reach → the motor checks `MantlePoint.ExistsFor(hit.collider)`; **no point means no climb**.
+2. While climbing, `MantlePoint.TryFind(feet, facing)` returns the nearest authored point whose band, reach and face match.
+3. Mantle begins: target `point.Exit.position`, duration `point.Duration`, camera script started, state committed.
+4. On exit: momentum kept, state returns to locomotion, `Mantled` event fires (for feedback and the body rig).
 
----
+#### Migration of the current sandbox
+
+The sandbox scene is generated from `MovementSandboxBuilder`, so the builder creates the points: one on the climb wall face
+with its exit on the landing top (`y=5.3`), and points on the vault walls so the climb-over route stays legitimate. Real
+levels get them from the placement tool.
+
+**Costs, stated:** emergent mantling is gone — she mantles where the level says so. Every existing wall and every imported
+Quaternius piece needs a pass, which is what the placement tool exists for, and geometry drift is caught by the validator
+rather than by a player.
 
 ### 10.11 Out of scope this pass
 
 Wall run, grapple, impact, prediction jump, vault, double jump, the permanence of the flight dash, and
 all real art or animation. Input keys for crouch/prone/hang are proposed (`C` crouch, `Ctrl` prone,
 `Space` wall-jump, `E` still climb) and are **taste defaults to confirm in the playtest**, not settled.
+
+### 10.13 Per-verb specification — seven built this pass
+
+Numbers are defaults to prove the mechanism, not design. Her own numbers are marked **(hers)**. Every state publishes a
+`BodyPose` block and may raise `Landed` / `Dashed` / `Mantled` / `WallGrabbed` (§10.9).
+
+| Verb | State | Input (proposed) | Numbers | Camera | FOV | Pose published | Gate |
+|---|---|---|---|---|---|---|---|
+| Walk | `Locomotion.Walk` | `WASD` | 3.2 m/s, accel 24 | free | 75 | stride, bob | measured speed |
+| Sprint | `Locomotion.Sprint` | `Shift` held | 6.0 m/s | free | 82 | fast stride, 8° lean | measured speed + lean |
+| Crouch | `Locomotion.Crouch` | `C` toggle | 1.8 m/s, capsule 1.2 m, eye 1.15 m | free, lower | 75 | `crouchAmount=1` | capsule height + eye height |
+| Prone | `Locomotion.Prone` | `Ctrl` held | 0.9 m/s, capsule 0.7 m, eye 0.55 m | pitch clamped ±45° | 72 | flat prone | same, plus no clipping on entry |
+| Air | `Air` | `Space` | jump 1.4 m, gravity −22 | free | 75 | air pose | measured apex |
+| Dash | `Dash` | `F` | 20 m/s × 0.18 s, cooldown 0.45 s, one air charge, 0.32 kept; **direction = movement input, `Space` adds lift** | free | 82 | arms back, shake | direction follows input; marker within 0.3 m of the real landing |
+| Climb | `Climb` | `E` held at an **authored** point | **4.2 m/s (hers)** | yaw free, pitch ±35°, 4–6° roll | 78 | alternating arm reach | measured ascent rate |
+| Mantle | `Mantle` | auto at an authored point | **0.5 s, pull then settle (hers)** | scripted + 8° drift | 78 | pull-up | ends at the authored exit ±0.15 m |
+| Wall hang | `WallHang` | `E` with no vertical input for 0.25 s | 0 m/s | yaw ±20° | 78 | hang idle | holds 2 s without slipping |
+| Wall jump | `WallJump` | `Space` while climbing or hanging | 4.0 m/s out, 5.0 m/s up | free | 82 | push-off | leaves the face and gains height |
+
+**Two details that are not optional:**
+
+- **Headroom before standing.** Going crouch/prone → stand raycasts the capsule's standing volume first; if it is blocked she
+  stays crouched. Without this she stands up inside geometry the first time a low gap is designed.
+- **Capsule changes are state-owned.** `CharacterController.height`/`center` move with the state, and the camera height is
+  driven from the same pose value, so the eye and the collider can never disagree.
+
+### 10.14 Implementation sequence — the order it gets built
+
+Branch `motor-rewrite`; commits per step; merged to `main` when she says. Checkpoint `mode-b-2026-11-13` is the revert point
+for the whole pass.
+
+| Step | What lands | Files | Gate before moving on |
+|---|---|---|---|
+| **S1** | Motor skeleton: input snapshot, state machine, camera rig. No new verbs. | `MotorInput.cs`, `IMotorState.cs`, `MotorContext.cs`, `PlayerMotor.cs`, `PlayerCameraRig.cs`; `SandboxMovementController.cs` retired; builder rewired | Every probe result in `docs/tasks/2026-11-13_movement-and-slice.md` reproduces except the probe-based mantle (superseded by S2's authored gate) |
+| **S2** | Mantle authored at the level: data, registry, gating, authored exit, camera script, builder places points | `Traversal/MantlePoint.cs`; `SandboxMovementBuilder.cs` | A wall with **no** point cannot be climbed; with a point, entering from any height in the band ends at the authored exit ±0.15 m; no state rests between the two cubes |
+| **S3** | Editor tools: gizmos (in the component), place-on-edge, validator | `Editor/MantleTooling.cs` | Validator reports the sandbox clean; a deliberately broken exit produces exactly one named error; the tool creates a valid point on the vault wall in one action |
+| **S4** | Dash rework + landing marker | `PlayerMotor` states, `Traversal/DashLandingMarker.cs` | No input → straight up; `W` held → camera-forward horizontal; marker within 0.3 m of where she actually lands |
+| **S5** | Locomotion tiers, crouch, prone, headroom rule | `LocomotionState.cs` | Measured speeds and eye heights per the table above; standing is refused under a low ceiling |
+| **S6** | Wall hang + wall jump | `WallHangState.cs`, `WallJumpState.cs` | Hang holds 2 s; wall jump leaves the face and gains height |
+| **S7** | Pose seam, shake, FOV blend | `MotorFeedback.cs` | Every state publishes a non-default pose block; all four events fire on their transitions |
+| **S8** | — | — | **Her playtest.** The only gate that cannot be probed |
+
+**Seeds already written, not to be trusted:** two files from before her halt sit in
+`~/.hermes/cache/scratch/mantle-draft/` (`MantlePoint.cs`, `PlayerCameraRig.cs`). They were never compiled or wired. Treat
+them as notes on the design above, and rewrite rather than import — the contract changed after they were written.
 
