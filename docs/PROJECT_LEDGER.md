@@ -1,6 +1,6 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-13 23:59 (-03) · session `20261113_220051_e98980` · **mode: Offloading · branch `motor-rewrite` — S1–S7 built and probe-verified in the live editor; S8 (her playtest) is the only gate left**
+Updated: 2026-11-16 16:34 (-03) · session `20261116_163151_d989b472` · **read-only status check: nothing has moved in the tree since 2026-11-13 23:56 · branch `motor-rewrite` — S1–S7 built and probe-verified in the live editor; S8 (her playtest) is the only gate left**
 
 **Status (2026-11-13 23:59, this session):** the pass is built **and probed**. She opened the editor and cleared probe testing, so every gate in `PLAN.md` §10.10 was measured in play mode over MCP (:8089): mantle 4/4 from feet 3.3–4.6 ending 0.000–0.060 m from the authored exit in 0.50 s, climb 4.20 m/s topping out into the mantle, dash direction = input with no-input straight up, landing marker 0.147 m from the real landing, camera clamps ±82/±35/±45 with the mantle script ending at the exit direction, stances 3.20/6.00/1.80/0.90 m/s with capsules 1.80/1.20/0.70, the crouch-duct headroom refusal, wall hang 2 s with zero slip, wall jump away + up, all four events, and the slice's spike/hack/door numbers reproduced. The probe pass found and fixed **four real defects** (air control braking the dash, a marker integration error, the climb clamp using the grab band as a descent limit, and intent methods throwing NREs before `Awake` on respawn across a domain reload) — all in the commit "Motor: four defects the live probe pass found". **Nothing has been played by a human: feel is S8 and it is hers.** `main` is untouched; the branch is pushed.
 
@@ -290,6 +290,17 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-16 16:34 (-03) — **read-only re-verification, session `20261116_163151_d989b472`**. Nothing has moved since
+2026-11-13 23:56: `motor-rewrite` HEAD is still `83ff772`, 4 commits ahead of `main` (`34f56de`) and level with
+`origin/motor-rewrite` (`git rev-list --left-right --count origin/motor-rewrite...motor-rewrite` → `0 0`); `main`
+== `origin/main`. `git status --porcelain -uall` = 4 paths, all hers and untouched: the three `ProjectSettings/*`
+edits plus `notes.md` (untracked, mtime 2026-11-10). No non-`Library`/`Logs` file is newer than 2026-11-13 23:59, so
+every number in the 23:59 block below still describes the tree, and **feel is still unplayed**. Two things this pass
+measured that the older block did not: **no player build exists anywhere in the repo** (no `Build*/`, no `.exe`, no
+`.x86_64`), and `Assets/_Project/Scripts/Enemies/` holds only `SentryDrone.cs` — D23's class deliverable of three
+animated enemy characters (1 boss, 8 actions) has no content yet, and there is no level-design document with
+blueprints. Deadline 2026-12-04 is **18 days** out.
 
 2026-11-13 23:59 (-03) — this session, **live editor**. Every gate in `PLAN.md` §10.10 measured in play mode and
 passing (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`), four defects found by probing and fixed, play mode
