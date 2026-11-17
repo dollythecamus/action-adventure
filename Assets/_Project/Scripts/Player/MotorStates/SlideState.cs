@@ -13,7 +13,6 @@ namespace ActionAdventure.Player
     public sealed class SlideState : IMotorState
     {
         private float _time;
-        private bool _hadMove;
         private Vector3 _groundNormal = Vector3.up;
 
         public MotorStateId Id { get { return MotorStateId.Slide; } }
@@ -33,7 +32,6 @@ namespace ActionAdventure.Player
         public void Enter(MotorContext context)
         {
             _time = 0f;
-            _hadMove = true;
             _groundNormal = Vector3.up;
 
             context.SetCapsuleHeight(context.Profile.slideHeight);
@@ -111,24 +109,15 @@ namespace ActionAdventure.Player
             context.Pose.LeftArmReach = Mathf.Clamp01(context.Pose.LeftArmReach - dt * 3f);
             context.Pose.RightArmReach = Mathf.Clamp01(context.Pose.RightArmReach - dt * 3f);
 
-            // ---- exits, in the order she listed them: jump, walk, dash, or letting go of Ctrl ----
-            if (input.JumpPressed && context.Grounded)
-            {
-                float gravity = Mathf.Abs(context.Profile.gravity);
-                context.VerticalVelocity = Mathf.Sqrt(2f * gravity * context.Profile.jumpHeight);
-                LeaveTo(context, MotorStateId.Air);
-                return;
-            }
-
-            if (input.DashPressed && context.Motor.RequestDash(input)) return;
-
-            bool walkAgain = input.HasMove && !_hadMove;
-            _hadMove = input.HasMove;
-
+            // ---- exits: letting go of Ctrl, or slowing under the stop threshold. Nothing else. ----
+            // Her 2026-11-17 correction: pressing a movement key used to end the slide, which made it impossible to tell a
+            // slide from a walk. Movement input steers (A/D above) and does not leave; jump and dash do not leave either,
+            // because she asked for these two exits only. The stop threshold is deliberately lower than the speed needed
+            // to start a slide, so a slide does not cut out the moment it dips below the entry speed.
             if (_time < context.Profile.slideMinDuration) return;
 
-            bool tooSlow = speed <= Mathf.Max(0.5f, context.Profile.sprintExitSpeed * 0.25f);
-            if (!input.CtrlHeld || walkAgain || tooSlow) LeaveTo(context, MotorStateId.Locomotion);
+            if (!input.CtrlHeld || speed <= context.Profile.slideStopSpeed)
+                LeaveTo(context, MotorStateId.Locomotion);
         }
 
         private static void LeaveTo(MotorContext context, MotorStateId next)

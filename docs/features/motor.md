@@ -129,6 +129,10 @@ The layer is the same shape; the verbs changed under it, per her decisions in `d
 
 Numbers, probe commands and the two defects this pass found: `docs/tasks/2026-11-17_feel-pass.md`. Feel is still hers.
 
+**Round 3.** `MotorDebugHud` writes the active state into a corner panel (STATE / tier / speed / ground), over a canvas the
+builder authors. The slide leaves **only** on `!CtrlHeld` or `speed <= slideStopSpeed` (2.0, separate from the 5.5 needed to
+start one) — movement keys, jump and dash no longer end it.
+
 **Round 2 (her pass on that build).** The climb now **closes in** to `climbStandoff` (0.38 m) instead of holding the distance
 she grabbed from; the mantle script **aligns yaw and barely touches pitch** (`mantlePitchBudget`, 10°) because with the yaw
 already aligned the old script was a pure 42° → 8° tilt; the **walk bob** uses a 0.35 exponent on the speed ratio (a sprint

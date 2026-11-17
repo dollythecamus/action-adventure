@@ -110,6 +110,8 @@ namespace ActionAdventure.Player
         public float mantlePitchBudget = 10f;
         [Tooltip("A slide shorter than this cannot be interrupted by input, so a tap does not flicker.")]
         public float slideMinDuration = 0.15f;
+        [Tooltip("Speed at which a slide ends on its own. Deliberately lower than slideMinSpeed: it takes more speed to start one than to keep one going.")]
+        public float slideStopSpeed = 2.0f;
 
         public float StanceHeight(LocomotionTier tier)
         {

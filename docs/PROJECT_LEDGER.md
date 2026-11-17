@@ -1,6 +1,16 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 15:05 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+Updated: 2026-11-17 18:15 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+
+**Status (2026-11-17 18:15, this session): her third pass answered with a debug readout and a slide-exit fix.** Approved this
+round: bob and look smoothing **ok**, mantle/climb distance **ok** ("still feels slightly dissatisfying but we can move on" —
+recorded as accepted, not fixed). Two changes: a **corner state readout** (new `MotorDebugHud` over a canvas the builder
+authors — STATE / tier / speed / ground, plus eye height in the low states) because she could not tell which movement mode
+was active, and the **slide now leaves only by `!CtrlHeld` or `speed <= slideStopSpeed`** — her suspicion was right, a
+movement key used to end it on the first pressed frame. Measured: with `D` held still `Slide` (9.13 m/s), with `W` still
+`Slide` (8.94), with `Space` still `Slide`, Ctrl released → `Locomotion`, and on flat ground it ends at **2.08 m/s** against
+`slideStopSpeed` 2.0 with `slideMinSpeed` 5.5 as the separate start threshold. Numbers:
+`docs/tasks/2026-11-17_feel-pass.md` round 3.
 
 **Status (2026-11-17 15:05, this session): her second pass is in, and five of its six items are fixed.** Verdicts on T1–T5:
 dash **ok**, crouch/prone **ok**, mantle **landing ok**, walk speeds **ok** — and she tuned the data herself (committed as
@@ -38,12 +48,11 @@ the sandbox gains a 2.6 m approach step (my call, hers to move).
 
 **Status history (21:45, before her go — kept for the pre-rewrite tree):** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action (2026-11-17 15:05):** **her third playtest** of the same scene — the five fixes are in and probed; the
-questions are now only the ones numbers cannot answer: does the climb read as *into* the wall, does the mantle stop tilting
-the view, does the bob sit right at walk and sprint, does the smoothed look feel responsive or laggy, and does the slide's
-lower eye height sell it. Then her call on merging `motor-rewrite` to `main` (`mode-b-2026-11-13` is the revert point).
-Every value she wants moved is one line in `MovementProfile.asset` / `FeedbackProfile.asset` — including
-`mantlePitchBudget = 0` if she wants the mantle to touch pitch at all.
+**Next action (2026-11-17 18:15):** **her fourth playtest** — press Play and read the corner panel: it names the active
+state every frame, so the slide question now has an answer on screen. What is still hers to settle: whether the readout's
+corner and size work for her, whether a slide should be jumpable (it currently is not, per her "only these two exits"), and
+whether the climb/mantle distance stays acceptable. Then her call on merging `motor-rewrite` to `main`
+(`mode-b-2026-11-13` is the revert point).
 
 **Next action (superseded 2026-11-17: P8 was played — her verdict is the change list above):** P8 (her playtest) — the only gate left. The scene is open in the editor at `Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode is stopped; press Play. What to judge: does the climb→mantle read as one move, can she tell where a dash lands, do the stance keys work under her hands, and is the wall hang worth keeping. Gates P1–P7 are measured and pass (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`). After her verdict: one tuning session against the taste-debt rows, then decide whether `motor-rewrite` merges to `main` — **that merge is hers to say**, with `mode-b-2026-11-13` as the revert point. Vocabulary: plan steps **S1–S8 = ledger phases P1–P8** (P8 her playtest); the plan keeps its S# names.
 
@@ -250,6 +259,14 @@ Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`
   with the floor lowers the velocity. jump or walk or dash or stop holding cntrl to stop sliding"
 - **The ask (verbatim):** "write and describe the plan of how these changes would be implemented with the current movement
   system" — deliverable is a plan, **not code**; nothing was built, no scene was touched (play mode was running).
+- **2026-11-17 18:0x · same session · her third pass (verbatim):** "bob and smoothing: ok" · "mantle and climbing distance: ok
+  fine but still feels slightly dissatisfying but we can move on" · "why am i not sure that i'm actually not sliding? it's
+  not ever clear- i need to know which movement state i'm currently in, as a debug display, written on some corner of the
+  screen which movement is active now" · "what i suspect is happening with the sliding is that if i press WASD or any other
+  button, it goes to that other mode of movement and away from sliding. so, sliding should only go out if: stopped holding
+  cntrl or velocity below threshold- and a different threshold for starting sliding than to the minimum velocity threshold
+  that sliding would stop automatically". Both changes built and probed the same session.
+
 - **2026-11-17 14:5x · same session · her pass on the T1–T5 build (verbatim, in her order):** "climbing: improved, but still
   weird for a different reason: the player body looks to be floating up away from the wall itself, it should close in toward
   the surface" · "mantle currently rotates the camera at the axis that tilts the camera, this was seen from the past" ·
@@ -316,6 +333,15 @@ Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`
   30→0 in 3 spikes (`kills=1`), contact 12/hit, hack 0.50 @0.8 s → door open, blocker off, sentry disarmed.
   **Four defects found and fixed in the pass** (see Status). Play mode exited cleanly, 0 `error CS`.
   **No human has played the new build.**
+
+## Evidence — 2026-11-17 18:15 (play mode, third pass)
+
+Readout live in play mode: `STATE   Locomotion / tier    Walk / speed   0.0 m/s / ground  yes`, updating every frame
+(`frame=8293` when sampled). Slide exits with synthesised input on the 32° ramp at 8 m/s: `D` held → `Slide` 9.13 m/s,
+`W` held → `Slide` 8.94, `Space` → `Slide`, Ctrl released → `Locomotion`, flat ground → exit at `2.08 m/s`
+(`slideStopSpeed` 2.0, `slideMinSpeed` 5.5). Compile 0 `error CS`; scene rebuilt; validator 0 errors / 5 warnings.
+Note for the next session: **play-mode requests are dropped while the editor is importing the rebuilt scene** — the first
+two `isPlaying = true` calls did nothing and only the third took.
 
 ## Evidence — 2026-11-17 15:05 (play mode, second pass)
 
@@ -396,6 +422,9 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-17 | "want to add a smoothing of the camera look generally" | polish | **fixed 2026-11-17 — built**: `lookSmoothing` 0.05 s on the delta; 0.438° on the first frame of a 1.6°/frame move |
 | 2026-11-17 | "slide … also add the lower eye height to it … should accelerate with gravity when going down a slope - doesn't look like this is happening" | friction | **fixed 2026-11-17 — built**: `slideEyeHeight` 0.85 published in the policy; downhill pull re-measured with the real grounded flag (5.00 → 7.26 m/s); last normal retained on a missed probe, stick −2 m/s |
 | 2026-11-17 | "dash: ok" · "crouch, prone: ok" · "mantle: ok landing" · "walk speeds: ok" | — | **approved 2026-11-17** (her words) — the six rows those replace stay closed |
+| 2026-11-17 | "i need to know which movement state i'm currently in, as a debug display, written on some corner of the screen" | blocks-use | **fixed 2026-11-17 — built**: `MotorDebugHud` over a builder-authored canvas; live text verified in play mode |
+| 2026-11-17 | "if i press WASD or any other button, it goes to that other mode of movement and away from sliding … sliding should only go out if: stopped holding cntrl or velocity below threshold" | blocks-use | **fixed 2026-11-17 — built**: the `walkAgain` exit is gone and jump/dash no longer leave a slide; `slideStopSpeed` 2.0 is separate from `slideMinSpeed` 5.5. Probed: D/W/Space all keep `Slide`; flat exit at 2.08 m/s |
+| 2026-11-17 | "mantle and climbing distance: ok fine but still feels slightly dissatisfying but we can move on" | polish | **accepted 2026-11-17** — not fixed by her instruction; the standoff (0.38) and mantle pitch budget (10°) are the two knobs if it comes back |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
 
@@ -409,6 +438,11 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-17 18:15 (-03) — **this session, live editor, play mode, third pass.** The state readout is live and updates every
+frame; the slide's exit rule is the two-condition rule she specified, measured. Compiled 0 `error CS`, scene regenerated,
+validator 0 errors / 5 warnings. **Not verified: feel** of the readout's placement, and whether a slide should be jumpable —
+it is not, by the literal reading of her instruction. Uncommitted at this timestamp: this round's code, scene and docs.
 
 2026-11-17 15:05 (-03) — **this session, live editor, play mode, second pass.** Five fixes compiled (0 `error CS`) and
 probed; every number is in `docs/tasks/2026-11-17_feel-pass.md` round 2. Two of the five were real defects in the build she

@@ -5,6 +5,7 @@ using ActionAdventure.Systems;
 using ActionAdventure.Traversal;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -149,6 +150,46 @@ public static class MovementSandboxBuilder
         MantlePoint vaultPoint = MantleTooling.PlacePoint(vaultWest, Vector3.right,
             1.9f, -0.2f, 2.4f, movementProfile.mantleDefaultDuration, MantleStyle.ClimbOver, MantleSource.Climb, false);
 
+        // ---------- debug HUD: which movement state is active, authored here, filled by MotorDebugHud ----------
+        GameObject hudCanvasObject = new GameObject("Debug HUD Canvas");
+        hudCanvasObject.transform.SetParent(root.transform, false);
+        Canvas hudCanvas = hudCanvasObject.AddComponent<Canvas>();
+        hudCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        CanvasScaler hudScaler = hudCanvasObject.AddComponent<CanvasScaler>();
+        hudScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        hudScaler.referenceResolution = new Vector2(1920f, 1080f);
+        hudScaler.matchWidthOrHeight = 0.5f;
+
+        GameObject hudPanelObject = new GameObject("State Panel", typeof(RectTransform));
+        hudPanelObject.transform.SetParent(hudCanvasObject.transform, false);
+        RectTransform hudPanel = (RectTransform)hudPanelObject.transform;
+        hudPanel.anchorMin = new Vector2(0f, 1f);
+        hudPanel.anchorMax = new Vector2(0f, 1f);
+        hudPanel.pivot = new Vector2(0f, 1f);
+        hudPanel.anchoredPosition = new Vector2(18f, -18f);
+        hudPanel.sizeDelta = new Vector2(300f, 150f);
+        Image hudBackground = hudPanelObject.AddComponent<Image>();
+        hudBackground.color = new Color(0f, 0f, 0f, 0.45f);
+
+        GameObject hudTextObject = new GameObject("State Text", typeof(RectTransform));
+        hudTextObject.transform.SetParent(hudPanelObject.transform, false);
+        RectTransform hudTextRect = (RectTransform)hudTextObject.transform;
+        hudTextRect.anchorMin = Vector2.zero;
+        hudTextRect.anchorMax = Vector2.one;
+        hudTextRect.offsetMin = new Vector2(12f, 8f);
+        hudTextRect.offsetMax = new Vector2(-12f, -8f);
+        Text hudText = hudTextObject.AddComponent<Text>();
+        hudText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (hudText.font == null) Debug.LogWarning("MovementSandboxBuilder: no builtin font for the debug HUD text.");
+        hudText.fontSize = 20;
+        hudText.alignment = TextAnchor.UpperLeft;
+        hudText.color = Color.white;
+        hudText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        hudText.verticalOverflow = VerticalWrapMode.Overflow;
+        hudText.text = "STATE   —";
+
+        MotorDebugHud debugHud = hudCanvasObject.AddComponent<MotorDebugHud>();
+
         // ---------- wiring (AddComponent never fills references) ----------
         Wire(motor, "profile", movementProfile);
         Wire(motor, "feedback", feedbackProfile);
@@ -156,6 +197,8 @@ public static class MovementSandboxBuilder
         Wire(feedback, "motor", motor);
         Wire(feedback, "rig", rig);
         Wire(feedback, "profile", feedbackProfile);
+        Wire(debugHud, "motor", motor);
+        Wire(debugHud, "label", hudText);
         Wire(combat, "view", cameraObject.transform);
         Wire(combat, "movement", motor);
         Wire(door, "blocker", doorObject.GetComponent<Collider>());
@@ -170,6 +213,7 @@ public static class MovementSandboxBuilder
 
         AssertWired(motor, "profile", "feedback", "rig");
         AssertWired(feedback, "motor", "rig", "profile");
+        AssertWired(debugHud, "motor", "label");
         AssertWired(rig, "body", "pivot", "view", "profile", "feedback");
         AssertWired(combat, "view", "movement");
         AssertWired(sentryOne, "target", "bodyRenderer");

@@ -25,7 +25,7 @@ MonoBehaviour:
   proneSpeed: 1.2
   groundAcceleration: 24
   airAcceleration: 8
-  groundDrag: 3
+  groundDrag: 4
   sprintExitSpeed: 4
   groundSteerDegrees: 220
   proneHoldTime: 0.22
@@ -33,6 +33,7 @@ MonoBehaviour:
   jumpHeight: 1.4
   gravity: -22
   lookSensitivity: 0.08
+  lookSmoothing: 0.03
   standPitchLimit: 82
   pronePitchLimit: 45
   dashSpeed: 26
@@ -40,8 +41,10 @@ MonoBehaviour:
   dashCooldown: 0.45
   airDashCharges: 1
   dashExitRetain: 0.32
-  climbSpeed: 5.46
-  climbLateralSpeed: 4.16
+  climbSpeed: 5.6
+  climbLateralSpeed: 2.8
+  climbStandoff: 0.38
+  climbCloseSpeed: 2.5
   climbPitchLimit: 35
   climbRollDegrees: 5
   hangDelay: 0.25
@@ -56,12 +59,14 @@ MonoBehaviour:
   wallJumpOut: 5.2
   wallJumpUp: 6.5
   wallJumpLock: 0.15
-  slideMinSpeed: 4.5
+  slideMinSpeed: 5.5
   slideMinSlopeDegrees: 8
-  slideSpeedCap: 9
+  slideSpeedCap: 25
   slideGravityScale: 1
-  slideFlatFriction: 6
+  slideFlatFriction: 5
   slideVelocityFriction: 0.25
   slideSteerDegrees: 90
   slideHeight: 1
+  slideEyeHeight: 0.85
+  mantlePitchBudget: 10
   slideMinDuration: 0.15
