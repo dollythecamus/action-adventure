@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: MovementProfile
   m_EditorClassIdentifier: Assembly-CSharp::ActionAdventure.Player.MovementProfile
   bodyRadius: 0.32
-  standHeight: 1.8
+  standHeight: 1.68
   crouchHeight: 1.2
   proneHeight: 0.7
-  eyeStand: 1.62
+  eyeStand: 1.54
   eyeCrouch: 1.15
-  eyeProne: 0.55
+  eyeProne: 0.45
   walkSpeed: 4.16
   sprintSpeed: 7.8
-  crouchSpeed: 2.34
-  proneSpeed: 1.17
+  crouchSpeed: 2.3
+  proneSpeed: 1.2
   groundAcceleration: 24
   airAcceleration: 8
-  groundDrag: 3.5
+  groundDrag: 3
   sprintExitSpeed: 4
   groundSteerDegrees: 220
   proneHoldTime: 0.22
