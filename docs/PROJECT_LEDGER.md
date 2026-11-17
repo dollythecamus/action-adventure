@@ -528,6 +528,15 @@ measurement, as labelled in the task doc) and **feel**.
 
 ## Last verified
 
+2026-11-17 19:32 (-03) — **status question answered from the plan, read-only on code.** Measured this pass: one scene exists
+(`Assets/_Project/Scenes/99_MovementSandbox.unity`), **0 `.anim` assets**, and **no player build anywhere in the tree** (no
+`*.x86_64`, `*.exe`, `Build*/`, `*_Data/`), so the itch.io/`P1x` delivery gate has nothing behind it yet. Deadline
+2026-12-04 is **17 days** out. Two stale plan lines corrected in place: §6's schedule row still read "Next: Chloe's playtest
+and movement feedback", and §5 still called the climb/flight sandbox "the only approved prototype" with "her playtest is
+next" — the movement sprint is done and accepted.
+
+## Last verified
+
 2026-11-17 19:15 (-03) — **documentation pass, no behaviour touched.** `refresh_unity` compiled the rewritten profile
 scripts: `Assembly-CSharp.dll` rebuilt 19:12:30, **0 `error CS`** in `Logs/Editor.log`. Both assets re-saved through the
 editor and their name→value maps compared before/after (72 keys `MovementProfile`, 32 `FeedbackProfile`, **0 differences**,

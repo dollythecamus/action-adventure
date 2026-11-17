@@ -124,7 +124,7 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 
 **Current direction (D22, 2026-11-12).** Set the game in a place controlled by robot AI; a human with an embodied brain interface hacks environmental systems, moves through levels and defeats robot enemies. The design priority is a fun, mechanics-led action/adventure; narrative remains deliberately lean. D22 supersedes D4, D6, D8–D10 and D19 where they made coexistence, human security, research/observation or a policy payoff load-bearing; D20's safe-channel purpose is also superseded. D5/D7's embodied brain interface remains. D11's all-women presentation is not revisited here. Earlier coexistence, nonhuman-AI, body/wire and ecology ideas are optional undercurrent, not required worldbuilding or gameplay content.
 
-Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is the eventual base plus a procedural-visual layer, with exact pack/import deferred until whole-project scope is bounded. D21's climb/flight sandbox is the only approved gameplay prototype; Chloe's playtest is next. D22 resets the game's frame to movement, environmental hacking and robot combat. D19's observation loop and D20's safe-channel puzzle purpose are superseded; the five optional mechanics remain undefined and should be chosen for fun and mechanical identity after testing movement, not to satisfy old lore. Robot-enemy designs and bosses remain open. Do not implement unrelated gameplay or import an asset pack before scope/schedule re-baselining.
+Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is the eventual base plus a procedural-visual layer, with exact pack/import deferred until whole-project scope is bounded. D21's climb/flight sandbox was the only approved gameplay prototype; it became the motor rewrite and its five playtest rounds closed on 2026-11-17, accepted. D22 resets the game's frame to movement, environmental hacking and robot combat. D19's observation loop and D20's safe-channel puzzle purpose are superseded; the five optional mechanics remain undefined and should be chosen for fun and mechanical identity after testing movement, not to satisfy old lore. Robot-enemy designs and bosses remain open. Do not implement unrelated gameplay or import an asset pack before scope/schedule re-baselining.
 ## 6. Schedule — full project remains unbaselined
 
 The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. On 2026-11-12 Chloe explicitly authorized a bounded movement-prototype experiment before the full re-baseline: a generic sandbox comparing climb and flight, tuned toward precise/readable control. This authorizes only this movement work. After her playtest, re-baseline remaining scope, cuts and gates against the deadline before starting unrelated gameplay or importing packs.
@@ -133,7 +133,8 @@ The 2026-12-04 deadline remains hard. The former schedule is superseded and must
 |---|---|
 | Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
 | Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
-| Next | Chloe's playtest and movement feedback; then scope/schedule re-baseline for remaining work |
+| **Done 2026-11-17** | The movement sprint: motor rewrite (S1–S7), five feel rounds (T1–T8), her verdict "i'm satisfied with the movement like this for now". Accepted; the branch is not yet merged to `main` |
+| **Next** | **Scope/schedule re-baseline for everything after movement** — the plan's own gate (§5, §8 owed #3). Nothing else starts until it decides the playable scope, the cuts and the phase list against 2026-12-04 |
 
 
 ## 7. Cut list — superseded pending re-baseline
