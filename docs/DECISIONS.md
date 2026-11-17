@@ -534,3 +534,13 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 **Her wording (verbatim).** "when we get to it- we'll write the blueprint and design deliverable in markdown and solve the notion gap later"
 
 **Reconciled.** Markdown is the working authoring format for the blueprint and design deliverable. The previous class deliverable/rubric and the eventual Notion workflow remain to be checked before final submission; this decision defers that integration rather than claiming it is solved.
+
+---
+
+## D37 — Keep slice-first order and target full brief by deadline (2026-11-17)
+
+**Choice.** Keep the first playable slice first, but target full course-brief coverage by 2026-12-04; estimate the remaining requirements before implementation.
+
+**Her wording (verbatim from the choice form).** "Keep the slice first, but target full brief coverage by Dec 4; do a separate effort estimate for the remaining requirements before implementation."
+
+**Reconciled.** The slice remains the first build target; the 18 game requirements and both cross-class deliverables remain in the deadline target. `PLAN.md` §6 records a provisional 103–171-hour estimate (137-hour midpoint) and its assumptions. This is not yet a confirmed availability budget or permission to begin implementation; the next decision is whether the estimated effort can be made available before the deadline.

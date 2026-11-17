@@ -1,8 +1,8 @@
 # Action/Adventure — build plan
 
-Revision 19 · 2026-11-17 · D22 remains the current game frame. The movement sprint is complete and accepted. D31–D35 define the first playable slice and select it for the level-design assignment. D36 chooses Markdown-first authoring, with the Notion gap deferred. Chloe estimates **11+ hours** available through the hard **2026-12-04** deadline; the session distribution and scope cuts still need to be baselined.
+Revision 20 · 2026-11-17 · D22 remains the current game frame. The movement sprint is complete and accepted. D31–D36 define the first playable slice, its assignment use, and Markdown-first authoring. D37 keeps the slice first while targeting full brief coverage by **2026-12-04**, and requires an effort estimate before implementation. The estimate is **103–171 hours** (planning midpoint **137 hours**); actual available time is not confirmed.
 
-Status: **Movement sprint complete and accepted 2026-11-17.** Next: finish the scope/cut decision and re-baseline phases against 2026-12-04 using Chloe's estimate of 11+ available hours. The first playable slice is one lower-tower entry / first-terrace blockout, rising through dense terrace pockets toward a landmark visible ahead, with one melee pursuer in its initial encounter; this same slice is the level-design assignment level. Keep the full-height non-playable tower experiment separate. Author the blueprint and design deliverable in Markdown; resolve the Notion gap when those artifacts are due. Exact footprint, landmark identity/placement, pursuer details, wider roster, cuts and phase gates remain open; no post-movement gameplay implementation begins until the re-baseline is complete.
+Status: **Movement sprint complete and accepted 2026-11-17.** Next: confirm whether the estimated **137-hour** full-brief effort can be made available before 2026-12-04, then finalize dated phases and gates. The first playable slice is one lower-tower entry / first-terrace blockout, rising through dense terrace pockets toward a landmark visible ahead, with one melee pursuer in its initial encounter; this same slice is the level-design assignment level. Keep the full-height non-playable tower experiment separate. Author the blueprint and design deliverable in Markdown; resolve the Notion gap when those artifacts are due. No post-movement gameplay implementation begins until the full-scope estimate and schedule are agreed.
 
 ## 0. Facts this plan is built on (verified 2026-11-07)
 
@@ -126,16 +126,45 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 
 Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is the eventual base plus a procedural-visual layer, with exact pack/import deferred until whole-project scope is bounded. D21's climb/flight sandbox was the only approved gameplay prototype; it became the motor rewrite and its five playtest rounds closed on 2026-11-17, accepted. D22 resets the game's frame to movement, environmental hacking and robot combat. D19's observation loop and D20's safe-channel puzzle purpose are superseded; the five optional mechanics remain undefined and should be chosen for fun and mechanical identity, not to satisfy old lore. Robot-enemy designs and bosses remain open. D31–D36 define one playable lower-entry slice, its melee-pursuer encounter, its rising dense-pocket route, its use as the level-design assignment, and Markdown-first authoring with Notion resolution deferred. The full-height non-playable tower experiment remains a separate reference. Do not implement post-movement gameplay or import an asset pack before scope/schedule re-baselining.
 
-## 6. Schedule — full project remains unbaselined
+## 6. Schedule and effort estimate — full-brief target, dates not yet baselined
 
-The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. On 2026-11-12 Chloe explicitly authorized a bounded movement-prototype experiment before the full re-baseline: a generic sandbox comparing climb and flight, tuned toward precise/readable control. That movement sprint is now complete and accepted. The next gate is a re-baseline of remaining playable scope, cuts and gates against the deadline. D31 sets one playable tower slice plus its needed enemy roles; D32 selects the lower-tower entry / first terrace district; D33 selects one melee pursuer for the initial encounter; D34 sets a rising sequence of dense terrace pockets toward a visible landmark; D35 uses this same slice for the level-design assignment; D36 specifies Markdown-first authoring, with the Notion gap deferred. Chloe estimates 11+ hours through the deadline, but the distribution is unspecified. The full-height non-playable tower experiment remains separate. Exact footprint/connections, landmark identity/placement, pursuer details, wider enemy roster, assignment rubric, cuts and phase list still need to be set before implementation.
+The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. The movement sprint is complete and accepted. D31–D36 set the slice-first direction; D37 keeps that order while targeting all 18 game requirements plus both cross-class deliverables by the deadline, with a separate estimate required before implementation. The full-height non-playable tower experiment remains separate.
+
+**Measured starting point.** The tracked scenes are the Unity sample scene and `99_MovementSandbox`; no playable tower-slice scene is tracked. The motor is built and accepted, including locomotion, crouch/prone, jump/fall, dash, climb/mantle, wall hang, wall jump and slide. The generated movement sandbox also contains prototype `PlayerCombat`, `SentryDrone`, `HackConsole` and `SecurityDoor` systems. Those are not yet a production level or a full enemy FSM. Cinemachine is installed, but the current player camera is a custom rig. `Vault`, `WallRun`, `Grapple` and `Impact` are unbuilt; the implemented jump is single-jump with coyote/buffer grace, not double jump. The previous landing prediction marker was removed. These facts bound the estimates below; the scene/asset state still needs to be verified at each implementation phase.
+
+**Planning estimate (not an availability claim).** A slice-first package is estimated at **24 hours**: route/scope baseline 2h; playable slice blockout 6h; one melee pursuer 5h; encounter integration and playtest 4h; Markdown blueprint/design deliverables 3h; verification/freeze 2h; buffer 2h. This covers the first slice and its level-design assignment, not the entire brief.
+
+| Additional work after the slice-first package | Brief rows / evidence | Estimated hours |
+|---|---|---:|
+| Story, dialogue and playable tutorial | 1–3; no production narrative/tutorial systems are present | 7–13 |
+| Melee/ranged/magic weapon breadth and Cinemachine integration | 4; current data-spike prototype is not the required three-weapon set | 5–9 |
+| Ranged enemy and fuller five-state FSM beyond the slice pursuer | 5; current sentry has simple patrol/chase/contact behavior | 4–7 |
+| Three distinct bosses and arenas | 6; no boss system or boss scenes are present | 12–20 |
+| Puzzle/item systems beyond the hack-console/door prototype | 7 | 2–4 |
+| Production diegetic/spatial interfaces | 8; the sandbox also has a screen-space debug panel that must not ship as player UI | 2–4 |
+| Character/UI/environment animation, plus 3 enemies + 1 boss and 8 actions | 9 and animation assignment; assumes suitable imported rigs/clips can be found | 12–24 |
+| Core-loop integration and tuning | 10 | 2–4 |
+| Low-poly kit selection and project integration | 11; exact Quaternius pack/version is unverified | 3–6 |
+| Lighting, fog, AO, post-processing and occlusion bake | 12; URP is configured, per-level setup is not | 2–4 |
+| Shaders and particles | 13; packages are available, authored effects are not | 2–5 |
+| Remaining traversal verbs and grapple target types | 14; see missing verbs above | 6–10 |
+| Diegetic start and save | 15; no production start/save flow is present | 3–5 |
+| Epic endgame sequence beyond the final boss fight | 16 | 4–7 |
+| Choose and implement five optional mechanics | 17; choices remain open and are taste decisions | 8–16 |
+| Theme write-up | 18; theme is already chosen in D22 | 0–1 |
+| Build, clean-folder launch checks and itch.io delivery | project deliverables in §2 | 5–8 |
+| **Additional work estimate** | **Rows 1–18 and project delivery, with slice work not counted twice** | **79–147** |
+
+The level-design document and blueprint (cross-class requirement 19) are included in the 24-hour slice package; the animation assignment (cross-class requirement 20) is included in the animation estimate above. Therefore the estimated full effort is **103–171 hours**, with a **137-hour planning midpoint**. This is a rough estimate, not a promise: it assumes blockout geometry, reuse of the motor and existing prototypes, suitable CC0 character/animation assets, and no major rubric-driven redesign. The Markdown authoring time is included; Notion migration is not. The previous class rubric/headings and asset availability remain unverified.
+
+From 2026-11-18 through 2026-12-03 there are 16 development days if 2026-12-04 is reserved for freeze/submission. The estimated range implies **6.4–10.7 hours per development day** (midpoint 8.6). Chloe earlier estimated 11+ total hours; that does not establish capacity for this full-coverage target. **No dated phase schedule or implementation authorization is inferred from this estimate.** The next gate is to reconcile the required effort with available hours, then set phase order, acceptance gates and cuts without moving the deadline.
 
 | Status | Work |
 |---|---|
 | Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
 | Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
 | **Done 2026-11-17** | The movement sprint: motor rewrite (S1–S7), five feel rounds (T1–T8), her verdict "i'm satisfied with the movement like this for now". Accepted; the branch is not yet merged to `main` |
-| **Next** | **Finish the scope/cut decision, then re-baseline phases** — plan around the agreed lower-entry slice and melee pursuer, use that slice for the level-design assignment, and author its blueprint/design deliverable in Markdown (D31–D36). Use 11+ hours as the current availability estimate; exact distribution is unknown. Keep the full-height experiment separate. Set requirement coverage, cuts, phase gates, and acceptance checks against 2026-12-04 before implementation. |
+| **Next** | Reconcile the **103–171h** full-brief estimate with actual available time, then set the dated phase schedule and gates. Keep slice first; do not begin implementation before this schedule is agreed. |
 
 
 ## 7. Cut list — superseded pending re-baseline
@@ -150,7 +179,7 @@ The previous cut order is not approved for the 2026-12-04 deadline. The movement
 
 1. Define five optional mechanics for fun and mechanical identity during the re-baseline, not to satisfy the superseded D20 safe-channel story.
 2. D33 chooses one melee pursuer for the first slice's initial encounter. Its identity/behavior and the wider enemy roster, including the three required boss identities/placement, remain open. D23 requires one animation-class showcase boss and two lower-polish programming-class bosses.
-3. Re-baseline playable scope and phase schedule against 2026-12-04; Chloe decides ambition/cuts. D31–D36 set one lower-tower entry / first-terrace blockout, rising through dense pockets toward a landmark, with a single melee pursuer in its initial encounter; the same slice is the level-design assignment level, with Markdown-first authoring and Notion resolution deferred. Available time is estimated at 11+ hours, distribution unspecified. Exact footprint/connections, landmark identity/placement, pursuer behavior, wider roster, cuts, requirement mapping and gates remain to be decided.
+3. Re-baseline playable scope and phase schedule against 2026-12-04; Chloe decides ambition/cuts. D31–D37 keep one lower-tower entry / first-terrace slice with one melee pursuer first, use it for the level-design assignment, and still target full coverage by the deadline. The current effort estimate is 103–171h (137h midpoint), while actual availability beyond the earlier 11+ hour estimate is unconfirmed. Reconcile the gap before implementation; exact footprint/connections, landmark identity/placement, pursuer behavior, wider roster, rubric and phase gates remain open.
 4. Exact Quaternius pack/version and asset scope, after re-baselining.
 5. Design document language: PT-BR, English, or both.
 6. Level-design assignment: D35 selects the first playable slice as the assignment level; D36 selects Markdown-first authoring and defers the Notion gap. The prior-class rubric/headings and the eventual Notion submission workflow remain to be checked before final delivery.
