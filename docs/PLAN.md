@@ -1,8 +1,8 @@
 # Action/Adventure — build plan
 
-Revision 13 · 2026-11-12 · D22 replaces the narrative-led coexistence/observation frame with a lean robot-AI-controlled setting and mechanics-first action/adventure: a human with an embodied brain interface hacks systems, traverses levels and defeats robot enemies. Earlier worldbuilding is optional subtext, not a gameplay constraint. D21's bounded climb/flight sandbox remains the only approved prototype; whole-project scope/schedule are still unbaselined against the hard **2026-12-04** deadline.
+Revision 14 · 2026-11-17 · D22 remains the current game frame. The movement sprint is complete and accepted; D31 records the selected first-slice direction for the post-movement re-baseline. Scope and schedule remain unbaselined against the hard **2026-12-04** deadline.
 
-Status: **P0 scaffold landed; bounded movement comparison built.** The sandbox scene has climb and flight routes. Next: Chloe playtests both and reports what feels fun/unclear; iterate movement before defining more mechanics. No broader gameplay implementation or asset import is authorized before scope/schedule re-baselining. See D22 for superseded narrative decisions and `docs/DECISIONS.md` for current/open design state.
+Status: **Movement sprint complete and accepted 2026-11-17.** Next: re-baseline the remaining scope and schedule against 2026-12-04. The selected first-slice direction is one playable tower slice (one scene/level blockout) plus the enemy roles it needs, then deepen both systems. Keep the full-height non-playable tower experiment separate. The exact slice, roles, cuts and phase gates remain open; no post-movement gameplay implementation begins until the re-baseline is complete. See D22 for superseded narrative decisions and `docs/DECISIONS.md` for current/open design state.
 
 ## 0. Facts this plan is built on (verified 2026-11-07)
 
@@ -124,22 +124,23 @@ Same 18 rows as the checklist in `docs/ASSIGNMENT.md`, in the same order.
 
 **Current direction (D22, 2026-11-12).** Set the game in a place controlled by robot AI; a human with an embodied brain interface hacks environmental systems, moves through levels and defeats robot enemies. The design priority is a fun, mechanics-led action/adventure; narrative remains deliberately lean. D22 supersedes D4, D6, D8–D10 and D19 where they made coexistence, human security, research/observation or a policy payoff load-bearing; D20's safe-channel purpose is also superseded. D5/D7's embodied brain interface remains. D11's all-women presentation is not revisited here. Earlier coexistence, nonhuman-AI, body/wire and ecology ideas are optional undercurrent, not required worldbuilding or gameplay content.
 
-Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is the eventual base plus a procedural-visual layer, with exact pack/import deferred until whole-project scope is bounded. D21's climb/flight sandbox was the only approved gameplay prototype; it became the motor rewrite and its five playtest rounds closed on 2026-11-17, accepted. D22 resets the game's frame to movement, environmental hacking and robot combat. D19's observation loop and D20's safe-channel puzzle purpose are superseded; the five optional mechanics remain undefined and should be chosen for fun and mechanical identity after testing movement, not to satisfy old lore. Robot-enemy designs and bosses remain open. Do not implement unrelated gameplay or import an asset pack before scope/schedule re-baselining.
+Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is the eventual base plus a procedural-visual layer, with exact pack/import deferred until whole-project scope is bounded. D21's climb/flight sandbox was the only approved gameplay prototype; it became the motor rewrite and its five playtest rounds closed on 2026-11-17, accepted. D22 resets the game's frame to movement, environmental hacking and robot combat. D19's observation loop and D20's safe-channel puzzle purpose are superseded; the five optional mechanics remain undefined and should be chosen for fun and mechanical identity, not to satisfy old lore. Robot-enemy designs and bosses remain open. D31 selects one playable tower slice plus the enemy roles it needs as the first post-movement scope; the full-height non-playable tower experiment remains a separate reference. Do not implement post-movement gameplay or import an asset pack before scope/schedule re-baselining.
+
 ## 6. Schedule — full project remains unbaselined
 
-The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. On 2026-11-12 Chloe explicitly authorized a bounded movement-prototype experiment before the full re-baseline: a generic sandbox comparing climb and flight, tuned toward precise/readable control. This authorizes only this movement work. After her playtest, re-baseline remaining scope, cuts and gates against the deadline before starting unrelated gameplay or importing packs.
+The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. On 2026-11-12 Chloe explicitly authorized a bounded movement-prototype experiment before the full re-baseline: a generic sandbox comparing climb and flight, tuned toward precise/readable control. That movement sprint is now complete and accepted. The next gate is a re-baseline of remaining playable scope, cuts and gates against the deadline. D31 sets its first-slice direction: one playable tower slice (one scene/level blockout) plus the enemy roles needed for it, then deepen both; keep the full-height non-playable tower experiment separate. The exact slice, enemy roles/behaviors, requirement mapping, cuts and phase list still need to be set before implementation.
 
 | Status | Work |
 |---|---|
 | Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
 | Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
 | **Done 2026-11-17** | The movement sprint: motor rewrite (S1–S7), five feel rounds (T1–T8), her verdict "i'm satisfied with the movement like this for now". Accepted; the branch is not yet merged to `main` |
-| **Next** | **Scope/schedule re-baseline for everything after movement** — the plan's own gate (§5, §8 owed #3). Nothing else starts until it decides the playable scope, the cuts and the phase list against 2026-12-04 |
+| **Next** | **Scope/schedule re-baseline for everything after movement** — first-slice direction is one playable tower scene/level blockout plus its needed enemy roles, then deepen both (D31). Keep the full-height non-playable tower experiment separate. Choose the specific slice, roles/behaviors, requirement mapping, cuts and phase gates against 2026-12-04 before implementation. |
 
 
 ## 7. Cut list — superseded pending re-baseline
 
-The previous cut order is not approved for the 2026-12-04 deadline. Reconsider cuts and retained requirements after the movement playtest and mechanics-first scope re-baseline; the prior list is preserved in git history.
+The previous cut order is not approved for the 2026-12-04 deadline. The movement sprint is complete; reconsider cuts and retained requirements during the post-movement scope re-baseline. The prior list is preserved in git history.
 
 ## 8. Decisions
 
@@ -147,9 +148,9 @@ The previous cut order is not approved for the 2026-12-04 deadline. Reconsider c
 
 **Still owed:**
 
-1. Chloe's playtest of climb and flight; then define five optional mechanics around what feels fun and distinct, not the superseded D20 safe-channel story.
-2. Robot-enemy designs, behaviors and the three required boss identities/placement — now also shaped by D23: one of the three bosses becomes the animation-class showcase and should be chosen with this in mind.
-3. Re-baseline playable scope and phase schedule against 2026-12-04 after movement playtest; Chloe decides ambition/cuts. D23's prioritization rule is part of that re-baseline.
+1. Define five optional mechanics for fun and mechanical identity during the re-baseline, not to satisfy the superseded D20 safe-channel story.
+2. Robot-enemy designs/behaviors and the three required boss identities/placement remain open. D23 requires one animation-class showcase boss and two lower-polish programming-class bosses; D31 starts with only the roles needed by the selected first slice.
+3. Re-baseline playable scope and phase schedule against 2026-12-04; Chloe decides ambition/cuts. D31 sets the first-slice direction to one playable tower scene/level blockout plus its needed enemy roles, then deepen both. The exact slice, roles, cuts, requirement mapping and gates remain to be decided.
 4. Exact Quaternius pack/version and asset scope, after re-baselining.
 5. Design document language: PT-BR, English, or both.
 6. Level-design assignment: which level to argue for, what blueprint format, and deliverable language (ties into Q5 and the level-design class rubric — rubric not yet provided).
@@ -159,7 +160,7 @@ The previous cut order is not approved for the 2026-12-04 deadline. Reconsider c
 
 | Risk | Mitigation |
 |---|---|
-| Deadline and unbaselined wider scope: 22 calendar days (from 2026-11-12) and 18 assignment requirements; only the bounded movement experiment is approved | Re-baseline remaining scope; do not promise all rows without a feasible plan |
+| Deadline and unbaselined wider scope: 18 assignment requirements remain against 2026-12-04. The first-slice direction is chosen, but the exact slice, enemy roles, cuts, requirement mapping and gates are not | Re-baseline before implementation; do not promise all rows without a feasible plan |
 | **Asset fit / animation workload** | Quaternius is the selected foundation, but exact package contents/Unity fit and procedural-visual effort are unverified; select pack(s), then bound a representative procedural prototype to the re-baselined scope |
 | Three bosses is the largest single block | one `BossBrain` + phase table; arenas in separate scenes |
 | **Cross-class scope: 3 assignments, 1 deadline (D23)** | Polish split: animation-class boss gets full work; other 2 programming-class bosses are minimum-viable; level-design document is a standalone artifact. Re-baseline the schedule against this asymmetric load |
@@ -174,8 +175,7 @@ Five decisions taken by Chloe (`DECISIONS.md` D25) after playtest 2; checkpoint 
 tree before any of it. Every behavioural gate in §10.10 was measured in play mode (mantle 4/4 at 0.50 s, climb
 4.20 m/s, dash direction + marker 0.147 m, camera clamps ±82/±35/±45, stances 3.2/6.0/1.8/0.9, hang 2 s no slip,
 wall jump away + up, all four events), and the pass found and fixed four defects — see
-`docs/tasks/2026-11-13_motor-rewrite.md`. **S8, her playtest, is the only gate still open**; nothing merges to `main`
-until she says so. `docs/features/motor.md` is the built state.
+`docs/tasks/2026-11-13_motor-rewrite.md`. **S8, her playtest, was completed on 2026-11-17 and movement was accepted** (see §11); the branch remains unmerged to `main` until she decides. `docs/features/motor.md` is the built state.
 
 ### 10.1 Why a rewrite instead of more branches
 

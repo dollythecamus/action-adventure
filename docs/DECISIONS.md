@@ -472,3 +472,15 @@ order matches the Inspector. **No field, type or value changed** — proven by c
 against `HEAD` (62 + 22, nothing added or lost, no default moved) and by diffing each asset's name→value map across the
 save (72 + 32 keys, zero differences). The rule applies to future tuning surfaces in this project: when a number's
 provenance matters, it goes in this file, and the designer's sheet says only what the number does.
+
+---
+
+## D31 — First playable tower slice and enemy scope (2026-11-17)
+
+**Choice.** The first post-movement playable scope is one tower slice: one playable scene/level blockout plus only the enemy roles needed for that slice. Deepen both systems after the initial slice. Keep the full-height non-playable tower experiment separate as a reference; plan the playable slice separately.
+
+**Her wording (verbatim from chat and the choice form).** "I suggest we go ahead with starting creating the scene and levels, and also elaborating enemies. then we work on building each of these systems deeper." · "One playable tower slice (one scene/level blockout) plus the enemy roles needed for it; deepen both after" · "Keep it as a separate non-playable reference experiment; plan the playable slice separately"
+
+**What this narrows.** The first suggestion named a broad order. The selected form bounds its first step to one playable slice and its needed enemy roles, with deeper work later. The separate full-height experiment is not the playable slice.
+
+**Reconciled.** `PLAN.md` §§5, 6, and 8 carry this as the first-slice direction for the post-movement scope/schedule re-baseline. The plan's re-baseline gate remains: the exact level segment, enemy roles/behaviors, requirement mapping, cuts, and phase gates still need to be set against the deadline. The one-slice choice does not specify those details.
