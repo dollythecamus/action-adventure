@@ -1,6 +1,17 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 14:35 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+Updated: 2026-11-17 15:05 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+
+**Status (2026-11-17 15:05, this session): her second pass is in, and five of its six items are fixed.** Verdicts on T1–T5:
+dash **ok**, crouch/prone **ok**, mantle **landing ok**, walk speeds **ok** — and she tuned the data herself (committed as
+hers: stand 1.68, eye stand 1.54, eye prone 0.45, crouch 2.3, prone 1.2, drag 3, bob amp 0.03 / reference 8). Fixed this
+round: the climb **held her a metre off the wall** (it preserved the grab distance; now it closes to `climbStandoff` 0.38 —
+measured 1.00 → 0.40 m), the mantle script was **a 42°→8° pitch swing with zero yaw** (now yaw aligns and pitch may move at
+most `mantlePitchBudget` 10° — 42.2 → 32.3, and 0 removes it), the **walk bob** is sub-linear in speed (sprint 1.25× walk,
+measured 0.036 vs 0.045 pk2pk), smoothed, and lateral as well as vertical, **mouse look is smoothed** (0.05 s: 0.438° on
+the first frame of a 1.6°/frame move, 80.6 of 84.8° total after 53 frames), and the slide got **its own eye height 0.85**
+plus a downhill pull that now works **with the real grounded flag** (5.00 → 7.26 m/s down the 32° ramp). Numbers:
+`docs/tasks/2026-11-17_feel-pass.md` round 2. **Still hers to feel.**
 
 **Status (2026-11-17 14:35, this session): T1–T5 are BUILT and PROBE-VERIFIED; feeling them is the only thing left.** Her
 "offload these phases and let me playtest again when the changes are up" was executed in **Offloading** mode. Shipped: the
@@ -27,13 +38,12 @@ the sandbox gains a 2.6 m approach step (my call, hers to move).
 
 **Status history (21:45, before her go — kept for the pre-rewrite tree):** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action (2026-11-17 14:35):** **her playtest of the T1–T5 build.** The scene is open in the editor at
-`Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode stopped; press Play. What to judge: does `Space` at a wall feel
-like climbing rather than a second system; does a horizontal dash read as controllable without the marker; is the walk speed
-right now (+30 %); do the crouch→prone transitions feel smooth; does the slide on the warm ramp hold momentum and release
-where she expects; is the mantle landing where she was standing. Then the tuning round, then her call on merging
-`motor-rewrite` to `main`. Phases T1–T5 done, T6 (full re-probe at the new numbers) done as part of this pass; the plan's own
-feel gates stay hers.
+**Next action (2026-11-17 15:05):** **her third playtest** of the same scene — the five fixes are in and probed; the
+questions are now only the ones numbers cannot answer: does the climb read as *into* the wall, does the mantle stop tilting
+the view, does the bob sit right at walk and sprint, does the smoothed look feel responsive or laggy, and does the slide's
+lower eye height sell it. Then her call on merging `motor-rewrite` to `main` (`mode-b-2026-11-13` is the revert point).
+Every value she wants moved is one line in `MovementProfile.asset` / `FeedbackProfile.asset` — including
+`mantlePitchBudget = 0` if she wants the mantle to touch pitch at all.
 
 **Next action (superseded 2026-11-17: P8 was played — her verdict is the change list above):** P8 (her playtest) — the only gate left. The scene is open in the editor at `Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode is stopped; press Play. What to judge: does the climb→mantle read as one move, can she tell where a dash lands, do the stance keys work under her hands, and is the wall hang worth keeping. Gates P1–P7 are measured and pass (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`). After her verdict: one tuning session against the taste-debt rows, then decide whether `motor-rewrite` merges to `main` — **that merge is hers to say**, with `mode-b-2026-11-13` as the revert point. Vocabulary: plan steps **S1–S8 = ledger phases P1–P8** (P8 her playtest); the plan keeps its S# names.
 
@@ -240,6 +250,19 @@ Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`
   with the floor lowers the velocity. jump or walk or dash or stop holding cntrl to stop sliding"
 - **The ask (verbatim):** "write and describe the plan of how these changes would be implemented with the current movement
   system" — deliverable is a plan, **not code**; nothing was built, no scene was touched (play mode was running).
+- **2026-11-17 14:5x · same session · her pass on the T1–T5 build (verbatim, in her order):** "climbing: improved, but still
+  weird for a different reason: the player body looks to be floating up away from the wall itself, it should close in toward
+  the surface" · "mantle currently rotates the camera at the axis that tilts the camera, this was seen from the past" ·
+  "walking head bob looks bad. it is not supposed to scale so much with velocity when sprinting, slightly higher but not by
+  much, not linearly scaled with velocity. also i reduced these rates at the FeedbackProfile data file. it would be improved
+  by a smoothing of that camera movement, and not just a straight vertical bob, a slight horizontal too" · "want to add a
+  smoothing of the camera look generally" · "dash: ok" · "crouch, prone: ok" · "slide: also add the lower eye height to it,
+  like done with crouch and prone. feels like it keeps the momentum ok, but also should accelerate with gravity when going
+  down a slope- doesn't look like this is happening from playing with it" · "mantle: ok landing" · "walk speeds: ok,
+  changed some rates just a bit in the data" · **standing instruction (verbatim):** "my changes to those data files are
+  unstaged, commit them for me- accept these kinds of changes to the files when i make the changes". Her direct edits to
+  `Assets/_Project/Data/*.asset` are hers: committed as their own commit, never reverted, never re-asked.
+
 - **2026-11-17 14:37 · same session · mode switch to Offloading (verbatim):** "ok offload these phases and let me playtest
   again when the changes are up". T1–T5 built and probed in this session, T6's re-probe included; the scene is rebuilt and
   waiting on her Play. Nothing in the plan was re-scoped; the two ambiguities she left open were resolved by her five answers
@@ -294,6 +317,14 @@ Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`
   **Four defects found and fixed in the pass** (see Status). Play mode exited cleanly, 0 `error CS`.
   **No human has played the new build.**
 
+## Evidence — 2026-11-17 15:05 (play mode, second pass)
+
+Numbers and commands: `docs/tasks/2026-11-17_feel-pass.md` (round 2 section). Climb gap `1.00 → 0.40`; mantle
+`bodyYaw 0.0` with pitch `42.2 → 32.3` (budget 10, not 42 → 8); bob peak-to-peak walk `0.036 m` Y / `0.021 m` X vs sprint
+`0.045 m` Y; look smoothing `0.438°` first frame, `80.6/84.8°` after 53 frames; slide eye policy `0.85` and `5.00 → 7.26 m/s`
+downhill with `controller.isGrounded` read every tick. Compile: 0 `error CS`; console after the probes: no exceptions.
+Her unstaged tuning committed as `248b962` (data files only).
+
 ## Evidence — 2026-11-17 14:35 (play mode, regenerated scene)
 
 Full commands and every number: `docs/tasks/2026-11-17_feel-pass.md`. Summary: 0 `error CS`; dash direction `y=0.000` for
@@ -337,6 +368,7 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-13 | Motor rewrite (offload) | Walk **5 → 3.2 m/s** (a feel change she has not played), sprint 6.0, crouch 1.8, prone 0.9; keys `C` crouch / `Ctrl` prone / `E` climb / `Space` wall-jump / `F` dash; eye heights 1.62 / 1.15 / 0.55; camera clamps ±35° climb, ±20° yaw + ±35° pitch hang, ±45° prone, ±8° mantle drift; mantle exit momentum 1.7 m/s; no-input dash = straight up; climb roll 5° | Her playtest: these are legibility defaults, and the walk-speed cut and the keys are the two most likely to be argued with |
 | 2026-11-13 | Mode B round 1 | Climb 4.2 m/s and mantle 0.5 s fast-pull-then-settle are **hers** (D25). The default set around them is not: proposed keys `C` crouch / `Ctrl` prone / `Space` wall-jump / `E` climb, FOV 75 base → sprint+dash 82, climb 78, prone 72, camera clamps ±35 climb / ±20 hang / ±45 prone, shake amplitudes | Confirm or change in the next playtest; the keys are the ones most likely to be argued with |
 | 2026-11-17 | her playtest (P8) | The six stance/camera/feel rows above are **answered and now built** (T1–T5): keys are her scheme, sprint is momentum-driven, dash horizontal-only, marker scrapped, every speed +30 %, mantle exit projected. Cleared from this list | — |
+| 2026-11-17 | **her own data tuning, committed `248b962`** | stand 1.68, eye stand 1.54, eye prone 0.45, crouch 2.3, prone 1.2, `groundDrag` 3, bob amp 0.03 / reference 8 | These are hers now, not debt: they arrived as file edits. Her remaining calls in the same files: `mantlePitchBudget` (10; 0 = no mantle pitch), `lookSmoothing` (0.05; 0 = raw), `climbStandoff` (0.38), `slideEyeHeight` (0.85) |
 | 2026-11-17 | Feel-pass numbers I chose to make §11 buildable, now in the build | bob **0.035 m** at walk · stance blend **0.18 s** · prone hold **0.22 s** · `groundDrag` **3.5** · `sprintExitSpeed` **4.0** · sprint steer **220 °/s** · slide **4.5 m/s / 8° / cap 9 / friction 6+0.25v / steer 90 °/s / capsule 1.0** · amber approach **stair 1.2 m + 2.4 m** · slide ramp **32.3°** | Her replay says which of these move; all of them are one asset edit |
 | 2026-11-17 | Feel-pass defaults I take to make §11 buildable (original list) | walk bob **0.035 m at walk, scaling with speed, suppressed in crouch/prone/air**; stance transition **0.18 s**; slide numbers (**trigger 4.5 m/s**, flat friction **6 m/s²**, downhill accel **gravity × sin(slope)**, cap **9 m/s**, crouch-height capsule **1.0 m**); prone hold threshold **0.22 s**; the amber approach step **2.6 m** (no-input dash left this row — her Q‑C answer made it camera forward, hers) | Any of these that your next playtest reads as wrong is a change, not a debate — say which and T-numbers move |
 
@@ -358,6 +390,12 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-17 | "walk speed still feels too slow, feels dragging" | friction | **fixed 2026-11-17 — built**: walk 3.2 → 4.16 and every other speed ×1.3 (dash 26, climb 5.46, wall jump 5.2/6.5); feel is hers on replay |
 | 2026-11-17 | "sudden change to the camera height when going into crouching or prone feels bad" | friction | **fixed 2026-11-17 — built**: capsule growth over 0.18 s (peak 0.080 m/frame vs a 0.60 m snap), eye height blended in the rig |
 | 2026-11-17 | "climbing: ok 50%" | polish | open — the two halves she named: the key (T1/T3) and the climb's feel (hers to re-judge after T3) |
+| 2026-11-17 | "the player body looks to be floating up away from the wall itself, it should close in toward the surface" | friction | **fixed 2026-11-17 — built**: climb closes to `climbStandoff` 0.38 m (measured 1.00 → 0.40 over 20 ticks) instead of holding the grab distance |
+| 2026-11-17 | "mantle currently rotates the camera at the axis that tilts the camera" | friction | **fixed 2026-11-17 — built**: measured `bodyYaw = 0.0` through the whole mantle with pitch swinging 42° → 8°; pitch is now capped at `mantlePitchBudget` 10° (42.2 → 32.3), yaw alignment kept |
+| 2026-11-17 | "walking head bob looks bad … not linearly scaled with velocity … smoothing … a slight horizontal too" | friction | **fixed 2026-11-17 — built**: exponent 0.35 on the speed ratio (sprint 1.25× walk), `bobSmoothing` 0.09 s, `bobLateral` 0.6; her own amplitude/reference values kept |
+| 2026-11-17 | "want to add a smoothing of the camera look generally" | polish | **fixed 2026-11-17 — built**: `lookSmoothing` 0.05 s on the delta; 0.438° on the first frame of a 1.6°/frame move |
+| 2026-11-17 | "slide … also add the lower eye height to it … should accelerate with gravity when going down a slope - doesn't look like this is happening" | friction | **fixed 2026-11-17 — built**: `slideEyeHeight` 0.85 published in the policy; downhill pull re-measured with the real grounded flag (5.00 → 7.26 m/s); last normal retained on a missed probe, stick −2 m/s |
+| 2026-11-17 | "dash: ok" · "crouch, prone: ok" · "mantle: ok landing" · "walk speeds: ok" | — | **approved 2026-11-17** (her words) — the six rows those replace stay closed |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
 
@@ -371,6 +409,13 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-17 15:05 (-03) — **this session, live editor, play mode, second pass.** Five fixes compiled (0 `error CS`) and
+probed; every number is in `docs/tasks/2026-11-17_feel-pass.md` round 2. Two of the five were real defects in the build she
+played rather than tuning: the climb preserved her grab distance (floating), and the slide's downhill pull did not survive
+contact with the real `isGrounded` flag. The mantle's "rotation on the tilt axis" was confirmed by measurement — `bodyYaw`
+never moved — and is now bounded. **Not verified: feel**, and the physical-key path. Uncommitted at this timestamp: the code
+of this round plus these docs.
 
 2026-11-17 14:35 (-03) — **this session, live editor, play mode.** T1–T5 built, compiled (0 `error CS`) and probed; every
 number in the Evidence block above was read out of the running editor after the scene was regenerated from

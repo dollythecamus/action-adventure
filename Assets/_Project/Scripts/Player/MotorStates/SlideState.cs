@@ -40,6 +40,11 @@ namespace ActionAdventure.Player
             context.Tier = LocomotionTier.Crouch;
             context.ApplyStancePresentation(LocomotionTier.Crouch);
 
+            // Its own eye height, lower than crouch — the same treatment crouch and prone get (her 2026-11-17 note).
+            CameraPolicy policy = context.Policy;
+            policy.EyeHeight = context.Profile.slideEyeHeight;
+            context.Policy = policy;
+
             Vector3 planar = new Vector3(context.PlanarVelocity.x, 0f, context.PlanarVelocity.z);
             float cap = context.Profile.slideSpeedCap;
             if (planar.magnitude > cap) planar = planar.normalized * cap;
@@ -64,9 +69,11 @@ namespace ActionAdventure.Player
         {
             _time += dt;
 
+            // Keep the last known surface when a single probe misses: one missed ray used to flatten the whole slide and
+            // silently cancel the downhill pull (her note: gravity did not look like it was accelerating her).
             Vector3 normal;
             float slope;
-            _groundNormal = context.ProbeGround(out normal, out slope) ? normal : Vector3.up;
+            if (context.ProbeGround(out normal, out slope)) _groundNormal = normal;
 
             // The slope does the accelerating: gravity projected on the surface, then floor friction against it.
             Vector3 along = Vector3.ProjectOnPlane(Vector3.up * context.Profile.gravity, _groundNormal) *
@@ -90,7 +97,8 @@ namespace ActionAdventure.Player
             // gravity she lifted off a 32° ramp within two ticks, the ground probe then failed, and the slide decayed
             // as if it were on flat floor.)
             Vector3 alongSurface = Vector3.ProjectOnPlane(planar, _groundNormal);
-            context.VerticalVelocity = context.Grounded ? -1f : context.VerticalVelocity - Mathf.Abs(context.Profile.gravity) * dt;
+            // A firm stick while grounded so she neither lifts off the slope nor chatters on and off the probe.
+            context.VerticalVelocity = context.Grounded ? -2f : context.VerticalVelocity - Mathf.Abs(context.Profile.gravity) * dt;
             context.Move((alongSurface + Vector3.up * context.VerticalVelocity) * dt);
 
             context.Pose.State = MotorStateId.Slide;

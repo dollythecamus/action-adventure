@@ -129,6 +129,13 @@ The layer is the same shape; the verbs changed under it, per her decisions in `d
 
 Numbers, probe commands and the two defects this pass found: `docs/tasks/2026-11-17_feel-pass.md`. Feel is still hers.
 
+**Round 2 (her pass on that build).** The climb now **closes in** to `climbStandoff` (0.38 m) instead of holding the distance
+she grabbed from; the mantle script **aligns yaw and barely touches pitch** (`mantlePitchBudget`, 10°) because with the yaw
+already aligned the old script was a pure 42° → 8° tilt; the **walk bob** uses a 0.35 exponent on the speed ratio (a sprint
+is 1.25× a walk), is smoothed (`bobSmoothing`) and has a lateral component (`bobLateral`); **mouse look** runs through a
+0.05 s low-pass (`lookSmoothing`); and the slide publishes its own `slideEyeHeight` (0.85) while keeping the last known
+ground normal and a stronger stick so the downhill pull survives real contact.
+
 ## Open the sandbox
 
 1. Open Unity 6000.6.3f1 on this project.

@@ -30,6 +30,9 @@ namespace ActionAdventure.Player
         /// <summary>Walk bob offset this frame, in metres (vertical and lateral).</summary>
         private float _bobY;
         private float _bobX;
+
+        /// <summary>Low-passed mouse delta — her request for a smoothed camera look (2026-11-17).</summary>
+        private Vector2 _smoothedLook;
         private float _fovKick;
         private float _shakeAmplitude;
         private float _shakePhase;
@@ -83,16 +86,18 @@ namespace ActionAdventure.Player
             float sensitivity = profile != null ? profile.lookSensitivity : 0.08f;
             bool locked = Cursor.lockState == CursorLockMode.Locked;
 
+            Vector2 delta = SmoothLook(lookDelta, dt);
+
             if (_scriptPlaying)
             {
-                TickMantleScript(lookDelta, sensitivity, dt);
+                TickMantleScript(delta, sensitivity, dt);
             }
             else
             {
                 if (locked)
                 {
-                    _yaw += lookDelta.x * sensitivity;
-                    float pitch = _pitch - lookDelta.y * sensitivity;
+                    _yaw += delta.x * sensitivity;
+                    float pitch = _pitch - delta.y * sensitivity;
                     _pitch = Mathf.Clamp(pitch, policy.PitchMin, policy.PitchMax);
                 }
 
@@ -123,8 +128,30 @@ namespace ActionAdventure.Player
         }
 
         /// <summary>
-        /// A subtle head bob while walking, scaled by speed and driven by the pose's own stride phase — so it can never
-        /// disagree with the legs. Suppressed in crouch, prone, air, climb, mantle, slide and during a mantle script.
+        /// A low-pass on the mouse delta. A time constant rather than a hard filter, so a fast flick still lands — it just
+        /// arrives over ~50 ms instead of one frame (her request: "smoothing of the camera look generally").
+        /// </summary>
+        private Vector2 SmoothLook(Vector2 lookDelta, float dt)
+        {
+            float smoothing = profile != null ? profile.lookSmoothing : 0f;
+            if (smoothing <= 0.0001f)
+            {
+                _smoothedLook = lookDelta;
+                return lookDelta;
+            }
+
+            float k = 1f - Mathf.Exp(-dt / smoothing);
+            _smoothedLook.x = Mathf.Lerp(_smoothedLook.x, lookDelta.x, k);
+            _smoothedLook.y = Mathf.Lerp(_smoothedLook.y, lookDelta.y, k);
+            return _smoothedLook;
+        }
+
+        /// <summary>
+        /// A subtle head bob while walking, driven by the pose's own stride phase so it can never disagree with the legs.
+        /// Three things her 2026-11-17 pass asked for: the depth is **sub-linear** in speed (a sprint is only a little
+        /// deeper than a walk, never a linear scaling), the offset is **smoothed** so it eases in and out, and there is a
+        /// **lateral** component on the same cycle. Suppressed in crouch, prone, air, climb, mantle, slide and while the
+        /// mantle script runs.
         /// </summary>
         private void TickBob(BodyPose pose, float dt)
         {
@@ -132,20 +159,25 @@ namespace ActionAdventure.Player
                            && pose.State == MotorStateId.Locomotion
                            && (pose.Tier == LocomotionTier.Walk || pose.Tier == LocomotionTier.Sprint);
 
-            if (!walking || feedback == null || pose.Speed < 0.2f)
+            float targetY = 0f;
+            float targetX = 0f;
+
+            if (walking && feedback != null && pose.Speed > 0.2f)
             {
-                _bobY = Mathf.Lerp(_bobY, 0f, 1f - Mathf.Exp(-dt * 8f));
-                _bobX = Mathf.Lerp(_bobX, 0f, 1f - Mathf.Exp(-dt * 8f));
-                return;
+                float reference = Mathf.Max(0.5f, feedback.bobReferenceSpeed);
+                float exponent = Mathf.Clamp(feedback.bobSpeedExponent, 0.05f, 1f);
+                float scale = Mathf.Pow(Mathf.Clamp01(pose.Speed / reference), exponent);
+                float amplitude = feedback.bobAmplitude * scale;
+
+                float phase = pose.BobPhase * Mathf.PI * 2f;
+                targetY = Mathf.Sin(phase) * amplitude;
+                targetX = Mathf.Cos(phase) * amplitude * feedback.bobLateral;
             }
 
-            float reference = Mathf.Max(0.5f, feedback.bobReferenceSpeed);
-            float scale = Mathf.Clamp(pose.Speed / reference, 0f, 1.4f);
-            float amplitude = feedback.bobAmplitude * scale;
-            float phase = pose.BobPhase * Mathf.PI * 2f;
-
-            _bobY = Mathf.Sin(phase) * amplitude;
-            _bobX = Mathf.Sin(phase * 0.5f) * amplitude * 0.5f;
+            float smoothing = feedback != null ? Mathf.Max(0.01f, feedback.bobSmoothing) : 0.09f;
+            float k = 1f - Mathf.Exp(-dt / smoothing);
+            _bobY = Mathf.Lerp(_bobY, targetY, k);
+            _bobX = Mathf.Lerp(_bobX, targetX, k);
         }
 
         private void ApplyTransforms(CameraPolicy policy)
@@ -214,7 +246,13 @@ namespace ActionAdventure.Player
                 _scriptToYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
             }
 
-            _scriptToPitch = profile != null ? profile.mantleEndPitch : 8f;
+            // The script's job is to turn her toward where she lands. Climbing means she is already looking at the wall,
+            // so the yaw target is normally where she is — and the only motion left was a large pitch swing around the
+            // camera's tilt axis, which she reported twice ("rotates the camera at the axis that tilts the camera"). So
+            // pitch only moves toward the end pitch by at most mantlePitchBudget degrees, never all the way to it.
+            float budget = profile != null ? Mathf.Abs(profile.mantlePitchBudget) : 10f;
+            float endPitch = profile != null ? profile.mantleEndPitch : 8f;
+            _scriptToPitch = Mathf.Clamp(endPitch, _pitch - budget, _pitch + budget);
         }
 
         public void EndMantleScript()

@@ -49,6 +49,8 @@ namespace ActionAdventure.Player
 
         [Header("Look")]
         public float lookSensitivity = 0.08f;
+        [Tooltip("Seconds of low-pass on mouse look. 0 = unsmoothed. Small values only: this is applied to the delta.")]
+        public float lookSmoothing = 0.05f;
         public float standPitchLimit = 82f;
         public float pronePitchLimit = 45f;
 
@@ -62,6 +64,10 @@ namespace ActionAdventure.Player
         [Header("Climb — hers: 4.2 m/s on 2026-11-13, +30 % on 2026-11-17")]
         public float climbSpeed = 5.46f;
         public float climbLateralSpeed = 4.16f;
+        [Tooltip("Metres from the authored wall face her body is held at while climbing. She closes to this, wherever she grabbed.")]
+        public float climbStandoff = 0.38f;
+        [Tooltip("How fast she closes in toward the standoff, m/s.")]
+        public float climbCloseSpeed = 2.5f;
         public float climbPitchLimit = 35f;
         public float climbRollDegrees = 5f;
         [Tooltip("Seconds with no vertical input before a climb becomes a wall hang.")]
@@ -98,6 +104,10 @@ namespace ActionAdventure.Player
         public float slideSteerDegrees = 90f;
         [Tooltip("Capsule height while sliding.")]
         public float slideHeight = 1.0f;
+        [Tooltip("Eye height while sliding — its own value, lower than crouch, like crouch and prone are.")]
+        public float slideEyeHeight = 0.85f;
+        [Tooltip("Seconds of pitch change the mantle script may make. The script aligns her yaw; pitch it only nudges.")]
+        public float mantlePitchBudget = 10f;
         [Tooltip("A slide shorter than this cannot be interrupted by input, so a tap does not flicker.")]
         public float slideMinDuration = 0.15f;
 

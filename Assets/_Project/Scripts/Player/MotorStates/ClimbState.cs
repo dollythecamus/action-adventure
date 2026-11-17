@@ -15,6 +15,7 @@ namespace ActionAdventure.Player
         private Vector3 _volumeCenter;
         private Vector3 _lateralAxis;
         private float _planeOffset;
+        private float _standoff;
         private float _grabHeight;
         private float _halfWidth;
         private float _idleTime;
@@ -48,8 +49,12 @@ namespace ActionAdventure.Player
                 _halfWidth = 1f;
             }
 
+            // The climb holds her at the authored standoff, not at the distance she happened to grab from: a grab made
+            // a metre out used to keep her a metre out for the whole ascent ("the body looks to be floating up away from
+            // the wall", her 2026-11-17 pass). _planeOffset is where she is now, _standoff is where she closes to.
             _planeOffset = Vector3.Dot(context.FeetPosition - _volumeCenter, _normal);
-            if (_planeOffset < 0.15f) _planeOffset = 0.15f;
+            _standoff = Mathf.Max(0.05f, context.Profile.climbStandoff);
+            if (_planeOffset < _standoff) _planeOffset = _standoff;
 
             _idleTime = 0f;
             _armPhase = 0f;
@@ -120,8 +125,11 @@ namespace ActionAdventure.Player
             Vector3 movement = Vector3.up * (targetY - feet.y);
             movement += _lateralAxis * (lateralInput * context.Profile.climbLateralSpeed * dt);
 
+            // Close in toward the wall at a visible rate instead of drifting to wherever she grabbed from.
             float currentOffset = Vector3.Dot(feet - _volumeCenter, _normal);
-            movement += _normal * ((_planeOffset - currentOffset) * 0.35f);
+            float closedOffset = Mathf.MoveTowards(currentOffset, _standoff,
+                context.Profile.climbCloseSpeed * dt);
+            movement += _normal * (closedOffset - currentOffset);
 
             context.Move(movement);
 

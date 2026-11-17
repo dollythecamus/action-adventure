@@ -22,6 +22,12 @@ namespace ActionAdventure.Player
         public float bobAmplitude = 0.035f;
         [Tooltip("Speed the bob is normalised against (m/s).")]
         public float bobReferenceSpeed = 4.16f;
+        [Tooltip("Exponent on the speed ratio. Below 1 makes a sprint only a little deeper than a walk (0.35 = ~1.25x).")]
+        public float bobSpeedExponent = 0.35f;
+        [Tooltip("Lateral share of the vertical bob, in the same cycle.")]
+        public float bobLateral = 0.6f;
+        [Tooltip("Seconds of smoothing on the bob offset, so it eases in and out instead of tracking speed instantly.")]
+        public float bobSmoothing = 0.09f;
 
         [Header("Shake")]
         public float shakeFrequency = 26f;
