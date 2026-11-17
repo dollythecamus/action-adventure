@@ -21,13 +21,27 @@ namespace ActionAdventure.Player
         public float eyeCrouch = 1.15f;
         public float eyeProne = 0.55f;
 
-        [Header("Locomotion tiers")]
-        public float walkSpeed = 3.2f;
-        public float sprintSpeed = 6f;
-        public float crouchSpeed = 1.8f;
-        public float proneSpeed = 0.9f;
+        [Header("Locomotion tiers — every speed is hers: +30 % on 2026-11-17")]
+        public float walkSpeed = 4.16f;
+        public float sprintSpeed = 7.8f;
+        public float crouchSpeed = 2.34f;
+        public float proneSpeed = 1.17f;
         public float groundAcceleration = 24f;
         public float airAcceleration = 8f;
+
+        [Header("Sprint — momentum, not a key (hers)")]
+        [Tooltip("How fast a post-dash sprint bleeds off. Input steers a sprint; it never accelerates one.")]
+        public float groundDrag = 3.5f;
+        [Tooltip("Under this speed the momentum tier falls back to walk.")]
+        public float sprintExitSpeed = 4.0f;
+        [Tooltip("How fast input may swing a sprint's direction, in degrees per second.")]
+        public float groundSteerDegrees = 220f;
+
+        [Header("Stances — tap crouches, hold goes prone (hers)")]
+        [Tooltip("Seconds Ctrl must be held before crouch becomes prone.")]
+        public float proneHoldTime = 0.22f;
+        [Tooltip("Seconds a stance grows the capsule and the camera eye over. Shrinking is instant.")]
+        public float stanceBlendTime = 0.18f;
 
         [Header("Jump and gravity")]
         public float jumpHeight = 1.4f;
@@ -38,18 +52,16 @@ namespace ActionAdventure.Player
         public float standPitchLimit = 82f;
         public float pronePitchLimit = 45f;
 
-        [Header("Dash — bounded, directional")]
-        public float dashSpeed = 20f;
+        [Header("Dash — bounded, horizontal only (hers, 2026-11-17)")]
+        public float dashSpeed = 26f;
         public float dashDuration = 0.18f;
         public float dashCooldown = 0.45f;
         public int airDashCharges = 1;
         public float dashExitRetain = 0.32f;
-        [Tooltip("Upward share added by holding Space during a dash: W+Space is a 45-ish degree burst.")]
-        public float dashLift = 0.6f;
 
-        [Header("Climb — hers: 4.2 m/s")]
-        public float climbSpeed = 4.2f;
-        public float climbLateralSpeed = 3.2f;
+        [Header("Climb — hers: 4.2 m/s on 2026-11-13, +30 % on 2026-11-17")]
+        public float climbSpeed = 5.46f;
+        public float climbLateralSpeed = 4.16f;
         public float climbPitchLimit = 35f;
         public float climbRollDegrees = 5f;
         [Tooltip("Seconds with no vertical input before a climb becomes a wall hang.")]
@@ -62,16 +74,32 @@ namespace ActionAdventure.Player
         [Tooltip("How far below the authored exit the climb tops out before the mantle takes over.")]
         public float mantleTopOutWindow = 0.25f;
         [Tooltip("Horizontal speed kept when the mantle ends.")]
-        public float mantleExitSpeed = 1.7f;
+        public float mantleExitSpeed = 2.21f;
         public float mantleDriftDegrees = 8f;
         public float mantleEndPitch = 8f;
         [Tooltip("Height band, relative to the exit, within which an airborne press of E mantles directly.")]
         public float mantleAirGrabWindow = 0.35f;
 
         [Header("Wall jump")]
-        public float wallJumpOut = 4f;
-        public float wallJumpUp = 5f;
+        public float wallJumpOut = 5.2f;
+        public float wallJumpUp = 6.5f;
         public float wallJumpLock = 0.15f;
+
+        [Header("Crouch slide — her new mode, 2026-11-17")]
+        [Tooltip("Ctrl held at or above this speed starts a slide instead of a crouch.")]
+        public float slideMinSpeed = 4.5f;
+        [Tooltip("Ctrl held on ground at least this steep starts a slide even below that speed.")]
+        public float slideMinSlopeDegrees = 8f;
+        public float slideSpeedCap = 9f;
+        [Tooltip("Share of the gravity component along the slope that accelerates her downhill.")]
+        public float slideGravityScale = 1f;
+        public float slideFlatFriction = 6f;
+        public float slideVelocityFriction = 0.25f;
+        public float slideSteerDegrees = 90f;
+        [Tooltip("Capsule height while sliding.")]
+        public float slideHeight = 1.0f;
+        [Tooltip("A slide shorter than this cannot be interrupted by input, so a tap does not flicker.")]
+        public float slideMinDuration = 0.15f;
 
         public float StanceHeight(LocomotionTier tier)
         {

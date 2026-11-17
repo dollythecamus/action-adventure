@@ -15,7 +15,8 @@ namespace ActionAdventure.Player
         Climb,
         Mantle,
         WallHang,
-        WallJump
+        WallJump,
+        Slide
     }
 
     /// <summary>Stances inside <see cref="MotorStateId.Locomotion"/>. Declared here so pose and FOV data can name them.</summary>
@@ -34,6 +35,7 @@ namespace ActionAdventure.Player
         Dashed,
         Mantled,
         WallGrabbed,
+        Slid,
         StateChanged
     }
 
@@ -58,6 +60,9 @@ namespace ActionAdventure.Player
         /// <summary>Metres of stride per cycle step; 0 when standing still.</summary>
         public float StrideLength;
 
+        /// <summary>Horizontal speed this tick, in m/s. The camera rig scales the walk bob by it.</summary>
+        public float Speed;
+
         /// <summary>0–1 arm extension, used by climb/hang alternation and the mantle pull.</summary>
         public float LeftArmReach;
         public float RightArmReach;
@@ -77,6 +82,7 @@ namespace ActionAdventure.Player
                     LeanDegrees = 0f,
                     BobPhase = 0f,
                     StrideLength = 0f,
+                    Speed = 0f,
                     LeftArmReach = 0f,
                     RightArmReach = 0f,
                     EyeHeight = 1.62f

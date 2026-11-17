@@ -56,11 +56,16 @@ for readability. Keyboard and mouse, through Unity's Input System.
 | Input | Action |
 |---|---|
 | `WASD` / arrows | move; mouse look |
-| `Space` | jump |
-| `E` | climb a climbable surface |
-| `F` | dash — along the movement input; `Space` adds lift. A landing marker shows where it ends |
+| `Space` | jump; at an authored wall it starts a climb, and once on the wall it is the wall jump |
+| `Shift` | dash — horizontal, along the movement input |
+| `Ctrl` (tap) | crouch on and off |
+| `Ctrl` (hold) | prone when slow and standing still, a slide when fast or on a downhill slope |
+| `Ctrl` / `Space` / `Shift` while prone | get up, and do that thing |
 | `Q` (hold) | brain link to a console in reach |
 | Left mouse | attack |
+
+There is no sprint key. A sprint is what a dash leaves behind: the retained speed carries her until the
+ground bleeds it away.
 
 ### 3.3 Movement set
 
@@ -73,8 +78,10 @@ usable in the same body, and any two of them can chain.
 | Jump, double jump | vertical, refreshing in air | reach and recover |
 | Prediction jump | jump aimed at where the player will be, not where she is | long, precise gaps |
 | Impact | landing that damages or staggers what is under it | arriving as an attack |
-| Walk / sprint / crouch / prone | speed and silhouette tiers of the same locomotion | how much room she takes; what a room can hear and see |
-| Dash | short, bounded burst along the movement input, `Space` adding lift; a world-space marker shows the landing point | the main "propel yourself" verb; the answer to a gap the jump cannot take. **Permanence undecided** |
+| Walk / sprint / crouch / prone | speed and silhouette tiers of the same locomotion; crouch and prone change her capsule and her eye height, blended rather than snapped | how much room she takes; what a room can hear and see |
+| Dash | short, bounded **horizontal** burst along the movement input; no lift, so it cannot gain height. It leaves her sprinting | the main "propel yourself" verb; the answer to a gap the jump cannot take. **Permanence undecided** |
+| Sprint | the momentum a dash leaves, held until the ground slows her under the walking speed | the shape of "moving fast" — it is earned, never chosen |
+| Slide | crouched momentum down a slope: gravity pulls, friction ends it; jump, walk, dash or letting go leaves it | speed with a cost — she is low, and steering is limited |
 | Wall run | horizontal travel along a wall | crossing a face, chaining into a climb |
 | Climb + mantle | ascend a climbable surface and top out onto it | vertical routes; must always end standing on something |
 | Wall hang | hold position on a climbable face without ascending | pausing to read the room before committing |
@@ -108,7 +115,8 @@ posture are felt without a HUD.
 **Body in view.** Hands and forearms are always visible, legs when she looks down, and a placeholder body
 carries the silhouette. Movement states drive that rig — stride from speed, lean from sprint, arms
 reaching while climbing, both arms back during a dash — so the player can read her own movement without
-looking at an instrument. Camera shake marks landing, dash and the end of a mantle.
+looking at an instrument. Camera shake marks landing, dash and the end of a mantle. A slight head bob
+marks walking, scaled by speed.
 The numbers live in one profile asset; they are tuning, not design.
 
 ### 3.4 Combat set

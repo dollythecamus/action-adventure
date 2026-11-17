@@ -23,6 +23,13 @@ namespace ActionAdventure.Player
         private float _pitch;
         private float _roll;
         private float _fov;
+
+        /// <summary>Blended eye height — the policy's value is a target, never a snap.</summary>
+        private float _eyeHeight;
+
+        /// <summary>Walk bob offset this frame, in metres (vertical and lateral).</summary>
+        private float _bobY;
+        private float _bobX;
         private float _fovKick;
         private float _shakeAmplitude;
         private float _shakePhase;
@@ -52,6 +59,7 @@ namespace ActionAdventure.Player
             }
 
             _yaw = body.eulerAngles.y;
+            _eyeHeight = pivot != null ? pivot.localPosition.y : 1.62f;
             float startingFov = feedback != null ? feedback.baseFov : 75f;
             if (view != null && view.fieldOfView > 0f) _fov = view.fieldOfView;
             else _fov = startingFov;
@@ -69,7 +77,7 @@ namespace ActionAdventure.Player
             feedback = feedbackProfile;
         }
 
-        public void ApplyLook(Vector2 lookDelta, CameraPolicy policy, float dt)
+        public void ApplyLook(Vector2 lookDelta, CameraPolicy policy, BodyPose pose, float dt)
         {
             if (dt <= 0f) return;
             float sensitivity = profile != null ? profile.lookSensitivity : 0.08f;
@@ -104,8 +112,40 @@ namespace ActionAdventure.Player
             _fov = Mathf.Lerp(_fov, targetFov, 1f - Mathf.Exp(-dt / blend));
             _fovKick = Mathf.Lerp(_fovKick, 0f, 1f - Mathf.Exp(-dt * 4f));
 
+            // Eye height blends toward the policy rather than snapping: crouch, prone, air-to-ground and the
+            // climb-to-stand handover all use this one path (her note: the sudden height change felt bad).
+            float stanceBlend = profile != null ? Mathf.Max(0.02f, profile.stanceBlendTime) : 0.18f;
+            _eyeHeight = Mathf.Lerp(_eyeHeight, policy.EyeHeight, 1f - Mathf.Exp(-dt / stanceBlend));
+
+            TickBob(pose, dt);
             TickShake(dt);
             ApplyTransforms(policy);
+        }
+
+        /// <summary>
+        /// A subtle head bob while walking, scaled by speed and driven by the pose's own stride phase — so it can never
+        /// disagree with the legs. Suppressed in crouch, prone, air, climb, mantle, slide and during a mantle script.
+        /// </summary>
+        private void TickBob(BodyPose pose, float dt)
+        {
+            bool walking = !_scriptPlaying
+                           && pose.State == MotorStateId.Locomotion
+                           && (pose.Tier == LocomotionTier.Walk || pose.Tier == LocomotionTier.Sprint);
+
+            if (!walking || feedback == null || pose.Speed < 0.2f)
+            {
+                _bobY = Mathf.Lerp(_bobY, 0f, 1f - Mathf.Exp(-dt * 8f));
+                _bobX = Mathf.Lerp(_bobX, 0f, 1f - Mathf.Exp(-dt * 8f));
+                return;
+            }
+
+            float reference = Mathf.Max(0.5f, feedback.bobReferenceSpeed);
+            float scale = Mathf.Clamp(pose.Speed / reference, 0f, 1.4f);
+            float amplitude = feedback.bobAmplitude * scale;
+            float phase = pose.BobPhase * Mathf.PI * 2f;
+
+            _bobY = Mathf.Sin(phase) * amplitude;
+            _bobX = Mathf.Sin(phase * 0.5f) * amplitude * 0.5f;
         }
 
         private void ApplyTransforms(CameraPolicy policy)
@@ -113,10 +153,10 @@ namespace ActionAdventure.Player
             if (body != null) body.rotation = Quaternion.Euler(0f, _yaw, 0f);
             if (pivot == null) return;
 
-            float height = policy.EyeHeight;
+            float height = _eyeHeight;
             float jitterY = Mathf.Sin(_shakePhase) * _shakeAmplitude;
             float jitterX = Mathf.Cos(_shakePhase * 1.7f) * _shakeAmplitude * 0.6f;
-            pivot.localPosition = new Vector3(jitterX, height + jitterY, 0f);
+            pivot.localPosition = new Vector3(jitterX + _bobX, height + jitterY + _bobY, 0f);
             pivot.localRotation = Quaternion.Euler(_pitch + jitterY * 18f, jitterX * 18f, _roll);
 
             if (view != null) view.fieldOfView = _fov;

@@ -37,6 +37,7 @@ namespace ActionAdventure.Player
         private IMotorState _state;
         private MotorInput _input;
 
+        private float _ctrlHoldTime;
         private bool _inTick;
         private bool _hasRequest;
         private MotorStateId _requestedState;
@@ -61,7 +62,10 @@ namespace ActionAdventure.Player
         /// <summary>Probe surface: how many dashes this motor has started.</summary>
         public int DashesStarted { get; private set; }
 
-        /// <summary>Where a dash started on this frame would take her — used by the landing marker.</summary>
+        /// <summary>
+        /// Where a dash started on this frame would take her. The landing marker that consumed this is gone (her call,
+        /// 2026-11-17), but a probe still needs to compare the planned direction with the measured one.
+        /// </summary>
         public Vector3 PreviewDashDirection { get; private set; }
 
         public bool CanDash
@@ -105,7 +109,7 @@ namespace ActionAdventure.Player
             _context.Current = MotorStateId.Locomotion;
             _context.Previous = MotorStateId.Locomotion;
             _state.Enter(_context);
-            PreviewDashDirection = Vector3.up;
+            PreviewDashDirection = Vector3.forward;
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -121,13 +125,21 @@ namespace ActionAdventure.Player
             _states[MotorStateId.Mantle] = new MantleState();
             _states[MotorStateId.WallHang] = new WallHangState();
             _states[MotorStateId.WallJump] = new WallJumpState();
+            _states[MotorStateId.Slide] = new SlideState();
         }
 
         private void Update()
         {
             if (Keyboard.current == null || Mouse.current == null) return;
 
-            _input = MotorInput.Read();
+            // Ctrl's hold clock lives here: the snapshot has no memory, and every threshold (crouch, prone, slide)
+            // reads the same number so they can never disagree about how long the key has been down.
+            _ctrlHoldTime = (Keyboard.current != null &&
+                             (Keyboard.current.leftCtrlKey.isPressed || Keyboard.current.rightCtrlKey.isPressed))
+                ? _ctrlHoldTime + Time.deltaTime
+                : 0f;
+
+            _input = MotorInput.Read(_ctrlHoldTime);
             if (_input.CursorTogglePressed) ToggleCursor();
             if (Cursor.lockState != CursorLockMode.Locked) _input.LookDelta = Vector2.zero;
 
@@ -146,11 +158,14 @@ namespace ActionAdventure.Player
 
             // The camera applies the policy the previous state published; the state then publishes this
             // frame's policy for the next one. One frame of lag on the clamp constant, not on the look.
-            if (_context.Rig != null) _context.Rig.ApplyLook(_input.LookDelta, _context.Policy, dt);
+            if (_context.Rig != null) _context.Rig.ApplyLook(_input.LookDelta, _context.Policy, _context.Pose, dt);
 
             _inTick = true;
             _state.Tick(_context, _input, dt);
             _inTick = false;
+
+            // Stance growth is blended rather than snapped; shrinking already happened inside SetStanceCapsule.
+            _context.TickStanceBlend(dt);
 
             if (_hasRequest)
             {
@@ -215,8 +230,8 @@ namespace ActionAdventure.Player
         // ---------- dash intent ----------
 
         /// <summary>
-        /// Starts a bounded dash along <paramref name="direction"/>. An empty direction falls back to the
-        /// input-derived direction (movement input, camera-relative, Space adds lift) and then to straight up.
+        /// Starts a bounded dash along <paramref name="direction"/>. An empty direction falls back to the input-derived
+        /// direction, and a vertical component is dropped: the dash is horizontal only (her 2026-11-17 decision).
         /// </summary>
         public bool StartDash(Vector3 direction)
         {
@@ -224,7 +239,8 @@ namespace ActionAdventure.Player
             if (!CanDash) return false;
 
             if (direction.sqrMagnitude < 0.0001f) direction = ComputeDashDirection(_input);
-            if (direction.sqrMagnitude < 0.0001f) direction = Vector3.up;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) direction = _context.CameraPlanarForward;
 
             bool grounded = _context.Grounded;
             _context.PendingDashDirection = direction.normalized;
@@ -242,22 +258,19 @@ namespace ActionAdventure.Player
         }
 
         /// <summary>
-        /// Movement input steers the dash, camera-relative and horizontal; Space adds lift; no input at all is
-        /// a straight-up burst. Look pitch never steers it, which is what removed her "I don't know where I land".
+        /// Movement input steers the dash, camera-relative and horizontal; with no input it goes along the camera's
+        /// flattened forward (her answer to Q-C, 2026-11-17). Look pitch never steers it, and nothing adds lift — the
+        /// dash cannot gain height, which is what removed the need for a landing indicator.
         /// </summary>
         public Vector3 ComputeDashDirection(MotorInput input)
         {
-            Vector3 forward = _context.ForwardPlanar;
-            Vector3 right = _context.RightPlanar;
-
             Vector3 direction;
-            if (input.HasMove)
-                direction = right * input.Move.x + forward * input.Move.y;
-            else
-                direction = Vector3.up;
+            if (input.HasMove) direction = _context.DesiredDirection(input.Move);
+            else direction = _context.CameraPlanarForward;
 
-            if (input.JumpHeld) direction += Vector3.up * _context.Profile.dashLift;
-            if (direction.sqrMagnitude < 0.0001f) direction = Vector3.up;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f) direction = _context.ForwardPlanar;
+            if (direction.sqrMagnitude < 0.0001f) direction = Vector3.forward;
             return direction.normalized;
         }
 

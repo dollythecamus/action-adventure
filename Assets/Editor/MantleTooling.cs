@@ -228,6 +228,31 @@ public static class MantleTooling
             if (point.HeightBandHigh <= point.HeightBandLow)
                 Add(issues, point, "grab band is empty (low " + point.HeightBandLow + " ≥ high " + point.HeightBandHigh + ")", false);
 
+            // Band against the face's own base. Her Q-E answer (2026-11-17) is that a tall face is grabbed from a jump or
+            // a higher ledge, so a band starting above the floor is **design, not an error** — but the author should see
+            // the number that decides it, because this is the exact arithmetic that made the amber wall feel broken.
+            Transform host = point.transform.parent;
+            if (host != null)
+            {
+                Bounds hostBounds = new Bounds(host.position, Vector3.zero);
+                bool measured = false;
+                Renderer hostRenderer = host.GetComponent<Renderer>();
+                Collider hostCollider = host.GetComponent<Collider>();
+                if (hostRenderer != null) { hostBounds = hostRenderer.bounds; measured = true; }
+                else if (hostCollider != null) { hostBounds = hostCollider.bounds; measured = true; }
+
+                if (measured)
+                {
+                    float lowestGrabFeet = exit.y - point.HeightBandHigh;
+                    float aboveBase = lowestGrabFeet - hostBounds.min.y;
+                    if (aboveBase > 0.3f)
+                    {
+                        Add(issues, point, "grab starts " + aboveBase.ToString("0.0") +
+                            " m above the wall base — needs a jump or a higher ledge (her rule, not an error)", true);
+                    }
+                }
+            }
+
             if (point.Duration <= 0.1f)
                 Add(issues, point, "duration is at the floor — the mantle will read as a teleport", true);
 

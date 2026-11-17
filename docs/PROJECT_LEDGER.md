@@ -1,6 +1,17 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 13:48 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+Updated: 2026-11-17 14:35 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+
+**Status (2026-11-17 14:35, this session): T1–T5 are BUILT and PROBE-VERIFIED; feeling them is the only thing left.** Her
+"offload these phases and let me playtest again when the changes are up" was executed in **Offloading** mode. Shipped: the
+new key map (`Space` jump/climb/wall-jump, `Shift` dash, `Ctrl` tap crouch / hold prone, no sprint key), sprint as a
+momentum tier with `groundDrag`, a **horizontal-only** dash (no lift, no straight-up; no-input = camera forward), the
+landing marker **deleted**, +30 % on every speed, blended stance transitions, a walk bob, the mantle exit **projected to her
+own column** (three columns land within 0.00 m of their own line), the climb **latched** on Space with `Ctrl` to drop, a new
+**`Slide` state** with a 32° ramp in the sandbox, and the amber wall reachable from a new 2.4 m approach stair (her Q‑E rule:
+a tall face is an airborne grab). Numbers, commands and the two defects found while probing: `docs/tasks/2026-11-17_feel-pass.md`.
+**No human has felt any of it yet.** Two probe-found defects were fixed in the pass: `ProbeGround` returned false inside her
+own capsule, and the slide left the surface instead of following the slope.
 
 **Status (2026-11-17 13:37, this session):** she played the build (play mode was live in the open editor; `isPlaying=True`). **The movement set is now hers and explicit**: WASD move · `Space` jump · **hold `Space` at a wall to climb** · `Space` while climbing = wall jump · `Shift` dash · `Ctrl` tap = crouch, `Ctrl` hold = prone, and `Ctrl`/`Space`/`Shift` leave prone. **No sprint key** — sprint is entered by a dash and held until velocity drops under a threshold. The dash is **horizontal only** and the **landing marker is scrapped**; every speed goes **up 30 %** including dash; camera eye height gets **blended transitions** and a **walk bob**; a **crouch slide** becomes a new movement mode. Feel verdicts on the S1–S7 build: climb "ok 50 %", climb→mantle "reads as one move ok", dash direction still disorienting because the marker lies about the landing, mantle always lands at one fixed spot, walk "feels dragging", crouch/prone camera height snaps. **Diagnosis (measured, not played):** the amber climb wall's grab band starts at feet y = 2.12 m (exit 5.32 − band high 3.2), so from the floor pressing the climb key is *authored* illegal — that is the "sometimes didn't climb at all". The green hang wall's band covers the floor (exit 3.22 − 3.4), which is why it always worked. Deliverable of this pass: `PLAN.md` §11 + D27 + this ledger. No code, no scene edit.
 **Five clauses answered in one form the same session** (verbatim, D27): climb **latches** (`Space` starts it, release keeps
@@ -16,10 +27,13 @@ the sandbox gains a 2.6 m approach step (my call, hers to move).
 
 **Status history (21:45, before her go — kept for the pre-rewrite tree):** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action (2026-11-17 13:48):** **P9 (the feel pass she specified)** — all five clauses are answered (§11.11), so the
-plan is buildable end to end. Next is **T1** (input scheme + sprint as momentum + horizontal dash + marker removal + the
-+30 % numbers), then T2–T6 as listed in `PLAN.md` §11.9. **Waiting on her go**: she asked for the plan, not the change, and
-the editor has play mode running — nothing is written until she says go and the editor is free.
+**Next action (2026-11-17 14:35):** **her playtest of the T1–T5 build.** The scene is open in the editor at
+`Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode stopped; press Play. What to judge: does `Space` at a wall feel
+like climbing rather than a second system; does a horizontal dash read as controllable without the marker; is the walk speed
+right now (+30 %); do the crouch→prone transitions feel smooth; does the slide on the warm ramp hold momentum and release
+where she expects; is the mantle landing where she was standing. Then the tuning round, then her call on merging
+`motor-rewrite` to `main`. Phases T1–T5 done, T6 (full re-probe at the new numbers) done as part of this pass; the plan's own
+feel gates stay hers.
 
 **Next action (superseded 2026-11-17: P8 was played — her verdict is the change list above):** P8 (her playtest) — the only gate left. The scene is open in the editor at `Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode is stopped; press Play. What to judge: does the climb→mantle read as one move, can she tell where a dash lands, do the stance keys work under her hands, and is the wall hang worth keeping. Gates P1–P7 are measured and pass (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`). After her verdict: one tuning session against the taste-debt rows, then decide whether `motor-rewrite` merges to `main` — **that merge is hers to say**, with `mode-b-2026-11-13` as the revert point. Vocabulary: plan steps **S1–S8 = ledger phases P1–P8** (P8 her playtest); the plan keeps its S# names.
 
@@ -226,6 +240,10 @@ Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`
   with the floor lowers the velocity. jump or walk or dash or stop holding cntrl to stop sliding"
 - **The ask (verbatim):** "write and describe the plan of how these changes would be implemented with the current movement
   system" — deliverable is a plan, **not code**; nothing was built, no scene was touched (play mode was running).
+- **2026-11-17 14:37 · same session · mode switch to Offloading (verbatim):** "ok offload these phases and let me playtest
+  again when the changes are up". T1–T5 built and probed in this session, T6's re-probe included; the scene is rebuilt and
+  waiting on her Play. Nothing in the plan was re-scoped; the two ambiguities she left open were resolved by her five answers
+  earlier in the same session.
 
 ## Open questions (hers)
 
@@ -276,6 +294,15 @@ Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`
   **Four defects found and fixed in the pass** (see Status). Play mode exited cleanly, 0 `error CS`.
   **No human has played the new build.**
 
+## Evidence — 2026-11-17 14:35 (play mode, regenerated scene)
+
+Full commands and every number: `docs/tasks/2026-11-17_feel-pass.md`. Summary: 0 `error CS`; dash direction `y=0.000` for
+W/D/A/S/W+D and no-input = camera forward `(0.728, 0.000, 0.686)`; real dash `26 m/s × 0.18 s` → `tier=Sprint` → `Walk`
+under 4.0; capsule `1.8 → 1.2` instant, growth spread over 0.18 s; eye `1.62 → 1.15` blended; bob amplitude 0.035 m;
+`amber_from_floor=False, amber_from_stepB=True, green_from_floor=True`; `Space → Climb → (release) Climb → (Ctrl) Air`;
+mantle three columns `dx=0.00`; slide `6.00 → 6.91 → 7.74` down a 32.3° ramp then `6.48` on the flat; validator 0 errors /
+5 warnings (2 new band-vs-base, 3 pre-existing). Console after all probes: no exceptions.
+
 ## Scope/schedule re-baseline is pending
 
 The complete 2026-12-04 playable scope and phase schedule remain unbaselined. D21 authorizes only the bounded climb/flight movement sandbox; do not treat D22's mechanics-first direction as approval for unrelated implementation. D22 makes the current frame a robot-AI-controlled place with brain-interface hacking, movement and robot enemies; previous coexistence/observation/AI-ecology ideas are optional subtext. D19/D20 are superseded where they constrained play to observation or restoring a safe channel. Five optional mechanics and robot-enemy/boss designs remain open. Quaternius is still the eventual base, but exact package contents/import are unverified. Three pre-existing working-tree changes remain untouched: `ProjectSettings/Packages/com.unity.probuilder/Settings.json` (modified), `ProjectSettings/QualitySettings.asset` (modified), and `notes.md` (untracked). **2026-11-13:** a fourth path appeared — `ProjectSettings/URPProjectSettings.asset` gained one field (`m_ProjectSettingFolderPath: URPDefaultResources`) written by the running editor during this session; it is not hers and was deliberately left uncommitted. **Also not mine:** `Assets/_Project/Scenes/99_MovementSandbox.unity` shows 445 changed lines of URP re-serialization (`UniversalAdditionalLightData` added to the lights) that the editor wrote on its own refresh while the scripts were being added; the committed scene at `601f221` is the one she played, and the scene regenerates from `MovementSandboxBuilder` in one menu click either way. Left uncommitted rather than committed under my name.
@@ -309,8 +336,9 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-13 | Dash replaces free-fly | Provisional: dash speed 16 m/s, dash duration 0.16 s, cooldown 0.45 s, 1 air dash (refreshed on ground), mantle 0.28 s — chosen for legibility, not tuned | She decides the movement set; retune after her next playtest |
 | 2026-11-13 | Motor rewrite (offload) | Walk **5 → 3.2 m/s** (a feel change she has not played), sprint 6.0, crouch 1.8, prone 0.9; keys `C` crouch / `Ctrl` prone / `E` climb / `Space` wall-jump / `F` dash; eye heights 1.62 / 1.15 / 0.55; camera clamps ±35° climb, ±20° yaw + ±35° pitch hang, ±45° prone, ±8° mantle drift; mantle exit momentum 1.7 m/s; no-input dash = straight up; climb roll 5° | Her playtest: these are legibility defaults, and the walk-speed cut and the keys are the two most likely to be argued with |
 | 2026-11-13 | Mode B round 1 | Climb 4.2 m/s and mantle 0.5 s fast-pull-then-settle are **hers** (D25). The default set around them is not: proposed keys `C` crouch / `Ctrl` prone / `Space` wall-jump / `E` climb, FOV 75 base → sprint+dash 82, climb 78, prone 72, camera clamps ±35 climb / ±20 hang / ±45 prone, shake amplitudes | Confirm or change in the next playtest; the keys are the ones most likely to be argued with |
-| 2026-11-17 | her playtest (P8) | The six stance/camera/feel rows above are **answered**: keys replaced by her scheme, sprint made momentum-driven, dash horizontal-only, marker scrapped, +30 % on every speed, mantle exit now projected. Rows stay here only until T1–T4 land | — |
-| 2026-11-17 | Feel-pass defaults I take to make §11 buildable | walk bob **0.035 m at walk, scaling with speed, suppressed in crouch/prone/air**; stance transition **0.18 s**; slide numbers (**trigger 4.5 m/s**, flat friction **6 m/s²**, downhill accel **gravity × sin(slope)**, cap **9 m/s**, crouch-height capsule **1.0 m**); prone hold threshold **0.22 s**; the amber approach step **2.6 m** (no-input dash left this row — her Q‑C answer made it camera forward, hers) | Any of these that your next playtest reads as wrong is a change, not a debate — say which and T-numbers move |
+| 2026-11-17 | her playtest (P8) | The six stance/camera/feel rows above are **answered and now built** (T1–T5): keys are her scheme, sprint is momentum-driven, dash horizontal-only, marker scrapped, every speed +30 %, mantle exit projected. Cleared from this list | — |
+| 2026-11-17 | Feel-pass numbers I chose to make §11 buildable, now in the build | bob **0.035 m** at walk · stance blend **0.18 s** · prone hold **0.22 s** · `groundDrag` **3.5** · `sprintExitSpeed` **4.0** · sprint steer **220 °/s** · slide **4.5 m/s / 8° / cap 9 / friction 6+0.25v / steer 90 °/s / capsule 1.0** · amber approach **stair 1.2 m + 2.4 m** · slide ramp **32.3°** | Her replay says which of these move; all of them are one asset edit |
+| 2026-11-17 | Feel-pass defaults I take to make §11 buildable (original list) | walk bob **0.035 m at walk, scaling with speed, suppressed in crouch/prone/air**; stance transition **0.18 s**; slide numbers (**trigger 4.5 m/s**, flat friction **6 m/s²**, downhill accel **gravity × sin(slope)**, cap **9 m/s**, crouch-height capsule **1.0 m**); prone hold threshold **0.22 s**; the amber approach step **2.6 m** (no-input dash left this row — her Q‑C answer made it camera forward, hers) | Any of these that your next playtest reads as wrong is a change, not a debate — say which and T-numbers move |
 
 ## Issues
 
@@ -323,12 +351,12 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-13 | "the climbing state gets ambiguous about which cube piece it's getting the track to mantle and gets stuck in between" | blocks-use | open — removed by construction (authored exit, committed mantle, no surface resolution); **probe: no state rests between the cubes at any of four grab heights**; her replay still the closing evidence |
 | 2026-11-13 | "if i look up, i'm disoriented about where i actually am stepping once i mantle" | friction | open — **probe: mantle script ends at the exit yaw with pitch 8°, drift capped at ±8° under adversarial input**; also ±35° climb, ±20° hang, ±45° prone |
 | 2026-11-13 | "i have to look up to dash up, then don't know where i'm landing" | friction | open — **probe: dash direction follows input (no input = straight up), landing ring within 0.147 m**; feel still hers to judge |
-| 2026-11-17 | "the keybinds are awkward" | friction | accepted — new scheme in `PLAN.md` §11.3 (hold `Space` climbs, `Shift` dashes, `Ctrl` tap/hold); build is T1 |
-| 2026-11-17 | "landing indicator itself is confusing, not accurate. prefer to scrap it" | polish | accepted — `DashLandingMarker` deleted and the dash made horizontal-only, so the ring has nothing to predict |
+| 2026-11-17 | "the keybinds are awkward" | friction | **fixed 2026-11-17 — built**: `Space` jump/climb/wall-jump, `Shift` dash, `Ctrl` tap/hold; state chain probed (task doc T3). Her replay is the closing evidence |
+| 2026-11-17 | "landing indicator itself is confusing, not accurate. prefer to scrap it" | polish | **fixed 2026-11-17 — built**: marker object and script deleted, dash horizontal-only with y=0.000 at every input and pitch |
 | 2026-11-17 | "one climbable wall, pressing the climb button was inconsistent that sometimes didn't climb at all- the orange one" | blocks-use | **declined as a defect 2026-11-17** — the band is `-0.2 … 3.2` against an exit at y 5.32, so the grab is illegal below feet y 2.12 and legal above it; her Q‑E answer: "keep the bands as they are; a high wall is grabbed from a jump or a higher ledge". The fix is the key (T3) plus a jumpable 2.6 m approach step, since the height-less dash killed the old route |
-| 2026-11-17 | "mantle ... goes to one specific position above the wall, not preferable, doesn't feel natural" | friction | open — fix: exit projected onto her own column along the wall (T4) |
-| 2026-11-17 | "walk speed still feels too slow, feels dragging" | friction | accepted — +30 % on every speed, hers; T1 |
-| 2026-11-17 | "sudden change to the camera height when going into crouching or prone feels bad" | friction | accepted — blended stance transitions, T2 |
+| 2026-11-17 | "mantle ... goes to one specific position above the wall, not preferable, doesn't feel natural" | friction | **fixed 2026-11-17 — built**: exit projected to her column; three columns (−8.60 / −7.00 / −5.40) each end at dx = 0.00, same height and inset |
+| 2026-11-17 | "walk speed still feels too slow, feels dragging" | friction | **fixed 2026-11-17 — built**: walk 3.2 → 4.16 and every other speed ×1.3 (dash 26, climb 5.46, wall jump 5.2/6.5); feel is hers on replay |
+| 2026-11-17 | "sudden change to the camera height when going into crouching or prone feels bad" | friction | **fixed 2026-11-17 — built**: capsule growth over 0.18 s (peak 0.080 m/frame vs a 0.60 m snap), eye height blended in the rig |
 | 2026-11-17 | "climbing: ok 50%" | polish | open — the two halves she named: the key (T1/T3) and the climb's feel (hers to re-judge after T3) |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
@@ -343,6 +371,14 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-17 14:35 (-03) — **this session, live editor, play mode.** T1–T5 built, compiled (0 `error CS`) and probed; every
+number in the Evidence block above was read out of the running editor after the scene was regenerated from
+`MovementSandboxBuilder`, and the mantle validator ran on the rebuilt scene (0 errors / 5 warnings). Two defects were found
+and fixed by probing: `ProbeGround`'s single ray reported her own capsule inside a slide, and a horizontal move plus a
+per-tick −1 m/s stick lifted her off a 32° ramp within two ticks. **What is NOT verified: feel** — no human has played this
+build — and the device path for the new keys (injected key edges do not land at this editor's ~10 fps; the states' decisions
+were verified with synthesised snapshots and intent calls instead). Uncommitted at this timestamp: the whole pass.
 
 2026-11-17 13:40 (-03) — **this session, mode B (planning only).** P8 is played; her change list is recorded verbatim above
 and turned into `PLAN.md` §11 (six tuning phases T1–T6) and `DECISIONS.md` D27. **No code, scene, prefab or asset was

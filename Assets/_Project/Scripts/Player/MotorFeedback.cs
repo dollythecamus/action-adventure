@@ -56,6 +56,10 @@ namespace ActionAdventure.Player
                 case MotorEventId.WallGrabbed:
                     rig.Shake(profile.wallGrabShake);
                     break;
+
+                case MotorEventId.Slid:
+                    rig.Shake(profile.slideShake);
+                    break;
             }
 
             if (logEvents) Debug.Log("[MotorFeedback] " + id + " " + magnitude.ToString("0.00"));

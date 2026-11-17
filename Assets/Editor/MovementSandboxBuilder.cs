@@ -38,12 +38,18 @@ public static class MovementSandboxBuilder
         Material goalMat = MakeMaterial("Vault Goal", new Color(0.35f, 0.9f, 0.5f));
         Material stanceMat = MakeMaterial("Stance Test — Violet", new Color(0.42f, 0.3f, 0.62f));
         Material hangMat = MakeMaterial("Hang Test — Green", new Color(0.24f, 0.6f, 0.44f));
+        Material slideMat = MakeMaterial("Slide Test — Warm", new Color(0.8f, 0.7f, 0.45f));
 
         // ---------- ground and the two traversal routes ----------
         Cube(root.transform, "Ground", new Vector3(0f, -0.5f, 10f), new Vector3(44f, 1f, 44f), floorMat);
         GameObject climbWall = Cube(root.transform, "Climb Wall", new Vector3(-7f, 2.5f, 8f), new Vector3(5f, 5f, 0.7f), climbMat);
         Cube(root.transform, "Climb Landing", new Vector3(-7f, 4.9f, 11f), new Vector3(5f, 0.8f, 6f), climbMat);
         Cube(root.transform, "Climb Approach Marker", new Vector3(-7f, 0.08f, 4.6f), new Vector3(4f, 0.12f, 0.3f), markerMat);
+        // Her Q-E answer: a tall face is grabbed from a jump or a higher ledge, not from its floor. The amber wall's
+        // authored band starts at feet y 2.12, so it needs somewhere to stand that high. 1.2 m is jumpable from the
+        // floor (jump height 1.4); 2.4 m is reached by stepping up, and from it the grab is legal without a jump.
+        Cube(root.transform, "Climb Approach Step A", new Vector3(-7f, 0.6f, 5.0f), new Vector3(3.4f, 1.2f, 1.6f), climbMat);
+        Cube(root.transform, "Climb Approach Step B", new Vector3(-7f, 1.8f, 6.1f), new Vector3(3.4f, 1.2f, 1.2f), climbMat);
         Cube(root.transform, "Climb Top Marker", new Vector3(-7f, 5.34f, 13.1f), new Vector3(4f, 0.12f, 0.3f), markerMat);
 
         Cube(root.transform, "Dash Platform 1", new Vector3(5f, 1.2f, 6f), new Vector3(4f, 0.5f, 3f), dashMat);
@@ -53,6 +59,12 @@ public static class MovementSandboxBuilder
         Cube(root.transform, "Dash Height Marker 1", new Vector3(2.4f, 1.5f, 6f), new Vector3(0.15f, 3f, 0.15f), markerMat);
         Cube(root.transform, "Dash Height Marker 2", new Vector3(5.4f, 4f, 10f), new Vector3(0.15f, 8f, 0.15f), markerMat);
         Cube(root.transform, "Dash Height Marker 3", new Vector3(2.4f, 6.5f, 14f), new Vector3(0.15f, 13f, 0.15f), markerMat);
+
+        // ---------- the slide's slope: her new mode needs something to slide down ----------
+        GameObject slideRamp = Cube(root.transform, "Slide Ramp", new Vector3(-7f, 3.35f, 17f),
+            new Vector3(3.6f, 0.4f, 7.2f), slideMat);
+        slideRamp.transform.rotation = Quaternion.Euler(32.3f, 0f, 0f);
+        Cube(root.transform, "Slide Runout", new Vector3(-7f, 0.08f, 24f), new Vector3(3.6f, 0.12f, 5f), markerMat);
 
         // ---------- stance tests: a duct she must crouch through, a gap she must crawl through ----------
         Cube(root.transform, "Crouch Duct Roof", new Vector3(-14f, 1.65f, 10f), new Vector3(5f, 0.6f, 3.5f), stanceMat);
@@ -119,13 +131,6 @@ public static class MovementSandboxBuilder
         MotorFeedback feedback = player.AddComponent<MotorFeedback>();
         PlayerCombat combat = player.AddComponent<PlayerCombat>();
 
-        // ---------- dash landing marker ----------
-        GameObject markerRoot = new GameObject("Dash Landing Marker");
-        markerRoot.transform.SetParent(root.transform);
-        GameObject ring = Cylinder(markerRoot.transform, "Ring", Vector3.zero, new Vector3(1.15f, 0.02f, 1.15f),
-            MakeMaterial("Dash Marker — Cyan", new Color(0.3f, 0.95f, 1f)));
-        DashLandingMarker marker = markerRoot.AddComponent<DashLandingMarker>();
-
         // ---------- sentries ----------
         SentryDrone sentryOne = BuildSentry(root.transform, "Sentry 1", new Vector3(10.2f, 1.5f, -5.2f),
             new Vector3(10.2f, 1.5f, -5.2f), new Vector3(14.2f, 1.5f, -1.8f), droneMat);
@@ -153,8 +158,6 @@ public static class MovementSandboxBuilder
         Wire(feedback, "profile", feedbackProfile);
         Wire(combat, "view", cameraObject.transform);
         Wire(combat, "movement", motor);
-        Wire(marker, "motor", motor);
-        Wire(marker, "visual", ring.transform);
         Wire(door, "blocker", doorObject.GetComponent<Collider>());
         Wire(sentryOne, "target", player.transform);
         Wire(sentryTwo, "target", player.transform);
@@ -169,7 +172,6 @@ public static class MovementSandboxBuilder
         AssertWired(feedback, "motor", "rig", "profile");
         AssertWired(rig, "body", "pivot", "view", "profile", "feedback");
         AssertWired(combat, "view", "movement");
-        AssertWired(marker, "motor", "visual");
         AssertWired(sentryOne, "target", "bodyRenderer");
         AssertWired(sentryTwo, "target", "bodyRenderer");
         AssertWired(console, "player", "view", "door", "statusLabel", "ringRenderer", "wiredSentries");
@@ -188,11 +190,11 @@ public static class MovementSandboxBuilder
         light.intensity = 1.15f;
 
         TextMesh label = WorldLabel(root.transform, "Controls — world label", new Vector3(-10.5f, 2.6f, 2.8f),
-            "WASD move  |  SHIFT sprint  |  C crouch  |  HOLD CTRL prone\n" +
-            "SPACE jump  |  F dash (movement direction, SPACE adds lift)\n" +
-            "HOLD E at an authored wall: climb → mantles at the top\n" +
-            "While climbing: SPACE wall-jumps, standing still hangs\n" +
-            "LMB: data spike   |   Q at the console: hack   |   ESC: mouse", 0.033f, Color.white);
+            "WASD move   |   SPACE jump   |   SHIFT dash (horizontal, along your input)\n" +
+            "At an authored wall: SPACE starts a climb — release keeps you on, SPACE wall-jumps, CTRL drops\n" +
+            "CTRL tap: crouch   |   HOLD CTRL: prone (slow) or slide (fast / downhill)\n" +
+            "SPACE / SHIFT / CTRL get you up from prone   |   no sprint key: a dash leaves you sprinting\n" +
+            "LMB: data spike   |   Q at the console: hack   |   ESC: mouse", 0.031f, Color.white);
 
         RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
         RenderSettings.ambientSkyColor = new Color(0.36f, 0.4f, 0.47f);

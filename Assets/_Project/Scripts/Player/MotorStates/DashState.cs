@@ -3,8 +3,12 @@ using UnityEngine;
 namespace ActionAdventure.Player
 {
     /// <summary>
-    /// The bounded directional dash: a fixed-duration burst along a direction she chose with the movement input,
-    /// plus Space for lift. It is not flight — it ends, keeps a fraction of its speed, and costs one air charge.
+    /// The bounded directional dash: a fixed-duration burst that is **horizontal only, along the movement input**
+    /// (her decision, 2026-11-17 D27.3). It adds no lift and cannot go straight up, so where she ends is a function of
+    /// the ground she crosses — which is why the landing marker was scrapped (D27.4). Gravity keeps acting on whatever
+    /// vertical velocity she carried in; the burst never cancels a fall.
+    ///
+    /// What it leaves behind is a **sprint**: the retained speed becomes the momentum tier on landing (D27.2).
     /// </summary>
     public sealed class DashState : IMotorState
     {
@@ -15,14 +19,24 @@ namespace ActionAdventure.Player
 
         public void Enter(MotorContext context)
         {
-            _direction = context.PendingDashDirection.sqrMagnitude > 0.0001f
-                ? context.PendingDashDirection.normalized
-                : Vector3.up;
+            _direction = context.PendingDashDirection;
+            _direction.y = 0f;
+            if (_direction.sqrMagnitude < 0.0001f) _direction = context.CameraPlanarForward;
+            if (_direction.sqrMagnitude < 0.0001f) _direction = context.ForwardPlanar;
+            _direction = _direction.sqrMagnitude > 0.0001f ? _direction.normalized : Vector3.forward;
+
             context.PendingDashDirection = Vector3.zero;
 
             _timeLeft = Mathf.Max(0.02f, context.Profile.dashDuration);
             context.PlanarVelocity = Vector3.zero;
-            context.VerticalVelocity = 0f;
+
+            // A dash out of a low stance stands her up, unless the standing volume is blocked.
+            if ((context.Tier == LocomotionTier.Crouch || context.Tier == LocomotionTier.Prone) &&
+                context.HasHeadroom(context.Profile.standHeight))
+            {
+                context.SetStanceCapsule(LocomotionTier.Walk);
+                context.ApplyStancePresentation(LocomotionTier.Walk);
+            }
 
             context.Policy = CameraPolicy.Free(
                 context.Profile.standPitchLimit,
@@ -33,11 +47,12 @@ namespace ActionAdventure.Player
             context.Pose.CrouchAmount = 0f;
             context.Pose.LeanDegrees = 0f;
             context.Pose.StrideLength = 0f;
+            context.Pose.Speed = 0f;
             context.Pose.LeftArmReach = 1f;
             context.Pose.RightArmReach = 1f;
             context.Pose.EyeHeight = context.Policy.EyeHeight;
 
-            context.Motor.RaiseEvent(MotorEventId.Dashed, _direction.y);
+            context.Motor.RaiseEvent(MotorEventId.Dashed, 1f);
         }
 
         public void Exit(MotorContext context)
@@ -48,7 +63,10 @@ namespace ActionAdventure.Player
 
         public void Tick(MotorContext context, MotorInput input, float dt)
         {
-            context.Move(_direction * (context.Profile.dashSpeed * dt));
+            // Horizontal burst + whatever vertical velocity she already had; gravity is applied, never suspended.
+            Vector3 delta = _direction * (context.Profile.dashSpeed * dt) + Vector3.up * (context.VerticalVelocity * dt);
+            context.VerticalVelocity += context.Profile.gravity * dt;
+            context.Move(delta);
             _timeLeft -= dt;
 
             context.Policy = CameraPolicy.Free(
@@ -56,12 +74,24 @@ namespace ActionAdventure.Player
                 context.Feedback != null ? context.Feedback.dashFov : 82f,
                 context.Profile.StanceEyeHeight(context.Tier));
 
+            context.Pose.State = MotorStateId.Dash;
+            context.Pose.Speed = 0f;
+            context.Pose.EyeHeight = context.Policy.EyeHeight;
+
             if (_timeLeft > 0f) return;
 
             float keep = context.Profile.dashSpeed * context.Profile.dashExitRetain;
-            context.PlanarVelocity = new Vector3(_direction.x, 0f, _direction.z) * keep;
-            context.VerticalVelocity = _direction.y * keep;
-            context.Motor.RequestState(MotorStateId.Air);
+            context.PlanarVelocity = _direction * keep;
+
+            if (context.Grounded)
+            {
+                context.Tier = LocomotionTier.Sprint;
+                context.Motor.RequestState(MotorStateId.Locomotion);
+            }
+            else
+            {
+                context.Motor.RequestState(MotorStateId.Air);
+            }
         }
     }
 }

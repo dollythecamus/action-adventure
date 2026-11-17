@@ -33,8 +33,11 @@ namespace ActionAdventure.Player
 
         public void Tick(MotorContext context, MotorInput input, float dt)
         {
-            MantlePoint point;
-            if (input.ClimbHeld && MantlePoint.TryFind(context.FeetPosition, context.ForwardPlanar, MotorStateId.Air, out point))
+            // Space in the air grabs an authored face (there is no double jump): climb if she is below the top-out,
+            // mantle straight over if she is already inside the grab window.
+            MantlePoint point = null;
+            if (input.JumpPressed &&
+                MantlePoint.TryFind(context.FeetPosition, context.ForwardPlanar, MotorStateId.Air, out point))
             {
                 float exitY = point.Exit.position.y;
                 if (context.FeetPosition.y >= exitY - context.Profile.mantleAirGrabWindow)

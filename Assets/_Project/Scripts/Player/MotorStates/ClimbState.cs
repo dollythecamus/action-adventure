@@ -85,9 +85,12 @@ namespace ActionAdventure.Player
                 return;
             }
 
-            if (!input.ClimbHeld)
+            // The climb latches: releasing Space keeps her on the wall (her answer to Q-A, 2026-11-17), so the way off
+            // without a wall jump is Ctrl, which lets go straight down.
+            if (input.CtrlPressed)
             {
                 context.ActivePoint = null;
+                context.VerticalVelocity = -0.5f;
                 context.Motor.RequestState(MotorStateId.Air);
                 return;
             }

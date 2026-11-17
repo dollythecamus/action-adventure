@@ -19,25 +19,29 @@ MonoBehaviour:
   eyeStand: 1.62
   eyeCrouch: 1.15
   eyeProne: 0.55
-  walkSpeed: 3.2
-  sprintSpeed: 6
-  crouchSpeed: 1.8
-  proneSpeed: 0.9
+  walkSpeed: 4.16
+  sprintSpeed: 7.8
+  crouchSpeed: 2.34
+  proneSpeed: 1.17
   groundAcceleration: 24
   airAcceleration: 8
+  groundDrag: 3.5
+  sprintExitSpeed: 4
+  groundSteerDegrees: 220
+  proneHoldTime: 0.22
+  stanceBlendTime: 0.18
   jumpHeight: 1.4
   gravity: -22
   lookSensitivity: 0.08
   standPitchLimit: 82
   pronePitchLimit: 45
-  dashSpeed: 20
+  dashSpeed: 26
   dashDuration: 0.18
   dashCooldown: 0.45
   airDashCharges: 1
   dashExitRetain: 0.32
-  dashLift: 0.6
-  climbSpeed: 4.2
-  climbLateralSpeed: 3.2
+  climbSpeed: 5.46
+  climbLateralSpeed: 4.16
   climbPitchLimit: 35
   climbRollDegrees: 5
   hangDelay: 0.25
@@ -45,10 +49,19 @@ MonoBehaviour:
   hangYawLimit: 20
   mantleDefaultDuration: 0.5
   mantleTopOutWindow: 0.25
-  mantleExitSpeed: 1.7
+  mantleExitSpeed: 2.21
   mantleDriftDegrees: 8
   mantleEndPitch: 8
   mantleAirGrabWindow: 0.35
-  wallJumpOut: 4
-  wallJumpUp: 5
+  wallJumpOut: 5.2
+  wallJumpUp: 6.5
   wallJumpLock: 0.15
+  slideMinSpeed: 4.5
+  slideMinSlopeDegrees: 8
+  slideSpeedCap: 9
+  slideGravityScale: 1
+  slideFlatFriction: 6
+  slideVelocityFriction: 0.25
+  slideSteerDegrees: 90
+  slideHeight: 1
+  slideMinDuration: 0.15

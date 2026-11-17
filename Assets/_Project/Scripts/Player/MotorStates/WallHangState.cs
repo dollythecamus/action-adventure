@@ -54,7 +54,7 @@ namespace ActionAdventure.Player
         {
             _hangTime += dt;
 
-            if (_point == null || !_point.isActiveAndEnabled || !_point.HasExit || !input.ClimbHeld)
+            if (_point == null || !_point.isActiveAndEnabled || !_point.HasExit || input.CtrlPressed)
             {
                 context.ActivePoint = null;
                 context.VerticalVelocity = -0.5f;

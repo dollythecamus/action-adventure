@@ -17,6 +17,12 @@ namespace ActionAdventure.Player
         public float proneFov = 72f;
         public float fovBlendTime = 0.2f;
 
+        [Header("Walk bob — her request, 2026-11-17")]
+        [Tooltip("Vertical metres of head bob at walk speed; scales with speed, suppressed in low stances and in the air.")]
+        public float bobAmplitude = 0.035f;
+        [Tooltip("Speed the bob is normalised against (m/s).")]
+        public float bobReferenceSpeed = 4.16f;
+
         [Header("Shake")]
         public float shakeFrequency = 26f;
         public float shakeDecay = 6f;
@@ -26,6 +32,7 @@ namespace ActionAdventure.Player
         public float dashShake = 0.05f;
         public float mantleShake = 0.07f;
         public float wallGrabShake = 0.03f;
+        public float slideShake = 0.02f;
 
         [Header("FOV kicks")]
         public float landingKick = 3f;

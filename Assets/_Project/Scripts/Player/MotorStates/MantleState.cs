@@ -29,7 +29,7 @@ namespace ActionAdventure.Player
             }
 
             _from = context.FeetPosition;
-            _to = _point.Exit.position;
+            _to = ProjectedExit(context, _point);
             _duration = Mathf.Max(0.1f, _point.Duration);
             _elapsed = 0f;
 
@@ -55,6 +55,47 @@ namespace ActionAdventure.Player
                 context.Feedback != null ? context.Feedback.climbFov : 78f,
                 context.Profile.eyeStand);
             context.Policy = policy;
+        }
+
+        /// <summary>
+        /// The authored exit is a **line**, not a point (her 2026-11-17 decision, D27.7): the level authors the ledge
+        /// height and the inset from the lip, and the lateral column comes from where she is on the wall when the mantle
+        /// begins — "in the same relative position (horizontally at the wall) as when the player started climbing and got
+        /// to the mantle threshold". A projected column with no floor under it falls back to the authored point rather
+        /// than dropping her off the level.
+        /// </summary>
+        private static Vector3 ProjectedExit(MotorContext context, MantlePoint point)
+        {
+            Vector3 authored = point.Exit.position;
+            Vector3 lateral = Vector3.Cross(Vector3.up, point.EntryNormal);
+            if (lateral.sqrMagnitude < 0.0001f) lateral = context.RightPlanar;
+            lateral = lateral.normalized;
+
+            Vector3 volumeCentre = point.VolumeCenter;
+            float authoredColumn = Vector3.Dot(authored - volumeCentre, lateral);
+            float herColumn = Vector3.Dot(context.FeetPosition - volumeCentre, lateral);
+
+            float halfWidth = 1f;
+            BoxCollider volume = point.Volume;
+            if (volume != null)
+            {
+                Vector3 extents = volume.bounds.extents;
+                halfWidth = Mathf.Abs(lateral.x) * extents.x + Mathf.Abs(lateral.z) * extents.z;
+            }
+
+            float limit = Mathf.Max(0.1f, halfWidth - 0.3f);
+            float offset = Mathf.Clamp(herColumn - authoredColumn, -limit, limit);
+            Vector3 projected = authored + lateral * offset;
+
+            RaycastHit hit;
+            Vector3 origin = projected + Vector3.up * 1f;
+            if (Physics.Raycast(origin, Vector3.down, out hit, 2f, context.SolidMask, QueryTriggerInteraction.Ignore) &&
+                context.Body != null && hit.transform != context.Body && !hit.transform.IsChildOf(context.Body))
+            {
+                return hit.point + Vector3.up * 0.02f;
+            }
+
+            return authored;
         }
 
         public void Exit(MotorContext context)

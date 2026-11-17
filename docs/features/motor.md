@@ -108,6 +108,27 @@ down: it simulates the same burst (a straight line of `dashSpeed × dashDuration
 surface. Measured against a real landing it is **0.147 m** off. It is visible only while airborne with a dash
 available, and it is the answer to "I have to look up to dash up, then don't know where I'm landing".
 
+## 2026-11-17 update — the feel pass (T1–T5)
+
+The layer is the same shape; the verbs changed under it, per her decisions in `docs/DECISIONS.md` D27 and her five answers:
+
+- **Key map**: `Space` jump / climb entry / wall jump, `Shift` dash, `Ctrl` tap crouch and hold prone. `E`, `F` and `C` are
+  unbound, `MotorInput` lost `SprintHeld`/`ClimbHeld`/`ProneHeld`/`CrouchToggled` and gained `CtrlPressed`, `CtrlHeld` and
+  `CtrlHoldTime` (the clock `PlayerMotor` accumulates, so no state owns a timer the probe cannot synthesise).
+- **Sprint is a momentum tier**, not a key: a dash leaves `Tier = Sprint`, input only steers, `groundDrag` bleeds it, and it
+  falls back to `Walk` under `sprintExitSpeed`.
+- **Dash is horizontal only** and `dashLift` is gone; no input dashes along the camera's flattened forward. **The landing
+  marker is deleted** — `DashLandingMarker` no longer exists.
+- **Stances blend**: the capsule shrinks instantly and grows over `stanceBlendTime` with a headroom re-check; `PlayerCameraRig`
+  blends the eye height toward the policy and adds a speed-scaled walk bob from `BodyPose.BobPhase`/`Speed`.
+- **`Slide` is a new state** (its own `MotorStateId`, `Slid` event, `BodyPose` values). It is the only state that reads the
+  ground normal — `MotorContext.ProbeGround`, which needed `RaycastNonAlloc` because the single-ray version reported her own
+  capsule — and it projects her velocity onto the surface so a slide hugs a slope.
+- **The mantle exit is a line**: the authored point keeps height and inset, the lateral column comes from where she is when the
+  mantle begins, clamped to the volume width with a floor check and a fallback to the authored point.
+
+Numbers, probe commands and the two defects this pass found: `docs/tasks/2026-11-17_feel-pass.md`. Feel is still hers.
+
 ## Open the sandbox
 
 1. Open Unity 6000.6.3f1 on this project.

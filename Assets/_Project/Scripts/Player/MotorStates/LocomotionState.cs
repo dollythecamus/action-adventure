@@ -4,9 +4,10 @@ using UnityEngine;
 namespace ActionAdventure.Player
 {
     /// <summary>
-    /// Ground movement and the four stances: walk, sprint (Shift), crouch (C toggle), prone (Ctrl held).
-    /// Capsule height and eye height are set from the same stance value, so the collider and the camera never
-    /// disagree; standing up is refused while the standing volume is blocked.
+    /// Ground movement and the four stances. **Walk** is the input tier; **Sprint** is a momentum tier — entered by a
+    /// dash and bled off by ground drag, because there is no sprint key (her decision, 2026-11-17 D27.2); **Crouch** is a
+    /// Ctrl tap and **Prone** a Ctrl hold past the threshold (D27.1). Standing up is refused while the standing volume is
+    /// blocked, and every stance change blends rather than snaps (D27.6).
     /// </summary>
     public sealed class LocomotionState : IMotorState
     {
@@ -30,17 +31,38 @@ namespace ActionAdventure.Player
 
         public void Tick(MotorContext context, MotorInput input, float dt)
         {
-            HandleStance(context, input);
+            // Leaving prone is how any other movement mode starts ("cntrl or space or shift entering some other mode of
+            // movement gets up from prone"). The press is consumed here so it cannot also crouch her again below.
+            bool ctrlConsumed = false;
+            if (context.Tier == LocomotionTier.Prone &&
+                (input.CtrlPressed || input.JumpPressed || input.DashPressed))
+            {
+                ApplyStance(context, context.HasHeadroom(context.Profile.standHeight)
+                    ? LocomotionTier.Walk
+                    : LocomotionTier.Crouch);
+                ctrlConsumed = input.CtrlPressed;
+            }
 
-            // Authored climb gate: no mantle point in reach means no climb at all (R1).
+            // Climb entry: Space at an authored face (IN2). No point in reach means no climb at all (R1).
             MantlePoint point;
-            if (input.ClimbHeld && MantlePoint.TryFind(context.FeetPosition, context.ForwardPlanar, MotorStateId.Locomotion, out point))
+            if (input.JumpPressed &&
+                MantlePoint.TryFind(context.FeetPosition, context.ForwardPlanar, MotorStateId.Locomotion, out point))
             {
                 context.Motor.BeginClimb(point);
                 return;
             }
 
             if (input.DashPressed && context.Motor.RequestDash(input)) return;
+
+            // Ctrl while fast or on a slope is a slide, not a crouch (her answer to Q-B).
+            if (input.CtrlPressed && !ctrlConsumed && SlideState.EntryAllowed(context))
+            {
+                context.Motor.RequestState(MotorStateId.Slide);
+                return;
+            }
+
+            HandleStance(context, input, ctrlConsumed);
+            if (context.Current != MotorStateId.Locomotion) return;
 
             bool wantsJump = input.JumpPressed && context.Grounded &&
                              (context.Tier == LocomotionTier.Walk || context.Tier == LocomotionTier.Sprint);
@@ -50,17 +72,22 @@ namespace ActionAdventure.Player
                 context.VerticalVelocity = Mathf.Sqrt(2f * gravity * context.Profile.jumpHeight);
             }
 
-            float speed = context.Profile.StanceSpeed(context.Tier);
-            Vector3 desired = context.DesiredDirection(input.Move) * speed;
-            context.AccelerateTowards(desired, context.Profile.groundAcceleration, dt);
+            if (context.Tier == LocomotionTier.Sprint) MoveWithMomentum(context, input, dt);
+            else
+            {
+                float speed = context.Profile.StanceSpeed(context.Tier);
+                Vector3 desired = context.DesiredDirection(input.Move) * speed;
+                context.AccelerateTowards(desired, context.Profile.groundAcceleration, dt);
+            }
+
             context.MoveWithGravity(dt, 1f);
 
+            bool low = context.Tier == LocomotionTier.Crouch || context.Tier == LocomotionTier.Prone;
             context.Pose.State = MotorStateId.Locomotion;
-            context.Pose.CrouchAmount = context.Tier == LocomotionTier.Crouch ? 1f
-                : context.Tier == LocomotionTier.Prone ? 1f
-                : 0f;
+            context.Pose.CrouchAmount = low ? 1f : 0f;
             context.Pose.LeanDegrees = context.Tier == LocomotionTier.Sprint ? 8f : 0f;
             context.Pose.StrideLength = context.HorizontalSpeed * dt;
+            context.Pose.Speed = context.HorizontalSpeed;
             context.Pose.BobPhase = Mathf.Repeat(context.Pose.BobPhase + context.HorizontalSpeed * dt * 1.6f, 1f);
             context.Pose.EyeHeight = context.Policy.EyeHeight;
             context.Pose.LeftArmReach = Mathf.Clamp01(context.Pose.LeftArmReach - dt * 4f);
@@ -70,36 +97,55 @@ namespace ActionAdventure.Player
                 context.Motor.RequestState(MotorStateId.Air);
         }
 
-        private static void HandleStance(MotorContext context, MotorInput input)
+        /// <summary>
+        /// Sprint is not driven by input — it is what is left of a dash. Input may steer it, nothing accelerates it, and
+        /// ground drag bleeds it off until the tier falls back to walk.
+        /// </summary>
+        private static void MoveWithMomentum(MotorContext context, MotorInput input, float dt)
+        {
+            Vector3 planar = new Vector3(context.PlanarVelocity.x, 0f, context.PlanarVelocity.z);
+            float speed = planar.magnitude;
+
+            if (input.HasMove && speed > 0.01f)
+            {
+                Vector3 desired = context.DesiredDirection(input.Move) * speed;
+                planar = Vector3.RotateTowards(planar, desired,
+                    context.Profile.groundSteerDegrees * Mathf.Deg2Rad * dt, 0f);
+                speed = planar.magnitude;
+            }
+
+            speed = Mathf.Max(0f, speed - context.Profile.groundDrag * dt);
+            context.PlanarVelocity = planar.sqrMagnitude > 0.0001f
+                ? planar.normalized * speed
+                : Vector3.zero;
+
+            if (speed <= context.Profile.sprintExitSpeed) ApplyStance(context, LocomotionTier.Walk);
+        }
+
+        private static void HandleStance(MotorContext context, MotorInput input, bool ctrlConsumed)
         {
             LocomotionTier tier = context.Tier;
 
-            if (input.ProneHeld && tier != LocomotionTier.Prone)
+            // Hold Ctrl while crouched and slow -> prone (0.22 s, hers as an option text).
+            if (tier == LocomotionTier.Crouch && input.CtrlHeld &&
+                input.CtrlHoldTime >= context.Profile.proneHoldTime)
             {
                 ApplyStance(context, LocomotionTier.Prone);
                 return;
             }
 
-            if (!input.ProneHeld && tier == LocomotionTier.Prone)
-            {
-                bool canStand = context.HasHeadroom(context.Profile.standHeight);
-                ApplyStance(context, canStand ? LocomotionTier.Walk : LocomotionTier.Crouch);
-                return;
-            }
+            if (!input.CtrlPressed || ctrlConsumed) return;
 
-            if (input.CrouchToggled)
+            if (tier == LocomotionTier.Crouch || tier == LocomotionTier.Prone)
             {
-                if (tier == LocomotionTier.Crouch)
-                    ApplyStance(context, context.HasHeadroom(context.Profile.standHeight) ? LocomotionTier.Walk : LocomotionTier.Crouch);
-                else if (tier != LocomotionTier.Prone)
-                    ApplyStance(context, LocomotionTier.Crouch);
-                return;
+                ApplyStance(context, context.HasHeadroom(context.Profile.standHeight)
+                    ? LocomotionTier.Walk
+                    : LocomotionTier.Crouch);
             }
-
-            if (tier == LocomotionTier.Sprint && (!input.SprintHeld || !input.HasMove))
-                ApplyStance(context, LocomotionTier.Walk);
-            else if (tier == LocomotionTier.Walk && input.SprintHeld && input.HasMove)
-                ApplyStance(context, LocomotionTier.Sprint);
+            else
+            {
+                ApplyStance(context, LocomotionTier.Crouch);
+            }
         }
 
         private static void ApplyStance(MotorContext context, LocomotionTier tier)

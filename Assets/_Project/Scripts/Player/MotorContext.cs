@@ -69,6 +69,64 @@ namespace ActionAdventure.Player
             if (Controller != null && Controller.enabled) Controller.Move(delta);
         }
 
+        /// <summary>
+        /// The camera's forward flattened to the ground plane — the dash's no-input direction (her answer to Q-C:
+        /// "toward the camera's forward, ignoring body yaw"). Taken from the rig's yaw, never its pitch.
+        /// </summary>
+        public Vector3 CameraPlanarForward
+        {
+            get
+            {
+                if (Rig != null)
+                {
+                    Vector3 forward = Quaternion.Euler(0f, Rig.Yaw, 0f) * Vector3.forward;
+                    forward.y = 0f;
+                    if (forward.sqrMagnitude > 0.0001f) return forward.normalized;
+                }
+                return ForwardPlanar;
+            }
+        }
+
+        /// <summary>
+        /// The surface under her feet: normal and slope. `CharacterController.isGrounded` gives no normal, and the
+        /// slide is the first state that needs one.
+        /// </summary>
+        public bool ProbeGround(out Vector3 normal, out float slopeDegrees)
+        {
+            normal = Vector3.up;
+            slopeDegrees = 0f;
+            if (Controller == null) return false;
+
+            // A single ray is not enough: the origin sits inside her own capsule, and whether Unity reports that
+            // collider first is not something to depend on (measured: the probe returned false for every tick of a
+            // slide on a 32° ramp when the ray started inside the CharacterController). Take the nearest hit that is
+            // not hers.
+            float reach = Controller.stepOffset + 0.7f;
+            Vector3 origin = FeetPosition + Vector3.up * (Controller.stepOffset + 0.15f);
+
+            RaycastHit[] hits = new RaycastHit[8];
+            int count = Physics.RaycastNonAlloc(origin, Vector3.down, hits, reach, SolidMask, QueryTriggerInteraction.Ignore);
+
+            float nearest = float.MaxValue;
+            bool found = false;
+            for (int i = 0; i < count; i++)
+            {
+                Collider other = hits[i].collider;
+                if (other == null) continue;
+                if (Body != null && (other.transform == Body || other.transform.IsChildOf(Body))) continue;
+                if (hits[i].distance >= nearest) continue;
+
+                nearest = hits[i].distance;
+                normal = hits[i].normal;
+                found = true;
+            }
+
+            if (!found) return false;
+
+            slopeDegrees = Vector3.Angle(normal, Vector3.up);
+            return true;
+        }
+
         /// <summary>Camera-relative direction for a move snapshot, flattened to the ground plane.</summary>
         public Vector3 DesiredDirection(Vector2 move)
         {
@@ -94,12 +152,56 @@ namespace ActionAdventure.Player
             Move((PlanarVelocity + Vector3.up * VerticalVelocity) * dt);
         }
 
-        /// <summary>State-owned capsule: height and centre move together so eye and collider cannot disagree.</summary>
+        private bool _heightBlending;
+        private float _heightFrom;
+        private float _heightTo;
+        private float _heightT;
+
+        /// <summary>
+        /// State-owned capsule: height and centre move together so eye and collider cannot disagree. Shrinking is
+        /// instant (nothing new is occupied); growing is blended, because a snap is what felt bad going into crouch and
+        /// prone (her 2026-11-17 note, D27.6).
+        /// </summary>
         public void SetStanceCapsule(LocomotionTier tier)
         {
-            SetCapsuleHeight(Profile.StanceHeight(tier));
             Tier = tier;
+
+            float target = Profile.StanceHeight(tier);
+            float current = Controller != null ? Controller.height : target;
+
+            if (target <= current + 0.001f)
+            {
+                SetCapsuleHeight(target);
+                _heightBlending = false;
+                return;
+            }
+
+            _heightFrom = current;
+            _heightTo = target;
+            _heightT = 0f;
+            _heightBlending = true;
         }
+
+        /// <summary>Advances a pending stance growth. Cancels if the taller capsule would not fit.</summary>
+        public void TickStanceBlend(float dt)
+        {
+            if (!_heightBlending || Controller == null) return;
+
+            float duration = Mathf.Max(0.02f, Profile != null ? Profile.stanceBlendTime : 0.18f);
+            _heightT = Mathf.Clamp01(_heightT + dt / duration);
+
+            float height = Mathf.Lerp(_heightFrom, _heightTo, Mathf.SmoothStep(0f, 1f, _heightT));
+            if (!HasHeadroom(height))
+            {
+                _heightBlending = false;
+                return;
+            }
+
+            SetCapsuleHeight(height);
+            if (_heightT >= 1f) _heightBlending = false;
+        }
+
+        public bool IsBlendingStance { get { return _heightBlending; } }
 
         public void SetCapsuleHeight(float height)
         {
