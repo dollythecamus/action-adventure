@@ -49,6 +49,28 @@ namespace ActionAdventure.Player
 
             if (input.DashPressed && context.Motor.RequestDash(input)) return;
 
+            // A jump pressed inside the grace still fires here, which is the site that matters: Locomotion hands over
+            // to Air on the FIRST frame without ground (`TimeInState` is the age of the state, not the time off the
+            // ground), so after a ledge the press has nowhere else to land. Consuming the grace in Jump() is what keeps
+            // this from becoming a double jump.
+            if (input.JumpPressed && context.CoyoteLeft > 0f && context.VerticalVelocity <= 0.01f)
+            {
+                context.Jump(context.Profile.jumpHeight, MotorAssistKind.Coyote);
+            }
+            else if (input.JumpPressed)
+            {
+                // No grab, no dash: the press is for the ground. It outlives a few frames of descent so it fires on
+                // the touchdown frame instead of being dropped (hers, Q-I, at most 0.10 s).
+                context.JumpIntentLeft = context.Profile.jumpBufferTime;
+            }
+
+            // Ctrl held in the air is a slide request for the ground. AirState used to ignore Ctrl entirely, and the
+            // slide starts on a press EDGE, so a hold through a landing could never start one (hers, 2026-11-17).
+            if (input.CtrlHeld && context.HorizontalSpeed >= context.Profile.slideMinSpeed)
+                context.SlideIntentLeft = context.Profile.slideLandBuffer;
+            else if (!input.CtrlHeld)
+                context.SlideIntentLeft = 0f;
+
             _fallSpeed = Mathf.Abs(context.VerticalVelocity);
 
             // Air control steers, it does not brake: with no movement input the momentum a dash left her with
@@ -70,6 +92,16 @@ namespace ActionAdventure.Player
             if (context.Grounded && context.VerticalVelocity <= 0f)
             {
                 context.Motor.RaiseEvent(MotorEventId.Landed, _fallSpeed);
+
+                // A jump pressed just before touchdown fires on the touchdown frame, under the same tier gate as the
+                // ground jump: a crouched landing does not launch her.
+                if (context.JumpIntentLeft > 0f &&
+                    (context.Tier == LocomotionTier.Walk || context.Tier == LocomotionTier.Sprint))
+                {
+                    context.Jump(context.Profile.jumpHeight, MotorAssistKind.Buffered);
+                    return;   // stay in Air: the next tick's gravity integration carries her up
+                }
+
                 context.Motor.RequestState(MotorStateId.Locomotion);
             }
         }

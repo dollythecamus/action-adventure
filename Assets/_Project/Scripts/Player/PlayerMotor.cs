@@ -154,6 +154,13 @@ namespace ActionAdventure.Player
             if (_context.Grounded && _context.Current != MotorStateId.Dash)
                 _context.AirDashesLeft = _context.Profile.airDashCharges;
 
+            // The grace, one owner (PLAN 12.2): the ground refills the jump grace, the air spends it, and both
+            // latches expire here so no state can disagree about whether a request is still alive.
+            if (_context.Grounded) _context.CoyoteLeft = _context.Profile.coyoteTime;
+            else _context.CoyoteLeft = Mathf.Max(0f, _context.CoyoteLeft - dt);
+            if (_context.SlideIntentLeft > 0f) _context.SlideIntentLeft = Mathf.Max(0f, _context.SlideIntentLeft - dt);
+            if (_context.JumpIntentLeft > 0f) _context.JumpIntentLeft = Mathf.Max(0f, _context.JumpIntentLeft - dt);
+
             PreviewDashDirection = ComputeDashDirection(_input);
 
             // The camera applies the policy the previous state published; the state then publishes this
@@ -214,6 +221,15 @@ namespace ActionAdventure.Player
             _context.Current = next;
             _context.TimeInState = 0f;
             _context.Pose.State = next;
+
+            // Any verb other than ground/air movement spends the grace: a dash off a ledge must not stack a ground
+            // jump on top of the burst, and a grab must not carry a stale jump request to the ledge above.
+            if (next != MotorStateId.Locomotion && next != MotorStateId.Air)
+            {
+                _context.CoyoteLeft = 0f;
+                _context.SlideIntentLeft = 0f;
+                _context.JumpIntentLeft = 0f;
+            }
 
             _state.Enter(_context);
 
@@ -311,6 +327,9 @@ namespace ActionAdventure.Player
             _context.AirDashesLeft = _context.Profile.airDashCharges;
             _context.ActivePoint = null;
             _context.PendingDashDirection = Vector3.zero;
+            _context.CoyoteLeft = 0f;
+            _context.SlideIntentLeft = 0f;
+            _context.JumpIntentLeft = 0f;
             if (_context.Rig != null) _context.Rig.EndMantleScript();
 
             if (_context.Current != MotorStateId.Locomotion)

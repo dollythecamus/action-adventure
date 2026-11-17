@@ -28,6 +28,17 @@ namespace ActionAdventure.Player
         Prone
     }
 
+    /// <summary>
+    /// Which forgiveness produced a jump. The readout names it and a probe asserts on the counters, so "was that jump the
+    /// grace" is a fact rather than a feeling (hers, 2026-11-17: "then i'll know in which jumps it was affecting").
+    /// </summary>
+    public enum MotorAssistKind
+    {
+        None,
+        Coyote,
+        Buffered
+    }
+
     /// <summary>Events the motor raises. Subscribers: <c>PlayerCameraRig</c> (arcs, clamps) and <c>MotorFeedback</c> (shake, FOV kick).</summary>
     public enum MotorEventId
     {

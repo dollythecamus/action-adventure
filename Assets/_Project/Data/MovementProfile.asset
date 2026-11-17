@@ -32,6 +32,9 @@ MonoBehaviour:
   stanceBlendTime: 0.18
   jumpHeight: 1.4
   gravity: -22
+  coyoteTime: 0.1
+  slideLandBuffer: 0.1
+  jumpBufferTime: 0.1
   lookSensitivity: 0.08
   lookSmoothing: 0.03
   standPitchLimit: 82
@@ -70,3 +73,4 @@ MonoBehaviour:
   slideEyeHeight: 0.85
   mantlePitchBudget: 10
   slideMinDuration: 0.15
+  slideStopSpeed: 2

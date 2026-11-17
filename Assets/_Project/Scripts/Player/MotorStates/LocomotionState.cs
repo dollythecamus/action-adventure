@@ -54,9 +54,13 @@ namespace ActionAdventure.Player
 
             if (input.DashPressed && context.Motor.RequestDash(input)) return;
 
-            // Ctrl while fast or on a slope is a slide, not a crouch (her answer to Q-B).
-            if (input.CtrlPressed && !ctrlConsumed && SlideState.EntryAllowed(context))
+            // Ctrl while fast or on a slope is a slide, not a crouch (her answer to Q-B). A request made in the air
+            // lives a few frames past the handover, so holding Ctrl through a landing slides (hers, Q-G, PLAN 12.3).
+            // The latch only decides whether the request is still alive — EntryAllowed still demands real ground.
+            bool slideRequested = input.CtrlPressed || context.SlideIntentLeft > 0f;
+            if (slideRequested && !ctrlConsumed && SlideState.EntryAllowed(context))
             {
+                context.SlideIntentLeft = 0f;
                 context.Motor.RequestState(MotorStateId.Slide);
                 return;
             }
@@ -64,12 +68,14 @@ namespace ActionAdventure.Player
             HandleStance(context, input, ctrlConsumed);
             if (context.Current != MotorStateId.Locomotion) return;
 
-            bool wantsJump = input.JumpPressed && context.Grounded &&
+            // The jump reads the grace rather than the ground flag: CharacterController.isGrounded drops for a frame on
+            // a slope, a step or a seam, and a press on that frame used to be swallowed (hers, 2026-11-17).
+            bool wantsJump = input.JumpPressed && context.CanCoyoteJump &&
                              (context.Tier == LocomotionTier.Walk || context.Tier == LocomotionTier.Sprint);
             if (wantsJump)
             {
-                float gravity = Mathf.Abs(context.Profile.gravity);
-                context.VerticalVelocity = Mathf.Sqrt(2f * gravity * context.Profile.jumpHeight);
+                MotorAssistKind assist = context.Grounded ? MotorAssistKind.None : MotorAssistKind.Coyote;
+                context.Jump(context.Profile.jumpHeight, assist);
             }
 
             if (context.Tier == LocomotionTier.Sprint) MoveWithMomentum(context, input, dt);

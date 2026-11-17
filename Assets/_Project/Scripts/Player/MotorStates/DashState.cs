@@ -28,7 +28,11 @@ namespace ActionAdventure.Player
             context.PendingDashDirection = Vector3.zero;
 
             _timeLeft = Mathf.Max(0.02f, context.Profile.dashDuration);
-            context.PlanarVelocity = Vector3.zero;
+
+            // The burst speed goes in the shared field, not in a private vector (her 2026-11-17: "dash should show the
+            // speed because movement like slide depends on speed"). Every consumer of HorizontalSpeed — the readout,
+            // the slide's entry test, the pose the body rig will read — now sees the dash while it is happening.
+            context.PlanarVelocity = _direction * context.Profile.dashSpeed;
 
             // A dash out of a low stance stands her up, unless the standing volume is blocked.
             if ((context.Tier == LocomotionTier.Crouch || context.Tier == LocomotionTier.Prone) &&
@@ -63,8 +67,9 @@ namespace ActionAdventure.Player
 
         public void Tick(MotorContext context, MotorInput input, float dt)
         {
-            // Horizontal burst + whatever vertical velocity she already had; gravity is applied, never suspended.
-            Vector3 delta = _direction * (context.Profile.dashSpeed * dt) + Vector3.up * (context.VerticalVelocity * dt);
+            // Horizontal burst from the shared planar velocity + whatever vertical velocity she already had; gravity is
+            // applied, never suspended, and nothing else can brake the burst because air control lives in AirState.
+            Vector3 delta = context.PlanarVelocity * dt + Vector3.up * (context.VerticalVelocity * dt);
             context.VerticalVelocity += context.Profile.gravity * dt;
             context.Move(delta);
             _timeLeft -= dt;
@@ -75,7 +80,7 @@ namespace ActionAdventure.Player
                 context.Profile.StanceEyeHeight(context.Tier));
 
             context.Pose.State = MotorStateId.Dash;
-            context.Pose.Speed = 0f;
+            context.Pose.Speed = context.HorizontalSpeed;
             context.Pose.EyeHeight = context.Policy.EyeHeight;
 
             if (_timeLeft > 0f) return;

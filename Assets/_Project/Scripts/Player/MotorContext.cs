@@ -31,6 +31,50 @@ namespace ActionAdventure.Player
         /// <summary>Set by whoever starts a dash; <c>DashState</c> consumes and clears it.</summary>
         public Vector3 PendingDashDirection;
 
+        // ---------- transition grace (PLAN 12.2/12.3, D28) ----------
+        // All four clocks are ticked by PlayerMotor.Update and by nothing else: two states read the same numbers
+        // (Locomotion and Air), and a per-state timer would be reset by the very handover the grace exists to cover.
+
+        /// <summary>Seconds of jump grace left after leaving the ground.</summary>
+        public float CoyoteLeft;
+
+        /// <summary>Seconds a Ctrl request made in the air stays valid, so a hold through a landing starts a slide.</summary>
+        public float SlideIntentLeft;
+
+        /// <summary>Seconds a jump pressed in the air stays valid, so the press lands on the touchdown frame.</summary>
+        public float JumpIntentLeft;
+
+        /// <summary>Which forgiveness made the last jump, and when — the readout's "assist" line.</summary>
+        public MotorAssistKind LastAssist = MotorAssistKind.None;
+        public float LastAssistAt = float.NegativeInfinity;
+        public int CoyoteJumps;
+        public int BufferedJumps;
+
+        /// <summary>On the ground, or still inside the grace after leaving it.</summary>
+        public bool CanCoyoteJump
+        {
+            get { return Grounded || CoyoteLeft > 0f; }
+        }
+
+        /// <summary>
+        /// The one jump in the motor. Consumes the grace so one leave-ground is worth exactly one jump (the grace can
+        /// never become a double jump), and clears any buffered request it answers. <paramref name="assist"/> is what the
+        /// readout names; a plain ground jump passes <see cref="MotorAssistKind.None"/>.
+        /// </summary>
+        public void Jump(float height, MotorAssistKind assist = MotorAssistKind.None)
+        {
+            VerticalVelocity = Mathf.Sqrt(2f * Mathf.Abs(Profile.gravity) * height);
+            CoyoteLeft = 0f;
+            JumpIntentLeft = 0f;
+
+            if (assist == MotorAssistKind.None) return;
+
+            LastAssist = assist;
+            LastAssistAt = Time.time;
+            if (assist == MotorAssistKind.Coyote) CoyoteJumps++;
+            else BufferedJumps++;
+        }
+
         /// <summary>The authored mantle point the active climb/mantle belongs to.</summary>
         public MantlePoint ActivePoint;
 

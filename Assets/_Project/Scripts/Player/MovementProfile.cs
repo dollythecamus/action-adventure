@@ -47,6 +47,14 @@ namespace ActionAdventure.Player
         public float jumpHeight = 1.4f;
         public float gravity = -22f;
 
+        [Header("Transition grace (hers, 2026-11-17 — D28)")]
+        [Tooltip("Seconds after leaving the ground during which a jump still fires. Her number: tight on purpose — floor flicker is forgiven, a deliberate step off a ledge can still miss.")]
+        public float coyoteTime = 0.10f;
+        [Tooltip("Seconds a Ctrl held in the air stays a slide request before touchdown, so a hold through a landing starts the slide. Her number: the air-to-ground handover gap only.")]
+        public float slideLandBuffer = 0.10f;
+        [Tooltip("Seconds a jump pressed before landing fires on the touchdown frame. Her ceiling: 0.10 s or less.")]
+        public float jumpBufferTime = 0.10f;
+
         [Header("Look")]
         public float lookSensitivity = 0.08f;
         [Tooltip("Seconds of low-pass on mouse look. 0 = unsmoothed. Small values only: this is applied to the delta.")]

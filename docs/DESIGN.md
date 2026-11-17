@@ -81,7 +81,7 @@ usable in the same body, and any two of them can chain.
 | Walk / sprint / crouch / prone | speed and silhouette tiers of the same locomotion; crouch and prone change her capsule and her eye height, blended rather than snapped | how much room she takes; what a room can hear and see |
 | Dash | short, bounded **horizontal** burst along the movement input; no lift, so it cannot gain height. It leaves her sprinting | the main "propel yourself" verb; the answer to a gap the jump cannot take. **Permanence undecided** |
 | Sprint | the momentum a dash leaves, held until the ground slows her under the walking speed | the shape of "moving fast" — it is earned, never chosen |
-| Slide | crouched momentum down a slope: gravity pulls, friction ends it; jump, walk, dash or letting go leaves it | speed with a cost — she is low, and steering is limited |
+| Slide | crouched momentum down a slope: gravity pulls, friction ends it; it ends when the control key is released or the speed falls below its stop threshold, and nothing else leaves it | speed with a cost — she is low, and steering is limited |
 | Wall run | horizontal travel along a wall | crossing a face, chaining into a climb |
 | Climb + mantle | ascend a climbable surface and top out onto it | vertical routes; must always end standing on something |
 | Wall hang | hold position on a climbable face without ascending | pausing to read the room before committing |
