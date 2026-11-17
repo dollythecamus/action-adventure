@@ -1,8 +1,8 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 19:22 (-03) · session `local-e0589e90c8aeada1d7ca40eb0ab5ccd35f02e67777bd524a07f4af5d71cb77c3` · **Tower design audit complete:** all user-stated choices are preserved in `docs/DECISIONS.md` D29 and explicit in `docs/DESIGN.md` §§1, 4, 6, and 8. Section 8 spells out that landmarks work as long-range breadcrumbs, helping the player read progress and anticipate the route by looking back and ahead. Specific district layouts, landmark identities, top objective, and selected blueprint level remain open. The next action remains Chloe's call on merging `motor-rewrite` to `main` and re-baselining scope.
+Updated: 2026-11-17 19:30 (-03) · session `local-e0589e90c8aeada1d7ca40eb0ab5ccd35f02e67777bd524a07f4af5d71cb77c3` · **After the movement sprint, `PLAN.md` §6 still sets scope/schedule re-baselining as the next gate.** Chloe proposes starting scene/level creation and enemy elaboration, then deepening those systems. The extent and order must be bounded in the re-baseline against 2026-12-04; no implementation has started. The branch-merge decision remains hers.
 
-**Status (2026-11-17 19:22, this session):** Compared D29's verbatim record with the read-as-true design document. All choices are represented; added the previously implicit landmark-breadcrumb function to `DESIGN.md` §8 and committed the design update. No Unity scene or code changed. Unrelated Unity settings and `notes.md` remain untouched.
+**Status (2026-11-17 19:30, this session):** The new scene/level and enemy-first sequence is recorded as Chloe's proposed direction for the re-baseline, not as a revised phase list. The plan still requires scope, cuts and gates before gameplay implementation. No Unity scene or code changed; unrelated Unity settings and `notes.md` remain untouched.
 
 **Status (2026-11-17 19:15, this session): movement accepted; the pass was documentation.** Her verdict closes the
 movement loop for now — "i'm satisfied with the movement like this for now" — so nothing behavioural changed. Three things
@@ -140,6 +140,7 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
   data rates… the labels were written over after i edited them, with text like 'her request - 2026-11-17' that was not
   asked for, can be removed. these labels and data sheets should remain organized and clarified for when i need to edit
   them."
+- **2026-11-17 19:30** · session `local-e0589e90c8aeada1d7ca40eb0ab5ccd35f02e67777bd524a07f4af5d71cb77c3` · Proposed post-movement direction: "I suggest we go ahead with starting creating the scene and levels, and also elaborating enemies. then we work on building each of these systems deeper." Record this as the focus to consider in the scope/schedule re-baseline, not yet as an implementation phase list; the plan's re-baseline gate still requires scope, cuts and phases to be set against 2026-12-04.
 - **2026-11-06 20:52** · same session · Clarification from Chloe: "similar to hero-shooter in the way we will
   work on it, but it's a different project." So: new repository, new game, same working method — no
   continuation of the hero-shooter content.
