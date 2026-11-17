@@ -309,8 +309,8 @@ exploratory.
 | Endgame | cinematic sequence destroys structures and breaks the tower | everything |
 | Arena 3 | third/final boss, fought amid the tower's resulting ruins | — |
 
-The first slice's exact pocket geometry and connections, landmark identity and placement, the layouts of
-other terrace districts, and which level the level-design document argues for: TBD.
+The first slice's exact pocket geometry and connections, landmark identity and placement, and the layouts
+of other terrace districts: TBD.
 
 ## 9. Narrative
 

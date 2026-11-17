@@ -513,4 +513,14 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 
 **Her wording (verbatim from the choice form).** "Rising sequence of dense terrace pockets with a landmark visible ahead (clearer ascent, less backtracking)"
 
-**Reconciled.** This defines the first slice's high-level route shape while keeping the paths discovery-led and avoiding a continuous ring walkway. Exact footprint, pocket connections, landmark identity/placement, pursuer behavior, and the wider scope/cut/phase plan remain open.
+**Reconciled.** This defines the first slice's high-level route shape while keeping the paths discovery-led and avoiding a continuous ring walkway. D35 selects this same slice for the level-design assignment. Exact footprint, pocket connections, landmark identity/placement, pursuer behavior, blueprint/document format, and the wider scope/cut/phase plan remain open.
+
+---
+
+## D35 — Use the first slice for the level-design assignment (2026-11-17)
+
+**Choice.** Use the first playable slice as the level selected for the course's level-design assignment.
+
+**Her wording (verbatim from the choice form).** "Use this same slice for the level-design assignment (Recommended — one design serves both, though the required blueprint/document still need to be produced)"
+
+**Reconciled.** This avoids planning a separate assignment level: the same lower-tower entry / first-terrace slice will serve as the playable blockout and the subject of the level-design blueprint/document. The blueprint, document, format/language and rubric still need to be checked and produced; this choice does not remove those deliverables.
