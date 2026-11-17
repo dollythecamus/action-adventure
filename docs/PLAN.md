@@ -493,12 +493,15 @@ mantle exit becomes a line rather than a point).
   not how you start it. Consequence: you cannot jump while facing a climbable wall — the level decides where climbing
   exists, so this is a level-design fact, not a loss.
 - **IN3** — the climb **latches**: releasing `Space` does not drop her. A fresh `Space` press while climbing is a
-  **wall jump** (her words). `Ctrl` press drops straight down. (Q‑A if she wants release-to-drop instead.)
+  **wall jump** (her words). `Ctrl` press drops straight down. **Answered Q‑A, 2026-11-17:** "Climb latches: Space at the
+  wall starts it, releasing keeps you on it, a fresh Space press wall-jumps, Ctrl drops straight down."
 - **IN4** — wall hang keeps its 0.25 s idle rule; `Space` wall-jumps, `Ctrl` drops.
 - **IN5** — `Shift` press → dash on the ground or in the air, per the existing charge rule; `Shift` press from prone →
   stand, then dash.
 - **IN6** — `Ctrl` behaviour depends on speed and ground, which is the one place two of her sentences overlap:
-  held while sliding-capable → **slide**; held while slow and grounded → **prone** after the threshold. (Q‑B.)
+  held while sliding-capable → **slide**; held while slow and grounded → **prone** after the threshold. **Answered Q‑B:**
+  "Hold Ctrl: fast or on a downhill slope → slide; slow and flat → prone after 0.22 s; releasing mid-slide ends it into
+  crouch/walk."
 
 ### 11.3 Numbers — the +30 % rule
 
@@ -526,8 +529,10 @@ New numbers the pass introduces *(my defaults)*: `groundDrag` **3.5 m/s²** (how
 ### 11.4 Dash — horizontal only, marker deleted
 
 - **Direction:** `direction = DesiredDirection(input)` (camera-relative, flattened). Look pitch cannot steer it, there is
-  no `Space` lift, and `dashLift` is deleted from the profile. With no movement input the recommended fallback is **body
-  forward** (Q‑C) — never up.
+  no `Space` lift, and `dashLift` is deleted from the profile. With no movement input the fallback is the **camera's
+  flattened forward** — her answer to Q‑C, "Toward the camera's forward, ignoring body yaw" — never up. In this rig that
+  is the same vector as the body's forward (the camera rig writes `_yaw` into `body.rotation`), so the two readings agree
+  today; the code takes it from the pivot so that a later aim-assist or a decoupled rig does not silently change the dash.
 - **Gravity during the burst:** keep the current vertical velocity instead of zeroing it, so a dash off a ledge keeps
   falling and a grounded dash stays flat. The burst is still bounded by `dashDuration`; this only stops the dash from
   cancelling gravity, which is what makes the landing predictable without a marker.
@@ -606,15 +611,23 @@ exit: *no grab exists*, and pressing the climb key does nothing, every time. The
 band to 3.4, which covers the floor — that is why it always worked. Three checks also gate a grab (`distance ≤ reach 1.9`,
 `dot(facing, normal) ≤ −0.5`, volume enabled); the band is the one that differs between the two walls.
 
-**Fix, two parts:**
+**What changes, per her answer to Q‑E** ("No — keep the bands as they are; a high wall is grabbed from a jump or a higher
+ledge, not from its floor"): **the bands are not rewritten and there is no floor-grab rule.** The band is the design: a
+tall face is entered from the air, a short face from standing. Three consequences, in order of how easy they are to get
+wrong:
 
-1. **Author the band to the face, not around a guess.** `MantleTooling.PlacePoint` gains "band to floor": `heightBandLow`
-   from the wall's own `bounds.min.y`, `heightBandHigh` from `exit.y − bounds.min.y + margin`. The sandbox's three points
-   are re-placed with it (builder regenerates them).
-2. **The validator learns the defect class.** New rule: *an authored point whose band does not reach its wall's base within
-   0.3 m → one named error, "floor-level grab unreachable"*. Before the fix the sandbox raises exactly one (the amber
-   wall); after it, zero. That before/after is T3's gate — the check exists because the failure was invisible in the
-   validator that was supposed to catch exactly this.
+1. **The key change is what makes it read correctly.** Grabbing the amber wall mid-air with `E` felt like a separate
+   system doing something inconsistent; grabbing it mid-jump with the same key that jumps reads as one verb. The
+   diagnosis above stands as the explanation of the old behaviour — it just is not a defect to fix.
+2. **The dash no longer gives height**, so the old route to the amber band (dash up, then grab) is gone: jump reaches
+   1.4 m and the band starts at 2.12 m. **The sandbox therefore gains one approach step next to the amber wall** — a
+   2.6 m block at its base (my call, yours to move) — so the face keeps a *jumpable* approach and stops being dead
+   content. Level design that wants a tall face climbable authors that (or a lower band); the sandbox should demonstrate
+   the pattern the answer describes.
+3. **The validator reports it as information, not an error.** One warning on a point whose band starts more than 0.3 m
+   above its wall's base: *"grab starts N.N m above the wall base — reachable only from the air"*. It never blocks a
+   play-build, and on the sandbox after the approach step it should read as expected for the amber wall and absent for the
+   green one. The existing "climbable-looking wall with no point within 3 m" error is untouched.
 
 ### 11.8 Mantle — the exit becomes a line, not a point
 
@@ -628,8 +641,9 @@ the lip, the side, the duration — and gives up one thing: the lateral coordina
   `±(halfWidth − margin)`, then a single downward ray at `_to` (feet height + 1 m, `SolidMask`) must find a surface —
   if it does not, `_to` falls back to the authored exit rather than dropping her off the level.
 - The camera script still turns her to face `_to`, so the "ends facing where you land" property survives.
-- `climbColumn` is captured **when the mantle begins** (Q‑D: at the top-out threshold, not at the grab — at the grab, a
-  climb that drifts sideways would still land back where she started, which is the complaint).
+- `climbColumn` is captured **when the mantle begins** — her answered Q‑D, "The top-out threshold — where you are on the
+  wall at the moment the mantle starts". (At the grab, a climb that drifts sideways would still land back where she
+  started, which is the complaint.)
 
 **Partial supersede of D26 / §10.5:** the rule "the mantle ends exactly at the authored exit" becomes "ends at the authored
 **height and inset**, at her own column". The reason is preserved (the level still decides where a mantle exists and how
@@ -645,7 +659,7 @@ session reverted as a whole. Each step lands *and* raises the taste-debt rows it
 |---|---|---|---|
 | **T1** | Input scheme (IN1–IN6 + the press/hold reader), sprint as momentum with `groundDrag`, dash horizontal-only, marker deleted, +30 % numbers | `MotorInput.cs` (+ reader), `PlayerMotor.cs`, `MotorStates/{Locomotion,Dash}State.cs`, `MovementProfile` asset values, `MovementSandboxBuilder.cs` (marker, control sign); `DESIGN.md` §3.2/§3.3 rewritten in place | Shift dashes flat at ±45° pitch; direction dot ≥ 0.9998 with each of `WASD`; no-input dash = body forward, dy = 0; tier reads `Sprint` after a dash and drops to `Walk` under 4.0 m/s with no input; the marker object and script are gone (`git ls-files`, scene grep) |
 | **T2** | Stance clock (tap / hold / leave-prone), blended capsule + eye transitions, walk bob | `LocomotionState.cs`, `MotorContext.cs`, `PlayerCameraRig.cs`, `FeedbackProfile` (bob) | Per-frame trace of capsule height and `pivot.y` across walk→crouch→prone→walk: no single-frame step > 0.05 m; `Space` from prone → `Air` with +Y velocity and the headroom refusal still blocks a stand under the duct |
-| **T3** | Climb on `Space` + latch + wall-jump re-press; band-to-floor placement; validator rule | the four call sites, `Traversal/MantlePoint.cs` (no change), `Editor/MantleTooling.cs`, builder | From the floor: hold `Space` at the amber wall → `Climb`; at the green wall → `Climb`; an unpointed wall → jump only; validator raises exactly 1 error on the pre-fix band, 0 after; `Space` mid-climb → `WallJump` with +Y |
+| **T3** | Climb on `Space` + latch + wall-jump re-press; the amber wall's approach step; validator **warning** (bands unchanged, per Q‑E) | the four call sites, `Editor/MantleTooling.cs` (warning only), builder | Standing at the green wall: `Space` → `Climb`, then a fresh `Space` → `WallJump` with +Y; from the new step beside the amber wall: jump, hold `Space` mid-air → `Climb`; standing on the floor at the amber wall: `Space` jumps and does **not** climb (the band is the design); an unpointed wall → jump only; validator: 0 errors, 1 warning on the amber point, none on the green |
 | **T4** | Mantle lateral projection + the surface check | `Traversal/MantlePoint.cs`, `MotorStates/MantleState.cs` | Three columns on the amber wall → each within 0.15 m of its own column, standing, no state resting between the cubes |
 | **T5** | `Slide` state, `ProbeGround`, pose/event | new `MotorStates/SlideState.cs`, `MotorTypes.cs` (`Slide` id), `MotorContext.cs`, `MovementProfile.cs`, `MotorFeedback.cs` | 10 Hz speed trace: entry ≥ 4.5, flat decay, downhill gain, all four exits |
 | **T6** | Full re-probe of the §10.10 gate table against the changed numbers, `DESIGN.md` §3.2–§3.4, then her playtest | docs + probes | Every §10.10 gate still passes at the new speeds, **then S8-style playtest** — feel is hers |
@@ -664,15 +678,17 @@ session reverted as a whole. Each step lands *and* raises the taste-debt rows it
   playtest answered leave the list when T1–T4 land.
 - **`MotorStateId.Slide`** joins the enum the body rig will read — planned only, nothing renders it.
 
-### 11.11 Decisions she owes before T1 (one form, recommendations first)
+### 11.11 Her answers (asked 2026-11-17, all five resolved in one form)
 
-| # | The clause that cannot be built two ways | Recommended | Blocks |
+| # | The clause that could not be built two ways | Her answer (verbatim) | Binds |
 |---|---|---|---|
-| **Q‑A** | Her scheme gives `Space` three jobs; "hold space at walls to climb" + "space while climbing will wall jump" only coexist if the climb **latches** | Latch on the press; a fresh `Space` press wall-jumps; `Ctrl` drops straight down | T3 |
-| **Q‑B** | `Ctrl` hold is both **prone** and **slide** | Hold `Ctrl`: fast → slide, slow → prone after 0.22 s; releasing mid-slide ends it into crouch/walk | T2, T5 |
-| **Q‑C** | "dash only horizontal in the direction of input" says nothing about no input | Dash along body forward | T1 |
-| **Q‑D** | "same relative position … as when the player started climbing and got to the mantle threshold" names two moments | The top-out threshold (where her eyes are when the mantle starts) | T4 |
-| **Q‑E** | Should the amber 5 m wall be climbable **from its floor**? The band fix assumes yes | Yes — authored bands cover the wall's own base, and the validator enforces it | T3 |
+| **Q‑A** | `Space`'s three jobs (jump, hold-to-climb, wall-jump) | "Climb latches: Space at the wall starts it, releasing keeps you on it, a fresh Space press wall-jumps, Ctrl drops straight down" | §11.2 IN2/IN3, T3 |
+| **Q‑B** | `Ctrl` hold is both prone and slide | "Hold Ctrl: fast or on a downhill slope → slide; slow and flat → prone after 0.22 s; releasing mid-slide ends it into crouch/walk" | §11.2 IN6, §11.5, §11.6, T2/T5 |
+| **Q‑C** | Where a no-input dash goes | "Toward the camera's forward, ignoring body yaw" | §11.4, T1 |
+| **Q‑D** | Which moment fixes the mantle column | "The top-out threshold — where you are on the wall at the moment the mantle starts" | §11.8, T4 |
+| **Q‑E** | Whether authored bands must reach the wall's own floor | "No — keep the bands as they are; a high wall is grabbed from a jump or a higher ledge, not from its floor" | §11.7, T3 |
+
+Nothing in §11 is waiting on her any more. **T1 can start on her go.**
 
 ---
 

@@ -364,15 +364,27 @@ its authored grab band is `−0.2 … 3.2` against an exit at y 5.32, so the gra
 floor there is no grab, ever. The green wall's band reaches its floor, which is why it worked. Fix and validator rule in
 `PLAN.md` §11.7. Not measured in play mode: this session had play mode running and did not touch the scene.
 
-**What she did *not* decide** (asked as one form, `PLAN.md` §11.11): how `Space`'s three jobs resolve (latch vs release),
-how `Ctrl`-hold splits between prone and slide, where a no-input dash goes, which moment fixes the mantle column, and
-whether an authored band must reach the wall's own floor.
+**The five clauses that could not be built two ways — asked as one form, all answered the same session** (the option
+text she picked is quoted, and it is the rationale, not a paraphrase):
+
+| # | Clause | Her answer (verbatim) | Consequence recorded |
+|---|---|---|---|
+| Q‑A | `Space`'s three jobs | "Climb latches: Space at the wall starts it, releasing keeps you on it, a fresh Space press wall-jumps, Ctrl drops straight down" | For the first time climbing does not require holding a key for the whole ascent; `Ctrl` gains a second duty (drop) |
+| Q‑B | `Ctrl` hold = prone vs slide | "Hold Ctrl: fast or on a downhill slope → slide; slow and flat → prone after 0.22 s; releasing mid-slide ends it into crouch/walk" | Speed and slope decide the mode, not a modifier key; prone is untouched in cost but now needs 0.22 s |
+| Q‑C | No-input dash direction | "Toward the camera's forward, ignoring body yaw" | In this rig camera yaw and body yaw are the same value, so the reading is currently indistinguishable from body forward — the code takes it from the pivot so a later decoupled rig does not change the dash silently |
+| Q‑D | Which moment fixes the mantle column | "The top-out threshold — where you are on the wall at the moment the mantle starts" | The mantle lands where her eyes were when it began, not where she grabbed |
+| Q‑E | Bands must reach the wall's floor? | "No — keep the bands as they are; a high wall is grabbed from a jump or a higher ledge, not from its floor" | The amber wall's floor-level failure is **design, not a defect**: it is an airborne grab. Because the dash no longer gains height, the sandbox gets a 2.6 m approach step so the face keeps a jumpable entry, and the validator reports a band that starts high as a **warning**, never an error |
+
+**One thing this answer costs, stated plainly:** the amber wall is climbable only from the air now. Before the dash change
+its band was reachable by dashing up; with a horizontal-only dash that route is gone, so without the approach step the wall
+would be unreachable and the complaint would come back as "it never climbs" for a second, different reason.
 
 ### My defaults in this pass (overridable, and recorded as taste debt)
 
 Not hers, taken to make the plan buildable: walk bob 0.035 m scaling with speed · stance blend 0.18 s · prone hold 0.22 s ·
 `groundDrag` 3.5 m/s² · `sprintExitSpeed` 4.0 m/s · slide 4.5 m/s / 8° / cap 9 m/s / flat friction 6 m/s² / steer 90 °/s /
-capsule 1.0 m · no-input dash = body forward. Each becomes hers the moment she plays T5–T6 and says otherwise.
+capsule 1.0 m · the amber approach step's 2.6 m height and placement. Each becomes hers the moment she plays T5–T6 and says
+otherwise. (No-input dash left this list: her Q‑C answer made it hers.)
 
 ---
 
