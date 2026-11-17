@@ -300,7 +300,7 @@ exploratory.
 | Beat | Content | Teaches |
 |---|---|---|
 | Boot | flow controller only; nothing playable | — |
-| Zone 1 — Entry | playable tutorial in the lower-tower entry / first terrace district; diegetic start terminal; initial encounter: one melee pursuer | movement, first weapon, the link |
+| Zone 1 — Entry | playable tutorial in the lower-tower entry / first terrace district; rise through dense terrace pockets toward a landmark visible ahead; diegetic start terminal; initial encounter: one melee pursuer | movement, first weapon, the link |
 | Zone 2 — Approach | puzzle/gate sequences, melee and ranged gauntlet | grappling, systems, fighting two bodies |
 | Arena 1 | first boss | — |
 | Zone 3 — Depths | the zone that requires the full movement set | chaining verbs, vertical routes |
@@ -309,8 +309,8 @@ exploratory.
 | Endgame | cinematic sequence destroys structures and breaks the tower | everything |
 | Arena 3 | third/final boss, fought amid the tower's resulting ruins | — |
 
-The specific layouts and character of each terrace district, the placement and identity of the landmarks,
-and the level the level-design document argues for: TBD.
+The first slice's exact pocket geometry and connections, landmark identity and placement, the layouts of
+other terrace districts, and which level the level-design document argues for: TBD.
 
 ## 9. Narrative
 

@@ -493,7 +493,7 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 
 **Her wording (verbatim from the choice form).** "Lower-tower entry / first terrace district"
 
-**Reconciled.** This locates D31's one-scene playable slice. D33 selects one melee pursuer for its initial encounter. The blockout footprint, route graph, landmarks, pursuer details, wider enemy roster, requirement mapping, cuts, and phase gates remain open. The full-height non-playable tower experiment remains a separate reference.
+**Reconciled.** This locates D31's one-scene playable slice. D33 selects one melee pursuer for its initial encounter; D34 sets its route shape as a rising sequence of dense terrace pockets with a landmark visible ahead. The blockout footprint, pocket connections, landmark identity/placement, pursuer details, wider enemy roster, requirement mapping, cuts, and phase gates remain open. The full-height non-playable tower experiment remains a separate reference.
 
 ---
 
@@ -504,3 +504,13 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 **Her wording (verbatim from the choice form).** "One melee pursuer"
 
 **Reconciled.** This settles only the initial encounter's role and count, not the enemy's identity, silhouette, attack strategy, full roster, animation assignments, or boss design. It does not determine where the sentry-drone prototype appears in later content.
+
+---
+
+## D34 — First-slice route shape (2026-11-17)
+
+**Choice.** Route the lower-tower entry / first-terrace slice as a rising sequence of dense terrace pockets with a landmark visible ahead.
+
+**Her wording (verbatim from the choice form).** "Rising sequence of dense terrace pockets with a landmark visible ahead (clearer ascent, less backtracking)"
+
+**Reconciled.** This defines the first slice's high-level route shape while keeping the paths discovery-led and avoiding a continuous ring walkway. Exact footprint, pocket connections, landmark identity/placement, pursuer behavior, and the wider scope/cut/phase plan remain open.
