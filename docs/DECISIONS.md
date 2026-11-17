@@ -483,4 +483,14 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 
 **What this narrows.** The first suggestion named a broad order. The selected form bounds its first step to one playable slice and its needed enemy roles, with deeper work later. The separate full-height experiment is not the playable slice.
 
-**Reconciled.** `PLAN.md` §§5, 6, and 8 carry this as the first-slice direction for the post-movement scope/schedule re-baseline. The plan's re-baseline gate remains: the exact level segment, enemy roles/behaviors, requirement mapping, cuts, and phase gates still need to be set against the deadline. The one-slice choice does not specify those details.
+**Reconciled.** `PLAN.md` §§5, 6, and 8 carry this as the first-slice direction for the post-movement scope/schedule re-baseline. D32 chooses its location as the lower-tower entry / first terrace district. The slice footprint/layout, enemy roles/behaviors, requirement mapping, cuts, and phase gates still need to be set against the deadline.
+
+---
+
+## D32 — First playable slice location (2026-11-17)
+
+**Choice.** Locate the first playable slice in the lower-tower entry / first terrace district.
+
+**Her wording (verbatim from the choice form).** "Lower-tower entry / first terrace district"
+
+**Reconciled.** This locates D31's one-scene playable slice. It does not specify the blockout footprint, route graph, landmarks, encounter beats, enemy roles/behaviors, requirement mapping, cuts, or phase gates. The full-height non-playable tower experiment remains a separate reference.
