@@ -238,7 +238,8 @@ are built so that running past a fight is a legitimate solution that costs somet
 
 Two bodies, one brain. A single state machine (search, chase, attack, flee, return) runs both a melee
 body and a ranged body; the difference is the attack strategy, the movement envelope and the body
-itself. Three enemy characters carry the animation work; the sentry drone is the prototype body.
+itself. The first playable slice's initial encounter uses one melee pursuer. The sentry drone remains
+the prototype body for broader enemy work. Three enemy characters carry the animation work.
 
 | State | Behavior |
 |---|---|
@@ -248,8 +249,8 @@ itself. Three enemy characters carry the animation work; the sentry drone is the
 | Flee | breaks off when badly damaged or disarmed, and calls attention |
 | Return | disengages to its post and resumes searching |
 
-Enemy identities, the second and third bodies, perception model, group behaviour, and how the player
-defeats each: TBD.
+The initial pursuer's identity, silhouette and individual attack strategy; the other enemy bodies,
+perception model, group behaviour, and how the player defeats each: TBD.
 
 ## 6. Bosses
 
@@ -299,7 +300,7 @@ exploratory.
 | Beat | Content | Teaches |
 |---|---|---|
 | Boot | flow controller only; nothing playable | — |
-| Zone 1 — Entry | playable tutorial; diegetic start terminal | movement, first weapon, the link |
+| Zone 1 — Entry | playable tutorial in the lower-tower entry / first terrace district; diegetic start terminal; initial encounter: one melee pursuer | movement, first weapon, the link |
 | Zone 2 — Approach | puzzle/gate sequences, melee and ranged gauntlet | grappling, systems, fighting two bodies |
 | Arena 1 | first boss | — |
 | Zone 3 — Depths | the zone that requires the full movement set | chaining verbs, vertical routes |

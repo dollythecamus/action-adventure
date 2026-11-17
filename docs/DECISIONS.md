@@ -483,7 +483,7 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 
 **What this narrows.** The first suggestion named a broad order. The selected form bounds its first step to one playable slice and its needed enemy roles, with deeper work later. The separate full-height experiment is not the playable slice.
 
-**Reconciled.** `PLAN.md` §§5, 6, and 8 carry this as the first-slice direction for the post-movement scope/schedule re-baseline. D32 chooses its location as the lower-tower entry / first terrace district. The slice footprint/layout, enemy roles/behaviors, requirement mapping, cuts, and phase gates still need to be set against the deadline.
+**Reconciled.** `PLAN.md` §§5, 6, and 8 carry this as the first-slice direction for the post-movement scope/schedule re-baseline. D32 chooses its location as the lower-tower entry / first terrace district; D33 selects one melee pursuer for the initial encounter. The slice footprint/layout, pursuer details, wider enemy roster, requirement mapping, cuts, and phase gates still need to be set against the deadline.
 
 ---
 
@@ -493,4 +493,14 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 
 **Her wording (verbatim from the choice form).** "Lower-tower entry / first terrace district"
 
-**Reconciled.** This locates D31's one-scene playable slice. It does not specify the blockout footprint, route graph, landmarks, encounter beats, enemy roles/behaviors, requirement mapping, cuts, or phase gates. The full-height non-playable tower experiment remains a separate reference.
+**Reconciled.** This locates D31's one-scene playable slice. D33 selects one melee pursuer for its initial encounter. The blockout footprint, route graph, landmarks, pursuer details, wider enemy roster, requirement mapping, cuts, and phase gates remain open. The full-height non-playable tower experiment remains a separate reference.
+
+---
+
+## D33 — Initial enemy role in the first slice (2026-11-17)
+
+**Choice.** Use one melee pursuer in the lower-tower entry / first-terrace slice's initial encounter.
+
+**Her wording (verbatim from the choice form).** "One melee pursuer"
+
+**Reconciled.** This settles only the initial encounter's role and count, not the enemy's identity, silhouette, attack strategy, full roster, animation assignments, or boss design. It does not determine where the sentry-drone prototype appears in later content.
