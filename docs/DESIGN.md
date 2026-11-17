@@ -15,12 +15,14 @@
 
 ## 1. High concept
 
-The player is a human inside a place run by machine intelligence, wired to it through an embodied
-brain interface. The link is not a menu and not a cutscene: it is how the player reaches into the
-world — opening sealed passages, disarming sentry machines, and turning the environment against the
-things hunting her. Everything else is done with the body. She climbs, dashes, grapples and fights
-her way through three zones toward the arenas where the machines keep their strongest bodies, and
-the game ends in a finale that uses every verb she has learned.
+The player is a human inside a vast tower run by machine intelligence, wired to it through an embodied
+brain interface. The tower's interior is the world: it narrows toward the bottom and widens as it rises,
+opening a huge central volume where the player can look up, down and across to the opposite inner walls.
+The link is not a menu and not a cutscene: it is how the player reaches into the world — opening sealed
+passages, disarming sentry machines, and turning the environment against the things hunting her.
+Everything else is done with the body. She climbs, dashes, grapples and fights upward through dense,
+varied terrace districts toward the tower-top objective and the arenas where the machines keep their
+strongest bodies. The ending breaks the tower apart; the final boss is fought in the resulting ruins.
 
 The game is built movement-first. Traversal is the primary skill expression, the brain link is the
 secondary one, and combat is what makes both of them dangerous to attempt. Story exists to give the
@@ -117,7 +119,9 @@ carries the silhouette. Movement states drive that rig — stride from speed, le
 reaching while climbing, both arms back during a dash — so the player can read her own movement without
 looking at an instrument. Camera shake marks landing, dash and the end of a mantle. A slight head bob
 marks walking, scaled by speed.
-The numbers live in one profile asset; they are tuning, not design.
+The numbers live in one profile asset; they are tuning, not design. How the states are wired, which input can cause
+which transition, and where each number is read: §3.7.
+
 
 ### 3.4 Combat set
 
@@ -147,6 +151,72 @@ connected to before touching it.
 
 Content that the link can act on beyond doors and sentries: TBD.
 
+### 3.7 Movement schema — one motor, one state at a time
+
+The movement is a state machine on one mover, not a pile of controllers. This is how it is wired.
+
+| Piece | Owns |
+|---|---|
+| `MotorInput` | one immutable snapshot per frame: movement vector, look delta, press edges, holds, and the control-key hold clock |
+| `MotorContext` | the shared substrate: planar and vertical velocity, the grounded flag, cooldowns, dash charges, the stance tier, the body pose, the camera policy, the active authored mantle point, the transition timers |
+| `PlayerMotor` | the state machine: ticks the single active state and defers every transition to the end of the frame, so no state is ever ticked after it has left |
+| `IMotorState` | one object per verb, three calls: `Enter`, `Tick`, `Exit` |
+| `PlayerCameraRig` | the only writer of camera rotation, eye height, field of view, roll and shake |
+| `MotorFeedback` | motor events into shake and FOV kicks; it never touches movement |
+| `MotorDebugHud` | a read-only corner panel: state, stance tier, horizontal speed, ground, last assisted jump |
+
+**Speed has one source.** Planar speed lives in `PlanarVelocity` for every state, and `HorizontalSpeed` is its
+magnitude. The readout, the slide's entry test and the body pose all read that one number, and a state that moves her
+writes it — including the dash, whose burst is `dashSpeed` for `dashDuration`.
+
+**The eight states.**
+
+| State | Verb | Enters from | Leaves to |
+|---|---|---|---|
+| Locomotion | ground movement in four stance tiers | touchdown, slide exit, dash exit, mantle end | Air, Dash, Climb, Slide |
+| Air | fall, air control, airborne entries | a jump, lost ground, a dash in the air, a wall jump | Locomotion, Dash, Climb, Mantle |
+| Dash | bounded horizontal burst | Locomotion, Air while a charge remains | Locomotion with a sprint, or Air |
+| Climb | ascend an authored face | the ground or the air, holding jump at that face | Mantle at the top-out, WallHang when idle, WallJump, Air |
+| WallHang | hold on a face | a climb with no vertical input | Climb, WallJump, Air |
+| WallJump | push off a face | jump while climbing or hanging | Air after the lock time |
+| Mantle | committed top-out onto the ledge | a climb's top-out, an airborne grab inside the window | Locomotion |
+| Slide | crouched momentum down a slope | Locomotion when fast or steep, from an edge press or a request held in the air | Locomotion |
+
+**What each input can cause.**
+
+| Input | Grounded | Airborne | On an authored face |
+|---|---|---|---|
+| Move | direction at the stance's speed; a sprint is steered, never accelerated | steered at the air acceleration while held; momentum is not bled off | up and down the face, sideways within its width |
+| Jump | jump; at a face in reach and facing it, a climb instead | grab the face (climb, or mantle if inside the exit's grab band); otherwise a jump inside the grace, or a jump request held for the landing | wall jump |
+| Dash | horizontal burst along the input, or along the camera's flattened forward with no input | the same, spending an air charge | nothing |
+| Control key | tap crouches, holding past the threshold goes prone; at or above the slide's entry speed, or on a steep slope, a slide instead | drops a climb or a hang; arms a slide request for the landing | drop straight down |
+
+**The grace at the edges of a transition.** Three windows, all on one clock the motor itself keeps, all in the
+movement profile:
+
+- **Coyote time**: after the ground flag drops, a jump still fires for one short window. This is why a step off a ledge,
+  or a frame on a slope where the character controller reports no ground, does not swallow the press.
+- **Landing slide**: the control key held in the air while above the slide's entry speed arms a slide, which starts on
+  touchdown.
+- **Buffered jump**: a jump pressed in the air fires on the touchdown frame instead of being dropped.
+
+Four rules make them safe rather than free: every grounded frame refills the window; a jump spends it, so one
+leave-ground is worth exactly one jump and the grace can never become a double jump; entering a dash, climb, hang or
+mantle spends it; and the air-dash charge is refreshed only by real ground, never by the grace. None of the three windows
+can end a slide — a slide ends when the control key is released or the speed falls under its stop threshold.
+
+**Stances.** Locomotion carries four tiers. Walk and sprint share the standing capsule; crouch and prone shrink both the
+capsule and the eye. Shrinking is instant, growing is blended and refused while standing room is blocked, and the capsule
+height and the eye height are always read from the same tier value, so the collider and the camera cannot disagree.
+
+**Climbing exists only where a level authored it.** A mantle point on the wall geometry declares the face, the height
+band a grab is legal from, the reach and where she ends up. No point means no climb, and nothing in the motor raycasts for
+a ledge or ranks one surface over another.
+
+**The numbers.** `MovementProfile` holds every movement and camera number, `FeedbackProfile` every field-of-view, bob and
+shake value; their Inspectors are the tuning sheet, grouped by system with each field's unit and effect. §15 lists the
+starting values.
+
 ## 4. Core loop
 
 **Moment to moment:** read the room → take a line through it with the body → deal with what is
@@ -154,10 +224,11 @@ between her and the objective (fight it, avoid it, or turn it off) → link to a
 way → go deeper.
 
 **Zone loop:** enter → be taught the one new verb or system this zone is built around → cross a
-sequence that cannot be passed without it → reach the arena → beat the boss → the zone pays out
+sequence that calls for it → reach an arena when one is scheduled → beat the boss → the zone pays out
 (a verb, an item, a passage) → next zone.
 
-**Whole game:** diegetic start → three zones, each ending in an arena → endgame finale.
+**Whole game:** diegetic start → ascend through the tower's dense terrace districts, punctuated by
+three boss arenas → cinematic destruction and tower break → final boss in the ruins.
 
 The loop rewards movement competence first, system knowledge second, combat third. A player who
 fights well but moves badly is slower than one who moves well and picks her fights, and the levels
@@ -182,10 +253,11 @@ defeats each: TBD.
 
 ## 6. Bosses
 
-Three boss fights, one per zone, each in its own arena placed at a different height in the map so the
-fights are reached by different parts of the movement set. A boss is one brain plus a phase table:
-phases change attack patterns, arena rules and traversal affordances rather than swapping to a new
-script. Arenas are separate scenes so a fight can be iterated without touching the zone.
+Three boss fights, each in its own arena at a different height in the tower, so the fights are reached
+by different parts of the movement set. A boss is one brain plus a phase table: phases change attack
+patterns, arena rules and traversal affordances rather than swapping to a new script. Arenas are separate
+scenes so a fight can be iterated without touching the zone. During the ending, a cinematic sequence
+destroys structures and breaks the tower; the final boss is fought amid the resulting ruins.
 
 - **Arena boss 1** — TBD
 - **Arena boss 2** — TBD
@@ -208,8 +280,19 @@ and which puzzles require which traversal verb: TBD.
 
 ## 8. World structure
 
-Three zones and three arenas, in one continuous line. Each zone is a different height and a different
-machine district; the player moves upward through the game and the endgame happens at the top.
+The tower is a vast interior whose radius grows toward the top. Its open central volume is a major
+orientation space: from within, the player can look up and down and see across to the opposite inner
+walls. Large, distinct landmark structures are visible from all sides across the open interior. The
+objective is at the top of the tower; what it is: TBD.
+
+The player ascends through dense, varied terrace districts built along the inner walls. These are not
+continuous curved walkways, nor a sparse chain of destinations joined by an obvious route. Each
+district contains a dense arrangement of spaces and connections; the route onward is discovered among
+them. Openings and rooms that lead into the walls provide secondary paths. The terraces vary in their
+spatial character and layout. At major landmark points, some terraces and routes reach outward from
+the wall into the central volume, making those structures memorable destinations and cross-tower
+references. The main progression rises toward the top, while the local paths between districts remain
+exploratory.
 
 | Beat | Content | Teaches |
 |---|---|---|
@@ -220,11 +303,11 @@ machine district; the player moves upward through the game and the endgame happe
 | Zone 3 — Depths | the zone that requires the full movement set | chaining verbs, vertical routes |
 | Arena 2 | second boss | — |
 | Zone 4 — Spire | the last approach; hardest traversal | precision |
-| Arena 3 | third boss (animation showcase) | — |
-| Endgame | finale | everything |
+| Endgame | cinematic sequence destroys structures and breaks the tower | everything |
+| Arena 3 | third/final boss, fought amid the tower's resulting ruins | — |
 
-Zone themes, layouts, the level the level-design document argues for, and the map's actual geometry:
-TBD.
+The specific layouts and character of each terrace district, the placement and identity of the landmarks,
+and the level the level-design document argues for: TBD.
 
 ## 9. Narrative
 
@@ -320,11 +403,16 @@ Numbers that exist today, as starting points for feel passes. None of them is a 
 
 | Value | Starting number |
 |---|---|
-| Walk speed | 5 m/s, ground acceleration 24 m/s² |
-| Jump height | 1.4 m; gravity −22 m/s² |
-| Look sensitivity | 0.08 |
-| Climb speed | 3.2 m/s; wall reach 1.05 m; mantle 0.3 s, rise ≤ 1.55 m |
-| Dash | 20 m/s for 0.18 s, cooldown 0.45 s, one air dash refreshed on ground, 0.32 of speed kept on exit |
+| Walk / sprint / crouch / prone | 4.16 / 7.8 / 2.3 / 1.2 m/s; ground acceleration 24 m/s²; sprint drag 4 m/s² |
+| Jump and gravity | 1.4 m apex; gravity −22 m/s² |
+| Transition grace | coyote 0.10 s; landing slide 0.10 s; buffered jump 0.10 s |
+| Look | sensitivity 0.08; smoothing 0.03 s; pitch ±82° standing, ±45° prone |
+| Dash | 26 m/s for 0.18 s, cooldown 0.45 s, one air dash refreshed on ground, 0.32 of speed kept on exit |
+| Slide | entry at 5.5 m/s or an 8° slope; cap 25 m/s; downhill pull ×1.5; friction 5 m/s² + 0.25/s; ends at 2.0 m/s; capsule 1.0 m, eye 0.85 m |
+| Climb | 5.6 m/s, lateral 2.8 m/s, held 0.38 m off the face; a hang after 0.25 s with no vertical input |
+| Mantle | 0.5 s, leaving at 2.21 m/s; exit height and inset authored per mantle point |
+| Wall jump | 5.2 m/s away, 6.5 m/s up, 0.15 s steering lock |
+| Walk bob | 0.06 m at 6 m/s, exponent 0.3, lateral 0.6, smoothed 0.09 s |
 | Player health | 100, respawn delay 1.2 s |
 | Attack (prototype) | 14 damage, 0.28 s cooldown, 16 m range |
 | Sentry drone | patrol 1.7 m/s, chase 2.9 m/s, sight 14 m, contact 1.5 m for 12 damage |

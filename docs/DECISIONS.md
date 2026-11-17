@@ -435,3 +435,40 @@ for in her first sentence (the buffered jump), which is why it was asked and not
 `Jump(height, assist)` verb, the zeroing rules), the three steps **T7** (dash speed), **T8** (the grace), **T9** (re-probe
 + her fifth playtest), and the seven probes T8 must show numbers for. `DESIGN.md` §3.3's slide row is stale against her
 2026-11-17 correction and is rewritten in place during T7 — that file has no revision history by contract.
+
+---
+
+## D29 — Tower interior and dense terrace districts (mode B, 2026-11-17)
+
+**Choice.** The world is the interior of a vast tower that narrows at the bottom and widens toward the top. Its central volume is visible from within—up, down, and across to the opposite inner walls. The player ascends through dense, varied terrace districts along those walls. The routes between places are discovered among the density rather than laid out as continuous curved walkways or as a sparse chain of obvious destinations. Wall openings and rooms create secondary paths. Some terraces reach outward into the central void at major landmark points of reference. The objective is at the top; near the ending, structures are destroyed and the tower breaks, and the final boss is fought among the ruins.
+
+**Her wording (verbatim from chat).** "a huge tower, the world happens in the interior of this tower, and we can see the whole thing from the inside, up and down and the whole huge cylinder of it. this structure is smaller on the bottom and increasingly larger toward the top. the game happens at the margins of the walls, it's where we design the levels. sometimes there's openings and rooms going into the walls as secondary paths. there's huge distinct points of reference structures inside along the path, that can be seen from all sides when looking into the other walls of the interior of this tower, in this way the player feels a sense of progression and extrapolating the next steps when looking back at the landmarks before and ahead of their path. objective for the player is found on top of that tower, and toward the ending, a cinematic sequence of structures being destroyed and breaking the tower. the last level boss is fought in the ruins of this chaos"
+
+**Clarification (verbatim from chat).** "continuous curved walkways is not it. separate terraces describe it better, but these areas are dense inside the building. not sparce where there's clearly one 'place where your're going' and the path to get there. the paths to get there should feel discovered among the density between these places, and variety between the 'terraces' themselves" · "sometimes reaching outward, at the landmark points of reference."
+
+**Reconciled.** The tower interior is now the world structure in `DESIGN.md` §§1, 6, and 8: it expands upward around a vast visible central volume; play happens in dense, varied terrace districts along the inner walls, not on a continuous ring. Local routes are discovered among connected spaces, with wall openings and rooms as secondary paths. Terraces may reach into the central void at major landmarks. The objective is atop the tower, and the ending breaks the structure before the final boss fight in the ruins. The particular district layouts, landmarks, objective, and the level selected for the separate blueprint assignment remain open.
+
+---
+
+## D30 — The tuning surface describes numbers, never provenance (2026-11-17)
+
+**Choice.** A designer-facing data sheet — currently `MovementProfile` and `FeedbackProfile`, and any asset like them —
+names what a number *does* and in which unit. It does not carry who chose a value, on what date, or which decision
+recorded it. Provenance stays in this log and the ledger.
+
+**Her instruction (verbatim from chat).** "the .asset files for data rates, containing numbers about movement like i
+asked in our plans- the labels were written over after i edited them, with text like 'her request - 2026-11-17' that was
+not asked for, can be removed. these labels and data sheets should remain organized and clarified for when i need to
+edit them."
+
+**Replaces.** The practice of stamping agent provenance into `[Header]` and `[Tooltip]` text ("her request, 2026-11-17",
+"(hers)", "D28", "her ceiling") while building the asset. The values were hers and the notes were accurate; the fault was
+putting a build log on the surface she tunes from.
+
+**Reconciled.** Both profile scripts were rewritten as data sheets: grouped by system in tuning order (body, speeds,
+sprint, stances, jump and gravity, transition grace, dash, slide, climb, hang, mantle, wall jump, look), each field with a
+short tooltip stating its unit and effect, and no dates, no decision IDs, no "hers". Both assets were re-saved so the YAML
+order matches the Inspector. **No field, type or value changed** — proven by comparing every `public float/int` declaration
+against `HEAD` (62 + 22, nothing added or lost, no default moved) and by diffing each asset's name→value map across the
+save (72 + 32 keys, zero differences). The rule applies to future tuning surfaces in this project: when a number's
+provenance matters, it goes in this file, and the designer's sheet says only what the number does.

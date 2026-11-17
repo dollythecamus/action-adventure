@@ -1,9 +1,10 @@
 # Motor architecture — the rewritten movement layer
 
-**Status:** built 2026-11-13 on branch `motor-rewrite` (S1–S7 of `docs/PLAN.md` §10.14) and **probe-verified in the
-live editor the same night** — every behavioural gate in `PLAN.md` §10.10 was measured in play mode, four defects were
-found and fixed, and the numbers are in `docs/tasks/2026-11-13_motor-rewrite.md`. **Nobody has played it yet**: feel is
-her gate (S8), and it is the only one still open.
+**Status:** built 2026-11-13 on branch `motor-rewrite` (S1–S7 of `docs/PLAN.md` §10.14), probe-verified in the live editor
+the same night, then carried through five human feel passes (2026-11-13 → 2026-11-17) and the transition grace of round 4.
+**Played and accepted by the player** as of 2026-11-17: "i'm satisfied with the movement like this for now". The rounds and
+their numbers: `docs/tasks/2026-11-13_motor-rewrite.md`, `docs/tasks/2026-11-17_feel-pass.md`,
+`docs/tasks/2026-11-17_transition-grace.md`.
 
 This file describes the motor as built. It replaces `SandboxMovementController`, which is deleted (it survives in
 git at tag `mode-b-2026-11-13`). `docs/features/movement-sandbox.md` describes the previous generation.
@@ -26,8 +27,8 @@ Numbers live in two assets created by the scene builder: `Assets/_Project/Data/M
 | State | Built | Verb | Notes |
 |---|---|---|---|
 | `Locomotion` | yes | walk, sprint, crouch, prone | one state, four stances (`Tier`); capsule and eye height are set from the stance |
-| `Air` | yes | jump, fall, air control | the only place a jump starts; landing raises `Landed` with the fall speed. Air control **steers, it does not brake**: with no movement input the momentum a dash left her with survives the fall (it used to be bled off at 8 m/s², which ate 1.8 m of every dash) |
-| `Dash` | yes | dash (conditional permanence, hers) | direction from movement input, `Space` adds lift, no input = straight up |
+| `Air` | yes | fall, air control, and the same jump again inside the grace | a jump starts in `Locomotion` (grounded) and in `Air` (inside the coyote window, or buffered onto the touchdown frame); landing raises `Landed` with the fall speed. Air control **steers, it does not brake**: with no input the momentum a dash left her with survives the fall |
+| `Dash` | yes | dash | horizontal only, along the movement input (no input = the camera's flattened forward); **no lift**. The burst speed is written into `PlanarVelocity`, so the readout, the slide's entry test and the pose all see it while it lasts |
 | `Climb` | yes | climb | only on an authored `MantlePoint` — no point, no climb |
 | `Mantle` | yes | mantle | committed, two beats, ends on the authored exit |
 | `WallHang` | yes | hang from a wall | idle on the wall, yaw clamped ±20° around the wall facing |
@@ -42,21 +43,23 @@ ticked after it has left.
 
 ## Per-state numbers as built
 
-Read them from `MovementProfile`; these are the defaults the asset was created with. **(hers)** marks values Chloe
-chose (D25); everything else is a legibility default.
+**The asset is the source, not this table** — `Assets/_Project/Data/MovementProfile.asset` and `FeedbackProfile.asset`,
+whose Inspector is grouped by system with each field's unit and effect. Values as the player last tuned them (2026-11-17);
+the schema that shows which state reads which number is `docs/DESIGN.md` §3.7.
 
 | Verb | Input | Numbers | Camera | FOV |
 |---|---|---|---|---|
-| Walk | `WASD` | 3.2 m/s, ground accel 24 | free, pitch ±82° | 75 |
-| Sprint | `Shift` held while moving | 6.0 m/s, 8° lean | free | 82 |
-| Crouch | `C` toggle | 1.8 m/s, capsule 1.2 m, eye 1.15 m | free, lower | 75 |
-| Prone | `Ctrl` held | 0.9 m/s, capsule 0.7 m, eye 0.55 m | pitch ±45° | 72 |
-| Jump | `Space` | 1.4 m apex, gravity −22 | free | 75 |
-| Dash | `F` | 20 m/s × 0.18 s, cooldown 0.45 s, 1 air charge, 0.32 kept, lift 0.6 | free | 82 |
-| Climb | `E` held at an authored point | 4.2 m/s **(hers)**, lateral 3.2 m/s | pitch ±35°, roll 5° toward the wall | 78 |
-| Mantle | auto at an authored point | 0.5 s **(hers)**, rise 0–60 %, travel 42–100 % | scripted arc + ±8° drift | 78 |
-| Wall hang | `E` with no vertical input for 0.25 s | holds position, no gravity | yaw ±20°, pitch ±35° | 78 |
-| Wall jump | `Space` while climbing or hanging | 4.0 m/s out, 5.0 m/s up | free | 82 |
+| Walk | `WASD` | 4.16 m/s, ground accel 24 | free, pitch ±82° | 75 |
+| Sprint | momentum after a dash, no key | starts at 7.8 m/s, `groundDrag` 4 m/s², steered at 220 °/s, falls back to walk under 4.0 | free | 82 |
+| Crouch | `Ctrl` tap | 2.3 m/s, capsule 1.2 m, eye 1.15 m, blended 0.18 s | free, lower | 75 |
+| Prone | `Ctrl` held 0.22 s | 1.2 m/s, capsule 0.7 m, eye 0.45 m | pitch ±45° | 72 |
+| Jump | `Space` | 1.4 m apex, gravity −22; also fires inside a 0.10 s coyote window and from a 0.10 s buffered press | free | 75 |
+| Dash | `Shift` | 26 m/s × 0.18 s, cooldown 0.45 s, 1 air charge, 0.32 kept on exit; horizontal, no lift | free | 82 |
+| Slide | `Ctrl` at ≥ 5.5 m/s or an 8° slope | cap 25 m/s, downhill pull ×1.5, friction 5 m/s² + 0.25/s, ends at 2.0 m/s, capsule 1.0 m, eye 0.85 m | crouched, no roll | 75 |
+| Climb | `Space` at an authored face | 5.6 m/s, lateral 2.8 m/s, held 0.38 m off the face | pitch ±35°, roll 5° toward the wall | 78 |
+| Mantle | auto at the authored top-out | 0.5 s, exit 2.21 m/s, pitch budget 10° | scripted yaw arc + ±8° drift | 78 |
+| Wall hang | no vertical input for 0.25 s while climbing | holds position, no gravity | yaw ±20°, pitch ±35° | 78 |
+| Wall jump | `Space` while climbing or hanging | 5.2 m/s out, 6.5 m/s up, 0.15 s lock | free | 82 |
 
 Two rules that are not optional and are enforced in code: **headroom before standing** (crouch → stand is refused
 while the standing capsule is blocked, so she cannot stand up inside a duct) and **capsule changes are
@@ -140,10 +143,46 @@ is 1.25× a walk), is smoothed (`bobSmoothing`) and has a lateral component (`bo
 0.05 s low-pass (`lookSmoothing`); and the slide publishes its own `slideEyeHeight` (0.85) while keeping the last known
 ground normal and a stronger stick so the downhill pull survives real contact.
 
+## 2026-11-17 — round 4: the dash's own speed, and the transition grace (T7 + T8)
+
+Her fourth playtest produced one defect and one request, and they are one pass: `PLAN.md` §12, decisions D28.
+
+- **The dash writes the shared speed field.** `DashState` used to keep its burst in a private vector while zeroing
+  `PlanarVelocity`, so the readout showed `0.0 m/s` for the whole burst and a number only after the handover to sprint —
+  and any consumer of `HorizontalSpeed` (the slide's entry test, the pose) saw the same zero. It now sets
+  `PlanarVelocity = direction * dashSpeed` on entry, moves from it, and publishes `Pose.Speed = HorizontalSpeed`.
+- **One clock owns the grace.** `PlayerMotor.Update` refills `CoyoteLeft` on every grounded frame and spends it in the
+  air; it also expires `SlideIntentLeft` and `JumpIntentLeft`. None of the three lives inside a state, because two states
+  read each one and a per-state timer would be reset by exactly the handover the grace covers.
+- **One jump verb.** `MotorContext.Jump(height, assist)` is the only place a jump starts. It sets the launch velocity,
+  spends the coyote window and clears a buffered request, so one leave-ground is worth exactly one jump — the grace can
+  never become a double jump. It also stamps `MotorAssistKind` (none / coyote / buffered) plus counters, which is what the
+  readout's new line reports.
+- **Coyote jump in two places, on purpose.** `LocomotionState` reads the grace instead of the raw ground flag (a
+  `CharacterController` drops `isGrounded` for a frame on a slope or a seam), and `AirState` reads it too — `Locomotion`
+  hands over to `Air` on the *first* frame without ground, because `TimeInState` is the age of the state and not the time
+  off the ground, so after a ledge the press had nowhere to land.
+- **Two intents that arrive early.** `AirState` arms `SlideIntentLeft` while the control key is held above
+  `slideMinSpeed`, and consumes `JumpIntentLeft` on the touchdown frame; `LocomotionState` accepts the slide latch as an
+  entry as well as the fresh key edge. `SlideState.EntryAllowed` still demands real ground and real speed — the latch only
+  decides whether a request is still alive.
+- **Zeroed on the way into a verb.** `PlayerMotor.ChangeState` clears all three timers on any transition except
+  `Locomotion`/`Air`, and `ResetMotion` clears them too, so a dash off a ledge cannot stack a ground jump on the burst and
+  a grab does not carry a stale request to the ledge above. The air-dash charge is still refreshed only by real ground.
+- **The readout gained a line:** `assist  coyote 1.4 s ago (3)` / `buffered 0.3 s ago (1)` / `none`, so which jumps the
+  grace helped is visible rather than guessed.
+
+Measured through the state seam (numbers and transcripts in `docs/tasks/2026-11-17_transition-grace.md`): dash
+`HorizontalSpeed 26.00` on the first tick of a real `StartDash`; a press inside the window launches at 7.50 m/s with one
+counter, outside it nothing; two presses inside the window give one launch; a buffered press launches on the touchdown
+frame and does not hand over to `Locomotion`; the control key held at 6.00 m/s enters `Slide` at 6.00 m/s on touchdown
+with no fresh edge, and the same landing without the latch stays in `Locomotion`. **Not verified: the device press path**
+(state-seam measurement) and the authored numbers before her pass.
+
 ## Open the sandbox
 
 1. Open Unity 6000.6.3f1 on this project.
 2. **Action Adventure → Build Movement Sandbox** — required after any motor change; the scene is generated and hand
    edits do not survive. It also creates `Assets/_Project/Data/*.asset` on first run and runs the mantle validator.
 3. **Action Adventure → Mantle → Validate Mantle Points** to see the validator window.
-4. Play. Controls are on the sign at spawn and in `docs/tasks/2026-11-13_motor-rewrite.md`.
+4. Play. Controls are on the sign at spawn; the corner panel names the active state every frame.

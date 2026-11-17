@@ -1,6 +1,25 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 19:05 (-03) · session `local-5265f39c6ad62db566d0e4d32ad9ce73b6f15e08f36d329b651eec2c1e82467b` · **human pass (her fourth playtest): T7 and T8 are built and probed — the dash reports 26.00 m/s instead of 0.0, and the motor now carries a 0.10 s coyote grace, a 0.10 s air-to-ground slide latch and a 0.10 s buffered jump, all in one clock in `PlayerMotor`. Her fifth playtest (T9) is next: play it and judge the windows**
+Updated: 2026-11-17 19:15 (-03) · session `local-5265f39c6ad62db566d0e4d32ad9ce73b6f15e08f36d329b651eec2c1e82467b` · **human pass: she is satisfied with the movement as it stands ("i'm satisfied with the movement like this for now") — so this pass is documentation and tidying, not mechanics. The movement schema is now in `DESIGN.md` §3.7, the motor feature doc carries round 4, the two profile assets read as clean data sheets with no dated provenance in their labels, and her own slide tuning (downhill pull 1 → 1.5) is committed as hers. Next is her call on merging `motor-rewrite` to `main`**
+
+**Status (2026-11-17 19:07, this session):** The tower world concept is written into the read-as-true design document; rationale and her wording are preserved in `docs/DECISIONS.md` D29. The individual terrace layouts, landmarks, top objective, and selected blueprint level remain undecided. Existing uncommitted files in `docs/DESIGN.md` and `docs/DECISIONS.md` include this work; unrelated Unity settings/assets and `notes.md` were left untouched. T9 remains the next playtest; this design pass did not enter Unity or alter the movement prototype.
+
+**Status (2026-11-17 19:15, this session): movement accepted; the pass was documentation.** Her verdict closes the
+movement loop for now — "i'm satisfied with the movement like this for now" — so nothing behavioural changed. Three things
+landed: **(1)** `DESIGN.md` **§3.7 "Movement schema"** (new, read-as-true: the seven pieces and what each owns, speed having
+one source, the eight states with their entries and exits, a per-input table for grounded / airborne / on a face, the three
+grace windows and the four rules that keep them from being free, the stance rules, the authored-mantle rule, and where every
+number lives), plus §3.3 pointing at it and **§15's movement rows corrected** to the values the assets actually carry
+(they still said walk 5 m/s, dash 20, climb 3.2, mantle 0.3 s). **(2)** `docs/features/motor.md` gained **round 4** (dash
+speed, the grace, the zeroing hook, the readout line) and its stale rows were fixed: the `Air`/`Dash` state rows and the
+whole per-state numbers table still described the pre-feel-pass key map and the dash lift. **(3)** Both profile scripts were
+rewritten as **data sheets**: the dated provenance is gone from every `[Header]` and `[Tooltip]` ("her request, 2026-11-17",
+"hers", "D28", "her ceiling" — her words: "the labels were written over after i edited them… can be removed"), the fields are
+regrouped by system (body · speeds · sprint · stances · jump and gravity · transition grace · dash · slide · climb · hang ·
+mantle · wall jump · look, with `mantlePitchBudget` moved out of the slide block), every field states its unit and effect, and
+both assets were re-saved so the YAML order matches the Inspector. **No field, type or value changed** — verified by
+extracting all 62 + 22 `public float/int` declarations before and after (0 missing, 0 added, 0 defaults changed) and by
+diffing the two assets' name→value maps across the save (72 + 32 keys, 0 value differences). Compile 0 `error CS`.
 
 **Status (2026-11-17 19:05, this session): T7 and T8 are built, compiled and probed.** Her two defects and her request are
 one pass: the dash now writes `PlanarVelocity` and `Pose.Speed` like every other state (**26.00 m/s measured on the first tick
@@ -71,7 +90,13 @@ the sandbox gains a 2.6 m approach step (my call, hers to move).
 
 **Status history (21:45, before her go — kept for the pre-rewrite tree):** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action (2026-11-17 19:05):** **her fifth playtest (T9)** — press Play in `99_MovementSandbox.unity` and read the
+**Next action (2026-11-17 19:15):** **two things are hers, in this order.** (1) **Merge `motor-rewrite` → `main`** — the
+movement is accepted and the branch is 8 commits ahead of `main`; `mode-b-2026-11-13` is the revert point. (2) **Re-baseline
+the whole-project scope before 2026-12-04** (17 days out): the plan still says scope and schedule are unbaselined while the
+tower direction (D29) and the level blueprint work move on the design side. Neither is agent-side work until she says which.
+Still open from earlier rounds, hers too: whether a slide should ever be jumpable.
+
+**Next action (superseded 2026-11-17 19:15: she played it and is satisfied — no further movement round is owed):** **her fifth playtest (T9)** — press Play in `99_MovementSandbox.unity` and read the
 `assist` line: run off the sandbox's edge and press `Space` on the way down (does a jump inside 0.10 s feel like a grace or
 like nothing?), hold `Ctrl` off a ledge at speed (does the slide start on touchdown?), and press `Space` a frame before
 landing (does the buffered jump feel causal or late?). Then the two asks still open from earlier rounds: whether a slide
@@ -108,6 +133,12 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
   two asks: **coyote time** — "a small time frame where after the player is out the edge, they can still jump from that
   time" — and the same tolerance **before** a transition, "while airborne with speed holding cntrl, will go into sliding
   right after the player landed". Plus the readout defect above. Written as `PLAN.md` §12; mechanism mine, Q‑F … Q‑I hers.
+- **2026-11-17 19:07** · session `local-e0589e90c8aeada1d7ca40eb0ab5ccd35f02e67777bd524a07f4af5d71cb77c3` · Mode B tower-level direction: dense, varied terraces along the interior walls; routes discovered among the density rather than continuous curved walks or a sparse, obvious path; secondary wall openings/rooms; occasional outward reaches at landmark points; top objective; destruction of the tower near the ending and the final boss in the ruins. Recorded in `DESIGN.md` §§1, 6, 8 and `DECISIONS.md` D29. Specific layouts and landmark identities remain open.- **2026-11-17 19:15** · session `local-5265f39c6ad62db566d0e4d32ad9ce73b6f15e08f36d329b651eec2c1e82467b` · Movement accepted: "i'm satisfied
+  with the movement like this for now". Two documentation asks: update the recent movement changes, and write the
+  **movement schema into `DESIGN.md`**. Plus the standing rule for the tuning surface (verbatim): "the .asset files for
+  data rates… the labels were written over after i edited them, with text like 'her request - 2026-11-17' that was not
+  asked for, can be removed. these labels and data sheets should remain organized and clarified for when i need to edit
+  them."
 - **2026-11-06 20:52** · same session · Clarification from Chloe: "similar to hero-shooter in the way we will
   work on it, but it's a different project." So: new repository, new game, same working method — no
   continuation of the hero-shooter content.
@@ -436,7 +467,7 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-17 | her playtest (P8) | The six stance/camera/feel rows above are **answered and now built** (T1–T5): keys are her scheme, sprint is momentum-driven, dash horizontal-only, marker scrapped, every speed +30 %, mantle exit projected. Cleared from this list | — |
 | 2026-11-17 | **her own data tuning, committed `248b962`** | stand 1.68, eye stand 1.54, eye prone 0.45, crouch 2.3, prone 1.2, `groundDrag` 3, bob amp 0.03 / reference 8 | These are hers now, not debt: they arrived as file edits. Her remaining calls in the same files: `mantlePitchBudget` (10; 0 = no mantle pitch), `lookSmoothing` (0.05; 0 = raw), `climbStandoff` (0.38), `slideEyeHeight` (0.85) |
 | 2026-11-17 | Feel-pass numbers I chose to make §11 buildable, now in the build | bob **0.035 m** at walk · stance blend **0.18 s** · prone hold **0.22 s** · `groundDrag` **3.5** · `sprintExitSpeed` **4.0** · sprint steer **220 °/s** · slide **4.5 m/s / 8° / cap 9 / friction 6+0.25v / steer 90 °/s / capsule 1.0** · amber approach **stair 1.2 m + 2.4 m** · slide ramp **32.3°** | Her replay says which of these move; all of them are one asset edit |
-| 2026-11-17 | **Transition grace (D28, hers as values)** | `coyoteTime` 0.10 · `slideLandBuffer` 0.10 · `jumpBufferTime` 0.10 — all three hers by answer; the window *lengths* she chose, the *feel* unplayed | Her fifth playtest: whether 0.10 s reads as a grace or as nothing at all, and whether the buffered jump feels causal or late. One asset edit each |
+| 2026-11-17 | **Transition grace (D28)** | `coyoteTime` 0.10 · `slideLandBuffer` 0.10 · `jumpBufferTime` 0.10 | **ACCEPTED 2026-11-17** — "i'm satisfied with the movement like this for now". Closed by her instruction, not tuned: nothing is planned against it, and each value is still one asset edit if it comes back |
 | 2026-11-17 | Feel-pass defaults I take to make §11 buildable (original list) | walk bob **0.035 m at walk, scaling with speed, suppressed in crouch/prone/air**; stance transition **0.18 s**; slide numbers (**trigger 4.5 m/s**, flat friction **6 m/s²**, downhill accel **gravity × sin(slope)**, cap **9 m/s**, crouch-height capsule **1.0 m**); prone hold threshold **0.22 s**; the amber approach step **2.6 m** (no-input dash left this row — her Q‑C answer made it camera forward, hers) | Any of these that your next playtest reads as wrong is a change, not a debate — say which and T-numbers move |
 
 ## Issues
@@ -467,6 +498,7 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-17 | "if i press WASD or any other button, it goes to that other mode of movement and away from sliding … sliding should only go out if: stopped holding cntrl or velocity below threshold" | blocks-use | **fixed 2026-11-17 — built**: the `walkAgain` exit is gone and jump/dash no longer leave a slide; `slideStopSpeed` 2.0 is separate from `slideMinSpeed` 5.5. Probed: D/W/Space all keep `Slide`; flat exit at 2.08 m/s |
 | 2026-11-17 | "when clicked dash, state is dash- but speed shows 0.0 m/s. only after going to sprinting, the speed updates" | friction | **fixed 2026-11-17 — built (T7)**: `DashState` writes `PlanarVelocity` and `Pose.Speed`. Probe: `StartDash` → `HorizontalSpeed 26.00`, `PlanarVelocity (0,0,26.00)`, `Pose.Speed 26.00` after one tick. Evidence `docs/tasks/2026-11-17_transition-grace.md` |
 | 2026-11-17 | "while airborne with speed holding cntrl, will go into sliding right after the player landed- not just count sliding when the player is on the ground" | friction | **fixed 2026-11-17 — built (T8)**: the air latch is set while `CtrlHeld` above `slideMinSpeed` and consumed by the landing. Probe: latch 0.10 while airborne at 6.00 m/s → landing (`Ctrl` still held, no fresh edge) enters **`Slide` at 6.00 m/s**; the same landing without the latch stays `Locomotion`. Her replay is the closing evidence |
+| 2026-11-17 | "the .asset files for data rates… the labels were written over after i edited them, with text like 'her request - 2026-11-17' that was not asked for, can be removed. these labels and data sheets should remain organized and clarified for when i need to edit them" | friction | **fixed 2026-11-17** — every dated provenance removed from both profile scripts' headers and tooltips, fields regrouped by system with units and effects, both assets re-saved in that order. Rule recorded as **D30**: the tuning surface names what a number does, never who chose it or when |
 | 2026-11-17 | "mantle and climbing distance: ok fine but still feels slightly dissatisfying but we can move on" | polish | **accepted 2026-11-17** — not fixed by her instruction; the standoff (0.38) and mantle pitch budget (10°) are the two knobs if it comes back |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
@@ -494,6 +526,16 @@ cannot be resolved in this editor without lowering `maximumDeltaTime`. **Not ver
 measurement, as labelled in the task doc) and **feel**.
 
 ## Last verified
+
+2026-11-17 19:15 (-03) — **documentation pass, no behaviour touched.** `refresh_unity` compiled the rewritten profile
+scripts: `Assembly-CSharp.dll` rebuilt 19:12:30, **0 `error CS`** in `Logs/Editor.log`. Both assets re-saved through the
+editor and their name→value maps compared before/after (72 keys `MovementProfile`, 32 `FeedbackProfile`, **0 differences**,
+no key added or lost); all 62 + 22 `public float/int` declarations in the two scripts compared against `HEAD` (0 missing,
+0 added, 0 defaults changed), so the relabelling is text-only. `DESIGN.md` §3.7 added, §3.3 and §15 corrected;
+`docs/features/motor.md` round 4 added and its stale rows fixed. Play mode was not entered this pass. Her five
+`ProjectSettings/*` edits and `notes.md` remain uncommitted and untouched. **This ledger, `DESIGN.md` and `DECISIONS.md`
+also carry another session's in-flight work** (`D29` + the tower world text, session
+`local-e0589e90c8aeada1d7ca40eb0ab5ccd35f02e67777bd524a07f4af5d71cb77c3`) — preserved verbatim, not authored here.
 
 2026-11-17 19:05 (-03) — **live editor, play mode entered and exited by this pass.** Ten files committed in `6320b97`
 (nine under `Assets/`, one doc); compile 0 `error CS`; the T7 and T8 gates above carry their numbers, each measured through
@@ -614,9 +656,8 @@ authoring session's, not re-run here.
   audio, technical design, starting values, content inventory, requirement-coverage appendix) filled with the
   decisions that exist.
 - **Operating rule encoded in the file itself:** read as true; edited in place; no revision history, no
-  superseded text, no decision IDs or dates inside the body — reasoning stays in `docs/DECISIONS.md`, build state
-  in this ledger. Every undecided item is an inline `TBD` (18 of them) so `grep TBD docs/DESIGN.md` is the
-  edit list.
+  superseded text, no decision IDs or dates inside the body — reasoning stays in `docs/DECISIONS.md`, build state in this ledger.
+  Every undecided item is an inline `TBD`; use `grep TBD docs/DESIGN.md` to find the current edit list.
 - Session `local-ce97ca6ae11602c01c93f1cc231f18d3ebe42c6a7dc1bc96b9134832189b87b2` · mode: Offloading ·
   `README.md` reading order updated to put the design document second.
 - Numbers in §15 were read from the current scripts, not copied from this ledger (dash is 20 m/s in code, not
@@ -625,6 +666,6 @@ authoring session's, not re-run here.
 
 ## Design document open decisions (hers to edit)
 
-The 18 `TBD` slots in `docs/DESIGN.md` are the current design unknown list; they replace this ledger as the
+The current `TBD` slots in `docs/DESIGN.md` are the design unknown list; they replace this ledger as the
 place to look for "what is not decided about the game". Open questions above that are scope/schedule rather
 than design (playable scope, cuts, asset scope, submission language) stay here.
