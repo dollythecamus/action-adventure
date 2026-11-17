@@ -1,6 +1,16 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 18:15 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Her five ambiguous clauses were asked as one form and all are answered. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+Updated: 2026-11-17 18:38 (-03) · session `local-5265f39c6ad62db566d0e4d32ad9ce73b6f15e08f36d329b651eec2c1e82467b` · **human pass (her fourth playtest): the corner readout works and caught a real defect — `Dash` reads `0.0 m/s` — and she asks for the motor to forgive input that lands a frame on the wrong side of the ground flag (coyote time, and `Ctrl` held in the air sliding on touchdown). Diagnosed from code, planned as `PLAN.md` §12 (T7–T9), nothing built; four numbers and one scope call are hers (Q‑F … Q‑I)**
+
+**Status (2026-11-17 18:38, this session): her fourth pass is running and the readout is doing its job — it immediately showed a bug.** She reports: `Dash` but `0.0 m/s`, a number only after the handover to `Sprint`; and she wants the state
+machine to tolerate input that lands a frame on the wrong side of the ground flag — **coyote time** for a jump just after
+leaving a ledge, and a `Ctrl` held in the air **sliding on touchdown** instead of only counting on the ground. Both are real
+and both are diagnosed: the dash is the only state that keeps its speed in a private vector (`DashState.cs:31,67-69,78`)
+while the readout reads the shared `PlanarVelocity` (`MotorContext.cs:56-59`, `MotorDebugHud.cs:39`); and `LocomotionState`
+leaves for `Air` on the *first* frame without ground (`TimeInState` is the state's age, not the time off the ground), so a
+ledge jump has nowhere to be read. Deliverable of this pass: **`PLAN.md` §12** (mechanism, files, three steps T7–T9, the
+zeroing rules, the gates). **No code written; play mode was stopped and the scene clean when this was written.**
+Four numbers and one scope call are hers — Q‑F … Q‑I in §12.6; **T7 waits on that form.**
 
 **Status (2026-11-17 18:15, this session): her third pass answered with a debug readout and a slide-exit fix.** Approved this
 round: bob and look smoothing **ok**, mantle/climb distance **ok** ("still feels slightly dissatisfying but we can move on" —
@@ -48,7 +58,12 @@ the sandbox gains a 2.6 m approach step (my call, hers to move).
 
 **Status history (21:45, before her go — kept for the pre-rewrite tree):** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action (2026-11-17 18:15):** **her fourth playtest** — press Play and read the corner panel: it names the active
+**Next action (2026-11-17 18:38):** **her four answers (Q‑F … Q‑I in `PLAN.md` §12.6)** — the jump grace length, the
+landing-slide window, whether the readout gains a grace line, and whether a buffered jump is in this pass. Then **T7**
+(the dash writes its speed), **T8** (the grace itself), **T9** (re-probe + her fifth playtest). Still hers from the
+previous round and unanswered: whether a slide should ever be jumpable, and the `motor-rewrite` → `main` merge.
+
+**Next action (superseded 2026-11-17 18:38: her fourth pass happened — the readout works and produced §12):** **her fourth playtest** — press Play and read the corner panel: it names the active
 state every frame, so the slide question now has an answer on screen. What is still hers to settle: whether the readout's
 corner and size work for her, whether a slide should be jumpable (it currently is not, per her "only these two exits"), and
 whether the climb/mantle distance stays acceptable. Then her call on merging `motor-rewrite` to `main`
@@ -56,7 +71,7 @@ whether the climb/mantle distance stays acceptable. Then her call on merging `mo
 
 **Next action (superseded 2026-11-17: P8 was played — her verdict is the change list above):** P8 (her playtest) — the only gate left. The scene is open in the editor at `Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode is stopped; press Play. What to judge: does the climb→mantle read as one move, can she tell where a dash lands, do the stance keys work under her hands, and is the wall hang worth keeping. Gates P1–P7 are measured and pass (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`). After her verdict: one tuning session against the taste-debt rows, then decide whether `motor-rewrite` merges to `main` — **that merge is hers to say**, with `mode-b-2026-11-13` as the revert point. Vocabulary: plan steps **S1–S8 = ledger phases P1–P8** (P8 her playtest); the plan keeps its S# names.
 
-Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration (mantle + directional dash) — **built + probe-verified 2026-11-13, awaiting her playtest** · first gameplay slice (hack console + security door + sentry drones + data spike) — **built + probe-verified 2026-11-13, unplayed** · authored mantle affordances (`PLAN.md` §10.5/§10.12, decided as D26: per-ledge point, gated climbability, all three editor tools) — **built 2026-11-13** (`MantlePoint` + `Mantle` layer, place-on-edge, validator window, gizmos; validator 0 errors on the sandbox) · motor architecture rewrite (`PLAN.md` §10.14 S1–S7 = P1–P7; five decisions taken as D25) — **built 2026-11-13 on `motor-rewrite`, compile-verified headless, every behavioural gate unrun**; 7 states, body rig still planned only · movement-set and combat-number tuning — **after the rewrite, one tuning session, one commit** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · motor gate pass + her playtest (S8 = P8) — **next; needs the editor and her hands** · whole-project scope/schedule — **to be re-baselined before further implementation**.
+Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration (mantle + directional dash) — **built + probe-verified 2026-11-13, awaiting her playtest** · first gameplay slice (hack console + security door + sentry drones + data spike) — **built + probe-verified 2026-11-13, unplayed** · authored mantle affordances (`PLAN.md` §10.5/§10.12, decided as D26: per-ledge point, gated climbability, all three editor tools) — **built 2026-11-13** (`MantlePoint` + `Mantle` layer, place-on-edge, validator window, gizmos; validator 0 errors on the sandbox) · motor architecture rewrite (`PLAN.md` §10.14 S1–S7 = P1–P7; five decisions taken as D25) — **built 2026-11-13 on `motor-rewrite`, compile-verified headless, every behavioural gate unrun**; 7 states, body rig still planned only · movement-set and combat-number tuning — **after the rewrite, one tuning session, one commit** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · **movement-transition grace (`PLAN.md` §12: T7 dash speed, T8 coyote + landing slide, T9 re-probe + her playtest) — **planned 2026-11-17, waiting on her four answers (Q‑F … Q‑I); nothing built** · motor gate pass + her playtest (S8 = P8) — **her fourth pass done; the fifth is T9** · whole-project scope/schedule — **to be re-baselined before further implementation**.
 
 ## Key dates
 
@@ -73,6 +88,10 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
   record). Hardware/system requirements are unusually specific compared to `hero-shooter`: three bosses,
   Timeline-style cutscenes, **diegetic/spatial UI only**, six named traversal verbs, diegetic start and save,
   epic endgame, +5 free mechanics, free theme.
+- **2026-11-17 18:38** · session `local-5265f39c6ad62db566d0e4d32ad9ce73b6f15e08f36d329b651eec2c1e82467b` · Her fourth pass,
+  two asks: **coyote time** — "a small time frame where after the player is out the edge, they can still jump from that
+  time" — and the same tolerance **before** a transition, "while airborne with speed holding cntrl, will go into sliding
+  right after the player landed". Plus the readout defect above. Written as `PLAN.md` §12; mechanism mine, Q‑F … Q‑I hers.
 - **2026-11-06 20:52** · same session · Clarification from Chloe: "similar to hero-shooter in the way we will
   work on it, but it's a different project." So: new repository, new game, same working method — no
   continuation of the hero-shooter content.
@@ -429,6 +448,8 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-17 | "dash: ok" · "crouch, prone: ok" · "mantle: ok landing" · "walk speeds: ok" | — | **approved 2026-11-17** (her words) — the six rows those replace stay closed |
 | 2026-11-17 | "i need to know which movement state i'm currently in, as a debug display, written on some corner of the screen" | blocks-use | **fixed 2026-11-17 — built**: `MotorDebugHud` over a builder-authored canvas; live text verified in play mode |
 | 2026-11-17 | "if i press WASD or any other button, it goes to that other mode of movement and away from sliding … sliding should only go out if: stopped holding cntrl or velocity below threshold" | blocks-use | **fixed 2026-11-17 — built**: the `walkAgain` exit is gone and jump/dash no longer leave a slide; `slideStopSpeed` 2.0 is separate from `slideMinSpeed` 5.5. Probed: D/W/Space all keep `Slide`; flat exit at 2.08 m/s |
+| 2026-11-17 | "when clicked dash, state is dash- but speed shows 0.0 m/s. only after going to sprinting, the speed updates" | friction | **open** — diagnosed from code, not from a play-mode run: the dash keeps its speed in a private vector and never writes `PlanarVelocity`, which is what the readout reads. Fix planned as **T7** (`PLAN.md` §12.1); not built |
+| 2026-11-17 | "while airborne with speed holding cntrl, will go into sliding right after the player landed- not just count sliding when the player is on the ground" | friction | **open** — `AirState` never reads `Ctrl` and the slide starts only on a `CtrlPressed` edge, so a hold through a landing cannot start one. Planned as the landing-intent latch, **T8** (`PLAN.md` §12.3); not built |
 | 2026-11-17 | "mantle and climbing distance: ok fine but still feels slightly dissatisfying but we can move on" | polish | **accepted 2026-11-17** — not fixed by her instruction; the standoff (0.38) and mantle pitch budget (10°) are the two knobs if it comes back |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
@@ -443,6 +464,12 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-17 18:38 (-03) — **read-only this pass: scene open at `99_MovementSandbox.unity`, `isPlaying=False`, scene clean**
+(`manage_scene get_active`), `PlayerMotor` present in edit mode with `Context=null` (Awake has not run), which is why every
+number in §12.1 is a **code read** and not a measurement. Nothing built, nothing played by me. `git status --porcelain
+-uall` unchanged from the 18:15 block: five `ProjectSettings/*` edits plus `notes.md`, all hers and untouched. Files
+written this session: `PLAN.md` (§12) and this ledger. Her words, verbatim, are the two Issues rows of 2026-11-17.
 
 2026-11-17 18:15 (-03) — **this session, live editor, play mode, third pass.** The state readout is live and updates every
 frame; the slide's exit rule is the two-condition rule she specified, measured. Compiled 0 `error CS`, scene regenerated,

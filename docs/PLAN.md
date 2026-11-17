@@ -694,3 +694,171 @@ Nothing in §11 is waiting on her any more. **T1 can start on her go.**
 
 *End of §11. Nothing in this section is built. `docs/tasks/2026-11-17_feel-plan.md` holds the probe commands each gate will
 run, written when T1 starts.*
+
+---
+
+## 12. Her fourth playtest — the readout's blind spot, coyote time, and input that arrives early (mode B, 2026-11-17)
+
+**Status: plan only. Nothing built.** Her fourth pass produced two items: the readout shows `0.0 m/s` during a dash, and
+movement transitions should tolerate input that lands a frame or two on the wrong side of the ground flag — jump after
+leaving a ledge (coyote time), slide at the moment of landing while `Ctrl` is held in the air. The mechanism is settled
+below (mine). **Four numbers and one scope call are hers — Q‑F … Q‑I in §12.6 — and T7 does not start until she answers.**
+
+### 12.1 Why `Dash` reads `0.0 m/s` — the readout is honest, the dash is the outlier
+
+| What | Where |
+|---|---|
+| The number on screen is `motor.HorizontalSpeed` | `MotorDebugHud.cs:39` |
+| `HorizontalSpeed` is the length of `PlanarVelocity` | `MotorContext.cs:56-59` |
+| `DashState.Enter` **zeroes** `PlanarVelocity` | `DashState.cs:31` |
+| The burst moves the controller from a **private** vector, never through `PlanarVelocity` | `DashState.cs:67-69` |
+| `Tick` publishes `Pose.Speed = 0` | `DashState.cs:78` |
+| On exit it writes the retained speed and hands over to `Sprint` | `DashState.cs:83-94` |
+
+Every other state keeps its speed in the shared field. `Dash` alone keeps its own copy, so the readout shows `0.0` for
+the whole burst and a number only once the state has handed over to sprint. That is exactly what she saw, and it is a
+**code fact, not a play-mode measurement** — the diagnosis is read from the six lines above, play mode was stopped when
+this section was written (`isPlaying=False`, scene clean).
+
+It is not cosmetic. `HorizontalSpeed` is the quantity `SlideState.EntryAllowed` compares against `slideMinSpeed`
+(`SlideState.cs:24`) and the one `LeaveTo` uses to decide a slide keeps its momentum into a sprint (`SlideState.cs:130`);
+`Pose.Speed` is what the camera bob and the future body rig read. A consumer sampling during a dash gets a lie — and a
+slide that failed to start out of a dash would have been invisible on the very readout she is using.
+
+**Fix — the dash writes the shared field, and nothing about the burst changes.**
+
+- `Enter`: `context.PlanarVelocity = _direction * context.Profile.dashSpeed` instead of `Vector3.zero`.
+- `Tick`: move from `PlanarVelocity` (`Move((PlanarVelocity + Vector3.up * VerticalVelocity) * dt)`), gravity unchanged,
+  and publish `Pose.Speed = context.HorizontalSpeed`.
+- `Exit`: unchanged — the retained speed is already written there.
+
+Consequences checked before proposing it: the walk bob is gated on `pose.State == Locomotion`
+(`PlayerCameraRig.cs:158-160`), so a 26 m/s dash does not start bobbing the camera; nothing brakes the burst, because air
+control lives in `AirState` and `AirState` is not ticking; `CanDash`, `dashCooldown` and `airDashCharges` are untouched.
+
+Gate (T7): sampled **inside** `dashDuration`, `HorizontalSpeed ≥ 20` and the readout line reads `26.0`; at the handover
+it reads `8.3` (`26 × 0.32`); and a `Ctrl` press at the end of a dash starts a slide, which is the case the old readout
+made untestable. Measured twice — once through `PlayerMotor.StartDash` and once through a synthetic `Shift` edge — and
+reported as which of the two, because only the second one proves the input path.
+
+### 12.2 Coyote time — one timer, one owner, three call sites
+
+The grace is a number and a clock, not a new state.
+
+**`MovementProfile` gains `coyoteTime`** (seconds; her number, Q‑F). **`MotorContext` gains two fields**, both public
+like `DashCooldownLeft`: `CoyoteLeft` (seconds of grace remaining) and `SlideIntentLeft` (seconds a slide request
+survives, §12.3).
+
+**`PlayerMotor.Update` owns both clocks**, beside the `Ctrl` hold clock and the dash cooldown it already decrements —
+one owner, so no two states can disagree about how much grace is left:
+
+```
+_context.Grounded = _context.Controller.isGrounded;
+if (_context.Grounded) _context.CoyoteLeft = _context.Profile.coyoteTime;
+else _context.CoyoteLeft = Mathf.Max(0f, _context.CoyoteLeft - dt);
+if (_context.SlideIntentLeft > 0f) _context.SlideIntentLeft = Mathf.Max(0f, _context.SlideIntentLeft - dt);
+```
+
+It cannot live inside a state: two states read it (`Locomotion` and `Air`), and a per-state timer would be reset on the
+very handover frame the jump arrives in — the one frame it exists to cover.
+
+**Two verbs on `MotorContext`**, so the jump sites cannot drift apart:
+
+```
+public bool CanCoyoteJump { get { return Grounded || CoyoteLeft > 0f; } }
+public void Jump(float height)
+{
+    VerticalVelocity = Mathf.Sqrt(2f * Mathf.Abs(Profile.gravity) * height);
+    CoyoteLeft = 0f;          // one ground jump per leave-ground: the grace can never become a double jump
+}
+```
+
+**Where the jump is read — three sites, and the third is the one that matters:**
+
+1. `LocomotionState.Tick` — `wantsJump = input.JumpPressed && context.CanCoyoteJump && tier is Walk or Sprint`. This is
+   the old line with `Grounded` replaced by the grace test; the jump height formula moves into `context.Jump(...)`.
+2. `AirState.Tick` — after the climb-grab check and the dash check: `input.JumpPressed && context.CoyoteLeft > 0f &&
+   context.VerticalVelocity <= 0.01f` → `context.Jump(jumpHeight)` and keep the pose/air bookkeeping. Without this site,
+   coyote time would only work inside the frame or two before the state machine moves her to `Air`.
+3. The climb/mantle grab checks stay **before** the jump in both states: at an authored wall `Space` is a grab, not a
+   jump (IN2 unchanged).
+
+**Why `AirState` is the essential site, not a belt-and-braces extra:** `LocomotionState` leaves for `Air` when
+`!Grounded && TimeInState > 0.05f` (`LocomotionState.cs:96`), and `TimeInState` is the **age of the Locomotion state**,
+not the time since her feet left the ground. Walking for a second and then stepping off a ledge therefore leaves
+`Locomotion` on the *first* frame without ground — the 0.05 s is not a grace period at all. So today: ledge → `Air` →
+`Space` does nothing. That is the reported bug, exactly.
+
+**Zeroing rules** (each one is a design call, so each is written down):
+
+| Trigger | Effect |
+|---|---|
+| a frame on the ground | refills to `coyoteTime` — walking over bumps keeps it full, which is the point |
+| a jump (`context.Jump`) | zero — one jump per leave-ground |
+| entering `Dash`, `Climb`, `Mantle`, `WallHang`, `WallJump` | zero, in one hook in `PlayerMotor.ChangeState` (`if (next != Locomotion && next != Air) CoyoteLeft = 0f`) — a dash off a ledge must not stack a ground jump on top of the burst |
+| the air-dash charge | **not** refreshed by the grace — `AirDashesLeft` still keys off the real `Grounded`, so a ledge run does not hand her a free dash |
+
+### 12.3 The other direction — input that arrives slightly early (slide on landing)
+
+Coyote time tolerates input *after* the ground is gone. Her `Ctrl`-in-the-air case is the mirror image: the input arrives
+*before* the state that can honour it. `AirState` does not read `Ctrl` at all, and `LocomotionState` starts a slide only
+on the `CtrlPressed` **edge** (`LocomotionState.cs:58`) — the edge that happened in mid-air. So holding `Ctrl` all the
+way through a landing can never start a slide today.
+
+Same seam, one latch:
+
+- `AirState.Tick`: while airborne, if `input.CtrlHeld` and `context.HorizontalSpeed >= profile.slideMinSpeed`, set
+  `context.SlideIntentLeft = profile.slideLandBuffer`; if `!input.CtrlHeld`, clear it (her word was *holding*, so letting
+  go cancels the request).
+- `LocomotionState.Tick`, slide entry becomes
+  `if ((input.CtrlPressed || context.SlideIntentLeft > 0f) && !ctrlConsumed && SlideState.EntryAllowed(context))`.
+  Entering `Slide` clears the latch.
+- Nothing else moves: `EntryAllowed` still demands real ground and real speed, so the latch decides *when a request is
+  still valid*, never whether the slide is legal.
+
+Result: holding `Ctrl` off a ledge at 6 m/s slides on touchdown at the speed she landed with (air keeps the momentum —
+`AirState` does not brake), a `Ctrl` press up to `slideLandBuffer` before touchdown also slides, and releasing `Ctrl`
+before touchdown does not. This is also what turns the dash-end case in §12.1 into something she can see.
+
+**What this does not change (her 2026-11-17 correction stands):** a slide still exits only on `!CtrlHeld` or
+`speed <= slideStopSpeed`. Coyote time adds **no jump out of a slide** — sliding off a ledge stays a slide until it slows
+or she releases `Ctrl`. If a jump-exit ever comes back, it is one condition in `SlideState.Tick`; it is not in this pass
+because she asked for those two exits specifically.
+
+**Scope boundary, queued not built:** the same latch would make a jump pressed just before landing fire on touchdown
+(jump buffering, the standard third member of this family). It is deliberately **not** in this pass — it changes what a
+mistimed press does, which is hers to want or not (Q‑I).
+
+### 12.4 Sequence
+
+Branch `motor-rewrite`. No new checkpoint tag: `mode-b/2026-11-17` is already the revert point for this pass, and these
+three steps land as commits on top of it, one per step.
+
+| Step | What lands | Files | Gate before moving on |
+|---|---|---|---|
+| **T7** | the dash writes `PlanarVelocity` and `Pose.Speed`; the readout stops lying; `DESIGN.md` §3.3's slide row corrected (see §12.5) | `MotorStates/DashState.cs`, `docs/DESIGN.md` | mid-dash `HorizontalSpeed ≥ 20` and the readout reads `26.0`; `8.3` at the handover; `Ctrl` at the end of a dash enters `Slide`. Through the intent call **and** a synthetic `Shift` edge |
+| **T8** | `coyoteTime`, `CoyoteLeft`, `SlideIntentLeft`, `MotorContext.Jump`, the three call sites, the zeroing hook | `MovementProfile.cs` + `MovementProfile.asset`, `MotorContext.cs`, `PlayerMotor.cs`, `MotorStates/{Locomotion,Air}State.cs` | five probes, each with its number written down: jump 0.08 s after leaving a ledge → `Air` with +Y velocity; at 0.20 s → nothing; two presses inside the window → exactly one launch (`DashesStarted`-style counter for jumps); `Ctrl` held off a ledge at ≥ `slideMinSpeed` → `Slide` on touchdown at ≥ `slideMinSpeed`; `Ctrl` released 0.3 s before touchdown → `Locomotion` |
+| **T9** | re-probe the §10.10 table against the changed behaviour, then her playtest | docs + probes | every §10.10 gate still passes at the new grace numbers, and the readout answers the two questions it could not before (dash speed, and a slide that starts from the air); then feel is hers |
+
+### 12.5 What this makes stale (fix in the same pass, not later)
+
+- **`DESIGN.md` §3.3, slide row** — read as truth in a file with no revision history, and it currently says a slide is
+  left by "jump, walk, dash or letting go". Her 2026-11-17 correction reduced that to two exits. Corrected during T7, in
+  place, no changelog (that file's own contract).
+- **`DESIGN.md` §3.3, jump row** ("Jump, double jump … refreshing in air") — that row is a candidate verb list, not a
+  build claim, and coyote time does **not** make it true: the grace is one jump per leave-ground. Left as it is, with
+  this line as the pointer so a later pass does not read the new code as a double jump.
+- **The readout's own meaning.** After T7 the number is the state's real speed in every state; before it, `Dash` was the
+  exception. Anything that recorded a dash speed in an earlier pass (the 26 m/s figures in §11.4's gates) was measured by
+  displacement, not by the readout, and stays valid — but say which, because the two will now agree and that is new.
+- **Taste debt** gains `coyoteTime` and `slideLandBuffer` as rows until her playtest reads them; the readout's extra line
+  (if she takes Q‑H) is hers too.
+
+### 12.6 Open questions — hers (asked as one form, 2026-11-17)
+
+| # | Question | Options and cost | Recommendation |
+|---|---|---|---|
+| **Q‑F** | How long is the jump grace after leaving the ground? | 0.10 s (tight, only floor-flicker is forgiven) · **0.12 s** (a step off a ledge still jumps) · 0.15 s (forgiving, and a late jump starts to read as floaty) | 0.12 s — the shortest window that covers a full walk-off frame at any frame rate this editor reaches |
+| **Q‑G** | How long does a `Ctrl` press in the air survive before touchdown? | 0.10 s (only the handover gap) · **0.20 s** (a deliberate early press works) · 0.35 s (a press a third of a second early slides, can surprise) | 0.20 s |
+| **Q‑H** | Should the corner readout gain a line for the grace (e.g. `coyote 0.08` while it is open)? | yes — she can see why a jump worked or did not, one line to remove later · no — the readout stays four lines | yes during tuning |
+| **Q‑I** | Buffered jump (press `Space` up to ~0.15 s before landing, jump fires on touchdown) — now or queued? | now (one more field, same latch) · **queued** (not asked for; it changes what a mistimed press does) | queued |
