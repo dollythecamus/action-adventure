@@ -339,6 +339,43 @@ This is her standing rule (halt = stop writes immediately, wait for a go), not a
 
 ---
 
+## D27 — The movement feel pass: her eight decisions (mode B, 2026-11-17)
+
+She played the S1–S7 build (P8) and answered with a change list instead of verdicts. Recorded as eight decisions, each
+with her word for it. The full implementation plan is `PLAN.md` §11; the state is in the ledger.
+
+| # | Decision | Her words (verbatim) | Replaces | Cost accepted |
+|---|---|---|---|---|
+| D27.1 | **The key map**: `Space` jump, **hold `Space` at a wall to climb**, `Space` while climbing = wall jump, `Shift` dash, `Ctrl` tap = crouch, `Ctrl` hold = prone, `Ctrl`/`Space`/`Shift` leave prone | "the keybinds are awkward. i'll tell you my prefered keybinds instead of what is defined now…" | `E` climb, `F` dash, `C` crouch, `Ctrl` prone, `Shift` sprint (§10.13) | `E` and `F` are unbound; `Space` carries three jobs, so the climb must **latch** or "space while climbing" cannot be a fresh press (Q‑A) |
+| D27.2 | **No sprint key** — sprint is entered after a dash and held until speed falls under an absolute threshold | "notice no keybind to sprint defined, so changes to sprinting and velocities: after dashing, enter sprint until velocity is below some absolute threshold" | a `Shift` tier that was maintained while held | Sprint becomes unexplained by input: she cannot choose to run, only earn it with a dash. It also needs a ground-drag number, which the slide then shares |
+| D27.3 | **Dash is horizontal only, along the movement input** | "change dash to only horizontal in the direction of input, dash won't get vertical, better for controlling within direction of movement with gravity, better legibility without any landing indicator" | any-direction dash with `Space` lift and a straight-up no-input burst (§10.7) | Loses the authored lift she asked for on 2026-11-13 (D25 round 1). Vertical travel is now jump only — the dash cannot clear a ledge from below |
+| D27.4 | **The landing marker is scrapped** | "landing indicator itself is confusing, not accurate. prefer to scrap it" | the world-space ring built to answer playtest 2's "don't know where i'm landing" | The readability answer for playtest 2 is now "the dash is flat", not an indicator. If flat-plus-gravity still reads badly, the next answer is a different one, not the ring again |
+| D27.5 | **Every speed +30 %** (walk was "dragging") | "walk speed still feels too slow, feels dragging, increase some 30% … actually increase by some 30% all other speeds too, and dash speed" | 3.2 / 6.0 / 1.8 / 0.9 / 20 / 4.2 | Jump height is **not** scaled (it is not a speed; scaling it would change which ledges are reachable). Wall jump is (+30 % → 5.2/6.5) and needs its own re-check |
+| D27.6 | **Blended stance transitions** | "sudden change to the camera height when going into crouching or prone feels bad, prefer to add slight transitions between modes of movement" | capsule and eye height written in one frame | Capsule shrink stays instant (safe), growth is animated with a headroom re-check; eye height blends in the camera rig so every transition benefits |
+| D27.7 | **Mantle lands at her own column**, not a fixed authored point | "prefer to mantle toward a position above the wall but in the same relative position (horizontally at the wall) as when the player started climbing and got to the mantle threshold" | D26's "ends exactly at the authored exit" for the **lateral** coordinate (the height and inset stay authored) | **Partial supersede of D26:** the level still decides where a mantle exists and how tall the ledge is, and nothing raycasts for a top surface — but one authored point now serves a whole ledge width, so a badly placed single point matters less and a badly placed *height* matters more |
+| D27.8 | **A new movement mode: crouch slide** | "crouch slide, hold cntrl while sprinting or above a certain velocity treshold, or going at an angle downhill, sliding downhill, keeping momentum forward until friction with the floor lowers the velocity. jump or walk or dash or stop holding cntrl to stop sliding" | nothing — a new state | A new `MotorStateId` (the body rig's enum grows), a slope probe the controller does not provide, and a second consumer of "hold `Ctrl`" that has to be told apart from prone (Q‑B) |
+
+**Her verdicts on what was built, kept because two of them are approvals, not complaints:** "climbing: ok 50%"; "climb->
+mantle reads as one move ok"; "the added wall, green-cyan colored climbs and mantles ok". The 50 % is why the pass keeps the
+climb/mantle scaffolding and changes the key, the band and the destination rather than rebuilding it.
+
+**Inference to confirm (mine, not hers).** The amber wall's "sometimes didn't climb at all" is **arithmetic, not a bug**:
+its authored grab band is `−0.2 … 3.2` against an exit at y 5.32, so the grab is legal only from feet y ≥ 2.12 — from the
+floor there is no grab, ever. The green wall's band reaches its floor, which is why it worked. Fix and validator rule in
+`PLAN.md` §11.7. Not measured in play mode: this session had play mode running and did not touch the scene.
+
+**What she did *not* decide** (asked as one form, `PLAN.md` §11.11): how `Space`'s three jobs resolve (latch vs release),
+how `Ctrl`-hold splits between prone and slide, where a no-input dash goes, which moment fixes the mantle column, and
+whether an authored band must reach the wall's own floor.
+
+### My defaults in this pass (overridable, and recorded as taste debt)
+
+Not hers, taken to make the plan buildable: walk bob 0.035 m scaling with speed · stance blend 0.18 s · prone hold 0.22 s ·
+`groundDrag` 3.5 m/s² · `sprintExitSpeed` 4.0 m/s · slide 4.5 m/s / 8° / cap 9 m/s / flat friction 6 m/s² / steer 90 °/s /
+capsule 1.0 m · no-input dash = body forward. Each becomes hers the moment she plays T5–T6 and says otherwise.
+
+---
+
 ## Still open (not decided here)
 
 1. **Five optional mechanics** — parked until Chloe playtests climb/flight; then choose for fun and mechanical identity, using D20's former examples only if they help.

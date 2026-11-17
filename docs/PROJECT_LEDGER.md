@@ -1,6 +1,8 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-16 16:34 (-03) · session `20261116_163151_d989b472` · **read-only status check: nothing has moved in the tree since 2026-11-13 23:56 · branch `motor-rewrite` — S1–S7 built and probe-verified in the live editor; S8 (her playtest) is the only gate left**
+Updated: 2026-11-17 13:37 (-03) · session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · **human pass: she played the S1–S7 build and her verdict is a change list (input scheme, horizontal-only dash, +30 % speeds, lateral mantle, crouch slide, camera blending). The plan is `PLAN.md` §11; nothing is built. Five of her ambiguous clauses are one open question form. The amber climb wall's inconsistency is diagnosed, not guessed (see P8 below)**
+
+**Status (2026-11-17 13:37, this session):** she played the build (play mode was live in the open editor; `isPlaying=True`). **The movement set is now hers and explicit**: WASD move · `Space` jump · **hold `Space` at a wall to climb** · `Space` while climbing = wall jump · `Shift` dash · `Ctrl` tap = crouch, `Ctrl` hold = prone, and `Ctrl`/`Space`/`Shift` leave prone. **No sprint key** — sprint is entered by a dash and held until velocity drops under a threshold. The dash is **horizontal only** and the **landing marker is scrapped**; every speed goes **up 30 %** including dash; camera eye height gets **blended transitions** and a **walk bob**; a **crouch slide** becomes a new movement mode. Feel verdicts on the S1–S7 build: climb "ok 50 %", climb→mantle "reads as one move ok", dash direction still disorienting because the marker lies about the landing, mantle always lands at one fixed spot, walk "feels dragging", crouch/prone camera height snaps. **Diagnosis (measured, not played):** the amber climb wall's grab band starts at feet y = 2.12 m (exit 5.32 − band high 3.2), so from the floor pressing the climb key is *authored* illegal — that is the "sometimes didn't climb at all". The green hang wall's band covers the floor (exit 3.22 − 3.4), which is why it always worked. Deliverable of this pass: `PLAN.md` §11 + D27 + this ledger. No code, no scene edit.
 
 **Status (2026-11-13 23:59, this session):** the pass is built **and probed**. She opened the editor and cleared probe testing, so every gate in `PLAN.md` §10.10 was measured in play mode over MCP (:8089): mantle 4/4 from feet 3.3–4.6 ending 0.000–0.060 m from the authored exit in 0.50 s, climb 4.20 m/s topping out into the mantle, dash direction = input with no-input straight up, landing marker 0.147 m from the real landing, camera clamps ±82/±35/±45 with the mantle script ending at the exit direction, stances 3.20/6.00/1.80/0.90 m/s with capsules 1.80/1.20/0.70, the crouch-duct headroom refusal, wall hang 2 s with zero slip, wall jump away + up, all four events, and the slice's spike/hack/door numbers reproduced. The probe pass found and fixed **four real defects** (air control braking the dash, a marker integration error, the climb clamp using the grab band as a descent limit, and intent methods throwing NREs before `Awake` on respawn across a domain reload) — all in the commit "Motor: four defects the live probe pass found". **Nothing has been played by a human: feel is S8 and it is hers.** `main` is untouched; the branch is pushed.
 
@@ -8,7 +10,13 @@ Updated: 2026-11-16 16:34 (-03) · session `20261116_163151_d989b472` · **read-
 
 **Status history (21:45, before her go — kept for the pre-rewrite tree):** P0 scaffold complete and committed (`fbc2333`, plus the docs commits). Unity 6000.6.3f1 URP project imports clean (**0 C# compile errors in the open Editor**). A bounded first-person climb/flight sandbox is built in `Assets/_Project/Scenes/99_MovementSandbox.unity`; Chloe's playtest is still pending. D22 sets the current direction: mechanics-first action/adventure in a robot-AI-controlled place, with a human brain-interface user hacking systems, traversing levels and defeating robot enemies; earlier coexistence/story ideas are optional subtext. The **2026-12-04** deadline remains hard. **2026-11-13:** first human playtest happened — verdict "feels awkward and bad": the climb cannot top out onto the wall, and free-fly is the wrong shape for the movement set. Both are **built and probe-verified in the same session**: climb now mantles onto the ledge, and the free-fly toggle is replaced by a bounded directional dash. Per her instruction ("the awkward will be more filled out when there's stuff to do"), a first gameplay slice ships inside the same scene: hack console → security door → two sentry drones → data spike, with player HP and respawn. **Second playtest done:** climb/mantle and dash both work in principle and both are **wrong in feel** — the mantle is inconsistent and gets stuck between the two colliders of the test wall, climb is too slow against the mantle's speed, and looking up to dash leaves her unsure where she lands. She asked for a real motor architecture, the fuller verb set, per-state camera constraints and in-view body feedback. The movement set as a whole remains undecided; dash numbers are legibility defaults, not design. Whole-project scope/schedule are unbaselined; only the movement prototype is authorized. Working-method trial remains in `docs/WORKING_RULES.md` rev 1; session mode was Offloading for the build, **switched to Human pass (B) at 21:19` by her request** ("go mode B for defining these types of decisions").
 
-**Next action:** P8 (her playtest) — the only gate left. The scene is open in the editor at `Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode is stopped; press Play. What to judge: does the climb→mantle read as one move, can she tell where a dash lands, do the stance keys work under her hands, and is the wall hang worth keeping. Gates P1–P7 are measured and pass (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`). After her verdict: one tuning session against the taste-debt rows, then decide whether `motor-rewrite` merges to `main` — **that merge is hers to say**, with `mode-b-2026-11-13` as the revert point. Vocabulary: plan steps **S1–S8 = ledger phases P1–P8** (P8 her playtest); the plan keeps its S# names.
+**Next action (2026-11-17 13:37):** **P9 (the feel pass she specified)** — first her answers to the five clauses
+`PLAN.md` §11.11 marks as ambiguous (wall-jump input under a latched climb, `Ctrl` hold = prone vs slide, dash with no
+direction input, which moment fixes the mantle column, whether authored bands must cover the wall's own floor), then T1
+(input scheme + horizontal dash + marker removal + the +30 % numbers) in one commit off a checkpoint tag. **Nothing is
+built until she answers and says go** — she asked for a plan, not the change. Phases T1–T6 are in §11.9.
+
+**Next action (superseded 2026-11-17: P8 was played — her verdict is the change list above):** P8 (her playtest) — the only gate left. The scene is open in the editor at `Assets/_Project/Scenes/99_MovementSandbox.unity`, play mode is stopped; press Play. What to judge: does the climb→mantle read as one move, can she tell where a dash lands, do the stance keys work under her hands, and is the wall hang worth keeping. Gates P1–P7 are measured and pass (numbers in `docs/tasks/2026-11-13_motor-rewrite.md`). After her verdict: one tuning session against the taste-debt rows, then decide whether `motor-rewrite` merges to `main` — **that merge is hers to say**, with `mode-b-2026-11-13` as the revert point. Vocabulary: plan steps **S1–S8 = ledger phases P1–P8** (P8 her playtest); the plan keeps its S# names.
 
 Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identity — **chosen; exact pack deferred** · D4–D20 story/loop details — **historical or superseded where conflicting; optional undercurrent per D22** · D21 climb/flight movement sandbox — **built, awaiting human playtest** · D22 mechanics-first robot-AI action-game direction — **current** · movement iteration (mantle + directional dash) — **built + probe-verified 2026-11-13, awaiting her playtest** · first gameplay slice (hack console + security door + sentry drones + data spike) — **built + probe-verified 2026-11-13, unplayed** · authored mantle affordances (`PLAN.md` §10.5/§10.12, decided as D26: per-ledge point, gated climbability, all three editor tools) — **built 2026-11-13** (`MantlePoint` + `Mantle` layer, place-on-edge, validator window, gizmos; validator 0 errors on the sandbox) · motor architecture rewrite (`PLAN.md` §10.14 S1–S7 = P1–P7; five decisions taken as D25) — **built 2026-11-13 on `motor-rewrite`, compile-verified headless, every behavioural gate unrun**; 7 states, body rig still planned only · movement-set and combat-number tuning — **after the rewrite, one tuning session, one commit** · fun-first optional mechanics and robot-enemy/boss details — **remaining** · motor gate pass + her playtest (S8 = P8) — **next; needs the editor and her hands** · whole-project scope/schedule — **to be re-baselined before further implementation**.
 
@@ -183,6 +191,37 @@ Phase list: P0 scaffold — **done** · D15 Quaternius base + procedural identit
   `PLAN.md` §10.5 (the authored mantle contract, rules R1–R8), §10.12 (data model + editor workflow), §10.13 (per-verb spec
   for the seven verbs this pass) and §10.14 (implementation sequence S1–S8 with a gate per step).
 
+## 2026-11-17 13:37 — human pass (P8 played): her change list
+
+Session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e` · mode **B**. Every line is her words, verbatim, in the order she wrote them. What each becomes is
+`PLAN.md` §11; the reasoning is `DECISIONS.md` D27.
+
+- **Input scheme (verbatim):** "the keybinds are awkward. i'll tell you my prefered keybinds instead of what is defined now:
+  WASD move, space jump, hold space at walls to climb walls, space while climbing will wall jump, shift to dash, cntrl to
+  crouch when pressed once, hold cntrl to toggle into prone- then cntrl or space or shift entering some other mode of
+  movement gets up from prone."
+- **Sprint is not a key (verbatim):** "notice no keybind to sprint defined, so changes to sprinting and velocities: after
+  dashing, enter sprint until velocity is below some absolute threshold"
+- **Dash (verbatim):** "change dash to only horizontal in the direction of input, dash won't get vertical, better for
+  controlling within direction of movement with gravity, better legibility without any landing indicator" · "landing
+  indicator itself is confusing, not accurate. prefer to scrap it"
+- **Climb (verbatim):** "climbing: ok 50%, changing the hotkey helps be more natural movement than to press a whole
+  another button to climb a wall. one climbable wall, pressing the climb button was inconsistent that sometimes didn't
+  climb at all- the orange one. the added wall, green-cyan colored climbs and mantles ok."
+- **Mantle destination (verbatim):** "problem with mantle: goes to one specific position above the wall, not preferable,
+  doesn't feel natural. prefer to mantle toward a position above the wall but in the same relative position (horizontally
+  at the wall) as when the player started climbing and got to the mantle threshold. climb-> mantle reads as one move ok"
+- **Speeds and walk bob (verbatim):** "walk speed still feels too slow, feels dragging, increase some 30% and add a subtle
+  sway of the camera effect, bobbing the head up and down slightly when walking. actually increase by some 30% all other
+  speeds too, and dash speed."
+- **Stance camera (verbatim):** "sudden change to the camera height when going into crouching or prone feels bad, prefer
+  to add slight transitions between modes of movement."
+- **New movement mode (verbatim):** "want to add a new mode of movement: crouch slide, hold cntrl while sprinting or above
+  a certain velocity treshold, or going at an angle downhill, sliding downhill, keeping momentum forward until friction
+  with the floor lowers the velocity. jump or walk or dash or stop holding cntrl to stop sliding"
+- **The ask (verbatim):** "write and describe the plan of how these changes would be implemented with the current movement
+  system" — deliverable is a plan, **not code**; nothing was built, no scene was touched (play mode was running).
+
 ## Open questions (hers)
 
 1. **Five optional mechanics** — after the climb/flight playtest, choose for fun and identity; D20's old examples may inspire but do not need to serve a story objective.
@@ -265,6 +304,8 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-13 | Dash replaces free-fly | Provisional: dash speed 16 m/s, dash duration 0.16 s, cooldown 0.45 s, 1 air dash (refreshed on ground), mantle 0.28 s — chosen for legibility, not tuned | She decides the movement set; retune after her next playtest |
 | 2026-11-13 | Motor rewrite (offload) | Walk **5 → 3.2 m/s** (a feel change she has not played), sprint 6.0, crouch 1.8, prone 0.9; keys `C` crouch / `Ctrl` prone / `E` climb / `Space` wall-jump / `F` dash; eye heights 1.62 / 1.15 / 0.55; camera clamps ±35° climb, ±20° yaw + ±35° pitch hang, ±45° prone, ±8° mantle drift; mantle exit momentum 1.7 m/s; no-input dash = straight up; climb roll 5° | Her playtest: these are legibility defaults, and the walk-speed cut and the keys are the two most likely to be argued with |
 | 2026-11-13 | Mode B round 1 | Climb 4.2 m/s and mantle 0.5 s fast-pull-then-settle are **hers** (D25). The default set around them is not: proposed keys `C` crouch / `Ctrl` prone / `Space` wall-jump / `E` climb, FOV 75 base → sprint+dash 82, climb 78, prone 72, camera clamps ±35 climb / ±20 hang / ±45 prone, shake amplitudes | Confirm or change in the next playtest; the keys are the ones most likely to be argued with |
+| 2026-11-17 | her playtest (P8) | The six stance/camera/feel rows above are **answered**: keys replaced by her scheme, sprint made momentum-driven, dash horizontal-only, marker scrapped, +30 % on every speed, mantle exit now projected. Rows stay here only until T1–T4 land | — |
+| 2026-11-17 | Feel-pass defaults I take to make §11 buildable | walk bob **0.035 m at walk, scaling with speed, suppressed in crouch/prone/air**; stance transition **0.18 s**; slide numbers (**trigger 4.5 m/s**, flat friction **6 m/s²**, downhill accel **gravity × sin(slope)**, cap **9 m/s**, crouch-height capsule **1.0 m**); prone hold threshold **0.22 s**; dash with no input = **body forward** | Any of these that your next playtest reads as wrong is a change, not a debate — say which and T-numbers move |
 
 ## Issues
 
@@ -277,6 +318,13 @@ assuming this ledger is the newest statement in the repo.
 | 2026-11-13 | "the climbing state gets ambiguous about which cube piece it's getting the track to mantle and gets stuck in between" | blocks-use | open — removed by construction (authored exit, committed mantle, no surface resolution); **probe: no state rests between the cubes at any of four grab heights**; her replay still the closing evidence |
 | 2026-11-13 | "if i look up, i'm disoriented about where i actually am stepping once i mantle" | friction | open — **probe: mantle script ends at the exit yaw with pitch 8°, drift capped at ±8° under adversarial input**; also ±35° climb, ±20° hang, ±45° prone |
 | 2026-11-13 | "i have to look up to dash up, then don't know where i'm landing" | friction | open — **probe: dash direction follows input (no input = straight up), landing ring within 0.147 m**; feel still hers to judge |
+| 2026-11-17 | "the keybinds are awkward" | friction | accepted — new scheme in `PLAN.md` §11.3 (hold `Space` climbs, `Shift` dashes, `Ctrl` tap/hold); build is T1 |
+| 2026-11-17 | "landing indicator itself is confusing, not accurate. prefer to scrap it" | polish | accepted — `DashLandingMarker` deleted and the dash made horizontal-only, so the ring has nothing to predict |
+| 2026-11-17 | "one climbable wall, pressing the climb button was inconsistent that sometimes didn't climb at all- the orange one" | blocks-use | open — **diagnosed**: the amber climb point's authored band is `-0.2 … 3.2` against an exit at y 5.32, so the grab is illegal below feet y 2.12; the green hang wall's band (−0.3 … 3.4, exit 3.22) covers the floor, which is why it always worked. Fix = band authoring + a validator rule (T3) |
+| 2026-11-17 | "mantle ... goes to one specific position above the wall, not preferable, doesn't feel natural" | friction | open — fix: exit projected onto her own column along the wall (T4) |
+| 2026-11-17 | "walk speed still feels too slow, feels dragging" | friction | accepted — +30 % on every speed, hers; T1 |
+| 2026-11-17 | "sudden change to the camera height when going into crouching or prone feels bad" | friction | accepted — blended stance transitions, T2 |
+| 2026-11-17 | "climbing: ok 50%" | polish | open — the two halves she named: the key (T1/T3) and the climb's feel (hers to re-judge after T3) |
 
 ## 2026-11-13 12:5x — remote created, D23 docs committed
 
@@ -290,6 +338,13 @@ assuming this ledger is the newest statement in the repo.
 - No play mode run, no code change. Next action is unchanged: Chloe's climb/flight playtest.
 
 ## Last verified
+
+2026-11-17 13:40 (-03) — **this session, mode B (planning only).** P8 is played; her change list is recorded verbatim above
+and turned into `PLAN.md` §11 (six tuning phases T1–T6) and `DECISIONS.md` D27. **No code, scene, prefab or asset was
+written** — the editor had play mode live (`Application.isPlaying=True`) so nothing could be touched anyway. The amber-wall
+diagnosis is arithmetic on the saved scene's authored values (`exit.y 5.32 − bandHigh 3.2 = 2.12 m` minimum grab height;
+`MantlePoint.Covers` also needs `distance ≤ reach 1.9` and `dot(facing, normal) ≤ −0.5`), **not** a play-mode measurement.
+Everything else in this file is unchanged from 2026-11-16.
 
 2026-11-17 13:12 (-03) — **read-only status pass, session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`;
 nothing in the tree has changed.** `motor-rewrite` is still `83ff772`, `0 0` against `origin/motor-rewrite`, 4 ahead

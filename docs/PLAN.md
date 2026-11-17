@@ -245,7 +245,7 @@ says where a mantle exists and where it ends; the motor only decides *whether sh
 | # | Rule | Why |
 |---|---|---|
 | R1 | A wall is **climbable only** if it (or a child) carries a `MantlePoint`. No point, no climb. | The "climbed into a top with no exit" state cannot be authored by accident — this is the fix for her stuck case, not a guard around it |
-| R2 | The mantle target is `point.Exit.position`, authored. | Look direction, ray hits and geometry never decide where she ends up |
+| R2 | The mantle target is `point.Exit.position`, authored. **Superseded 2026-11-17 (§11.8):** the authored point keeps the **height and inset**; the **lateral column comes from where she is on the wall**. Look direction still never participates. | Look direction, ray hits and geometry never decide where she ends up |
 | R3 | The motor never raycasts for a top surface, never tests ledge clearance, never ranks surfaces. | Those became authoring-time questions (the validator, §10.12) |
 | R4 | A started mantle is **committed**: no re-evaluation, no interrupt except death. | Removes the in-between state by construction |
 | R5 | Grab conditions are authored too: `entryNormal`, horizontal `reach`, and the feet-height band that may grab. | A mantle is a designed affordance, so its limits are design data |
@@ -258,12 +258,16 @@ says where a mantle exists and where it ends; the motor only decides *whether sh
 **Deleted by this decision:** the ray fan, the highest-surface rule, the runtime clearance test, and the earlier note that
 "pitch never participates" — with nothing to interpret, that is now vacuous rather than a guarantee.
 
-### 10.6 Climb pacing (her answer)
+### 10.6 Climb pacing (her answer) — speed superseded 2026-11-17 by §11.3 (+30 % → 5.46 m/s); the pacing and the exits stand.
+
+The 2026-11-13 version:
 
 `climbSpeed` 4.2 m/s (from 3.2), so climb and mantle belong to the same body. Climb enters only on a
 climbable normal, follows the wall as it moves, and exits by mantling, by losing the wall, or by hanging.
 
-### 10.7 Dash (her answer)
+### 10.7 Dash (her answer) — **superseded 2026-11-17 by §11.4**: horizontal only, along the movement input, no `Space` lift, no straight-up dash, no landing marker. Kept as history.
+
+The 2026-11-13 version:
 
 - **Direction is movement input**, camera-relative and horizontal; `Space` adds an upward component;
   no input at all dashes straight up. Looking up no longer steers the dash — that removes the "look up,
@@ -376,6 +380,10 @@ all real art or animation. Input keys for crouch/prone/hang are proposed (`C` cr
 Numbers are defaults to prove the mechanism, not design. Her own numbers are marked **(hers)**. Every state publishes a
 `BodyPose` block and may raise `Landed` / `Dashed` / `Mantled` / `WallGrabbed` (§10.9).
 
+> **Superseded 2026-11-17 (§11.2 and §11.3):** the **input** column no longer describes the game — `Shift` is dash, `Space`
+> climbs (`E` gone), `Ctrl` tap/holds crouch/prone (`C` and `F` gone), there is no sprint key, and every speed is ×1.3.
+> The table is kept as the record of what S1–S7 built.
+
 | Verb | State | Input (proposed) | Numbers | Camera | FOV | Pose published | Gate |
 |---|---|---|---|---|---|---|---|
 | Walk | `Locomotion.Walk` | `WASD` | 3.2 m/s, accel 24 | free | 75 | stride, bob | measured speed |
@@ -420,3 +428,253 @@ before the playtest — the checklist with the exact probes is `docs/tasks/2026-
 `~/.hermes/cache/scratch/mantle-draft/` (`MantlePoint.cs`, `PlayerCameraRig.cs`). They were never compiled or wired. Treat
 them as notes on the design above, and rewrite rather than import — the contract changed after they were written.
 
+---
+
+## 11. Feel pass — her 2026-11-17 playtest change list (mode B)
+
+**Status: recorded, not built.** These are her decisions; the numbers she gave are hers, the numbers I filled in to make
+the section buildable are marked *(my default — override freely)*. Five clauses in her list cannot be implemented two ways
+at once, so they are Q‑A … Q‑E in §11.11 with a recommended reading each; **T1 does not start until she answers them.**
+Everything else in this section is settled.
+
+Scope note: this is a **tuning pass on the motor built in §10.14 S1–S7**, not a new architecture. The five pieces and the
+state machine stay (`MotorContext`, `IMotorState`, one state per verb, camera policy published by the state). Two things
+are genuinely new — a `Slide` state, and a small input reader that owns press/hold timing — and one contract changes (the
+mantle exit becomes a line rather than a point).
+
+### 11.1 The delta, system by system
+
+| System | Today (built) | Target (hers, 2026-11-17) | Where it lands |
+|---|---|---|---|
+| Keys | `E` climb, `F` dash, `C` crouch, `Ctrl` prone, `Shift` sprint | `Space` jump / hold-to-climb / wall-jump, `Shift` dash, `Ctrl` tap = crouch, `Ctrl` hold = prone, no sprint key | `MotorInput` + a press/hold reader (§11.2) |
+| Sprint | a `Shift` tier | momentum after a dash, held until speed falls under a threshold | `LocomotionState` + a `groundDrag` number (§11.5) |
+| Dash | any direction, `Space` adds lift, straight up with no input | **horizontal only, along the input**, no lift, no upward dash | `PlayerMotor.ComputeDashDirection`, `DashState` (§11.4) |
+| Landing marker | world-space ring predicting the ballistic end | **deleted** | `DashLandingMarker` + its scene object + material (§11.4) |
+| Stances | capsule and eye height snap | blended transitions ~0.18 s | `MotorContext` + `PlayerCameraRig` (§11.5) |
+| Walk bob | none (pose carries `BobPhase`, unused) | subtle vertical head bob while walking, scaled by speed | `PlayerCameraRig` reading `Pose.BobPhase` (§11.5) |
+| Climb entry | `E` held | `Space` held at an authored face | 4 call sites (§11.7) |
+| Amber wall | band starts 2.12 m above the floor — grab illegal from the ground | grabbable from its own floor; the validator must catch this class | `MantleTooling` + the builder (§11.7) |
+| Mantle exit | one fixed authored point per volume | authored **height and inset**, column from **her** position | `MantlePoint` + `MantleState` (§11.8) |
+| Speeds | walk 3.2 / sprint 6.0 / crouch 1.8 / prone 0.9 / dash 20 / climb 4.2 | **+30 % on every speed**, hers | `MovementProfile.asset` (§11.3) |
+| New mode | — | **crouch slide**, momentum with floor friction | new `SlideState` (§11.6) |
+| Control sign in the sandbox | still reads "HOLD E at an authored wall" | rewritten with the new scheme | `MovementSandboxBuilder` |
+
+### 11.2 The input scheme
+
+| Key | Action |
+|---|---|
+| `WASD` / arrows | move; mouse look |
+| `Space` | jump; **hold at an authored wall to climb**; **press while climbing = wall jump** |
+| `Shift` | dash (horizontal, along the input) |
+| `Ctrl` tap | crouch on / crouch off |
+| `Ctrl` hold (≥ 0.22 s) | prone *(my default for the threshold)* |
+| `Ctrl` / `Space` / `Shift` press **while prone** | leave prone, then that verb runs |
+| `Q` (hold) | brain link at a console |
+| Left mouse | attack |
+| `Esc` | free the cursor |
+
+**Two mechanisms the scheme needs, beyond rebinding.**
+
+1. **A press/hold reader.** `MotorInput.Read()` is stateless — it cannot know whether `Ctrl` has been down for 0.22 s.
+   Add `MotorInputReader` (a small class the motor owns, not a component) that accumulates hold time and emits
+   one-frame edges: `CrouchToggled` (tap released under the threshold), `ProneEntered` (threshold crossed while held),
+   `ProneHoldReleased`. The snapshot stays a struct of plain values, so **probes keep synthesising it directly** — that
+   seam is what made the 2026‑11‑13 probes possible and must not be lost to a component.
+2. **Leave-prone-before-any-verb.** One rule in one place, at the top of `LocomotionState.Tick`: if the tier is `Prone`
+   and any of `Ctrl`/`Space`/`Shift` was pressed, return to `Walk` (or `Crouch` if standing headroom is blocked) *and*
+   run the verb that was pressed in the same frame. That is her sentence — "cntrl or space or shift entering some other
+   mode of movement gets up from prone" — read as: the mode you are entering is what gets you up.
+
+**Rules that replace §10.13's input column** (R1–R9 style, same as §10.5):
+
+- **IN1** — `Space` press, grounded, **no authored face in reach** → jump. Unchanged.
+- **IN2** — `Space` press with an authored face in reach and facing it (dot ≤ −0.5) → climb starts **on the press**, not
+  after a hold. A 0.22 s delay before a climb starts reads as lag; the hold in her sentence is how you keep climbing,
+  not how you start it. Consequence: you cannot jump while facing a climbable wall — the level decides where climbing
+  exists, so this is a level-design fact, not a loss.
+- **IN3** — the climb **latches**: releasing `Space` does not drop her. A fresh `Space` press while climbing is a
+  **wall jump** (her words). `Ctrl` press drops straight down. (Q‑A if she wants release-to-drop instead.)
+- **IN4** — wall hang keeps its 0.25 s idle rule; `Space` wall-jumps, `Ctrl` drops.
+- **IN5** — `Shift` press → dash on the ground or in the air, per the existing charge rule; `Shift` press from prone →
+  stand, then dash.
+- **IN6** — `Ctrl` behaviour depends on speed and ground, which is the one place two of her sentences overlap:
+  held while sliding-capable → **slide**; held while slow and grounded → **prone** after the threshold. (Q‑B.)
+
+### 11.3 Numbers — the +30 % rule
+
+Her rule, applied literally: **every translation speed × 1.3**. Jump height, cooldowns, thresholds and camera clamps are
+**not** speeds and stay where they are — scaling jump height would silently change which ledges are reachable.
+
+| Number | Was | Now | Note |
+|---|---|---|---|
+| `walkSpeed` | 3.2 | **4.16** | the "dragging" complaint |
+| `sprintSpeed` | 6.0 | **7.80** | now momentum-only |
+| `crouchSpeed` | 1.8 | **2.34** | |
+| `proneSpeed` | 0.9 | **1.17** | |
+| `dashSpeed` | 20 | **26.0** | hers: "and dash speed" |
+| `climbSpeed` | 4.2 | **5.46** | her 4.2 was hers; the rule moves it too |
+| `climbLateralSpeed` | 3.2 | **4.16** | |
+| `mantleExitSpeed` | 1.7 | **2.21** | |
+| `wallJumpOut` / `wallJumpUp` | 4.0 / 5.0 | **5.2 / 6.5** | the green wall may need its own check at this push |
+| `groundAcceleration` | 24 | 24 | unchanged — acceleration is not a speed |
+| `jumpHeight` | 1.4 | 1.4 | **deliberately not scaled** |
+
+New numbers the pass introduces *(my defaults)*: `groundDrag` **3.5 m/s²** (how fast a post-dash sprint decays),
+`sprintExitSpeed` **4.0 m/s** (drops to `Walk` under it), `proneHoldTime` **0.22 s**, `stanceBlendTime` **0.18 s**,
+`bobAmplitude` **0.035 m at walk** with `bobFrequency` tied to stride, slide numbers in §11.6.
+
+### 11.4 Dash — horizontal only, marker deleted
+
+- **Direction:** `direction = DesiredDirection(input)` (camera-relative, flattened). Look pitch cannot steer it, there is
+  no `Space` lift, and `dashLift` is deleted from the profile. With no movement input the recommended fallback is **body
+  forward** (Q‑C) — never up.
+- **Gravity during the burst:** keep the current vertical velocity instead of zeroing it, so a dash off a ledge keeps
+  falling and a grounded dash stays flat. The burst is still bounded by `dashDuration`; this only stops the dash from
+  cancelling gravity, which is what makes the landing predictable without a marker.
+- **Exit:** retained fraction of `dashSpeed` along the flattened direction → **`Sprint` tier on the ground** (§11.5),
+  `Air` otherwise.
+- **Marker:** delete `Scripts/Player/Traversal/DashLandingMarker.cs`, its scene root (`Dash Landing Marker` + `Ring`), the
+  `Dash Marker — Cyan` material, the two `Wire`/`AssertWired` lines, and the `LateUpdate` prediction. Keep
+  `PlayerMotor.PreviewDashDirection` — it costs one line, it is the direction a probe compares against, and the marker was
+  its only consumer.
+- Gate: at look pitch +45°, 0°, −45°, a dash with `W` moves along the flattened camera forward within 1° and **does not
+  change y** while grounded; with no input it goes along body forward; `Shift` from prone stands and dashes.
+
+### 11.5 Sprint as momentum, stances with a clock, camera transitions and bob
+
+**Sprint.** No key, so no input can sustain it. Sprint is a **momentum tier**: entered on dash exit (and on a slide exit
+above the threshold), it does **not** accelerate toward `sprintSpeed` — input only steers — and `groundDrag` bleeds the
+speed off. When speed drops under `sprintExitSpeed` the tier returns to `Walk` and input takes over again. This is exactly
+"after dashing, enter sprint until velocity is below some absolute threshold", and it gives the slide a friction model to
+share. `HandleStance` in `LocomotionState` is replaced wholesale (it currently reads `SprintHeld`, which no longer exists).
+
+**Crouch / prone.** `C` is gone. `Ctrl` tap toggles crouch (existing headroom refusal kept); `Ctrl` held past
+`proneHoldTime` enters prone; leaving prone returns to `Walk`, or `Crouch` where standing is blocked, and then runs the
+verb that got her up (IN3/IN6).
+
+**Blended stance transitions.** Today `SetStanceCapsule` + `ApplyStancePresentation` write the new height in one frame,
+which is the "sudden change" she felt. Two halves, deliberately different:
+
+- **Capsule:** shrink **instantly** (safe — nothing new is occupied), grow **over `stanceBlendTime`** with a headroom
+  re-check every frame; if the growing capsule would overlap, the blend cancels and she stays at the current height. This
+  keeps the low-duct rule intact (it is what stops her standing up inside geometry).
+- **Eye height:** `PlayerCameraRig` blends `pivot.localPosition.y` toward `policy.EyeHeight` with the same time constant.
+  Doing it in the rig rather than per-state means every transition benefits at once — crouch, prone, air→ground and the
+  climb→stand handover — and the pose value the body rig will read stays the target, not the animated value.
+
+**Walk bob.** `BodyPose` already publishes `BobPhase` and `StrideLength` every tick and nothing reads them. The rig derives
+a **vertical** bob (`sin(2π·phase) × bobAmplitude × speedFactor`) plus a small lateral component at half amplitude, scaled
+by horizontal speed, **suppressed** in crouch, prone, air, climb, mantle, slide and while a stance blend is running. It is
+camera-only — the capsule does not move — so it cannot break the headroom or mantle maths.
+
+### 11.6 Crouch slide — a new state
+
+Her mode, as specified: momentum forward, downhill accelerates, floor friction bleeds it, and jump / walk / dash /
+releasing `Ctrl` ends it.
+
+**Entry** (`Locomotion`, `Sprint` or `Air`→landed-sprint): `Ctrl` held **and** on the ground **and** (horizontal speed
+≥ `slideMinSpeed` **or** ground slope ≥ `slideMinSlope` downhill). Crouch-height capsule (`slideHeight` 1.0 m), eye 1.15 m,
+FOV unchanged.
+
+**Physics** (needs one new helper: `MotorContext.ProbeGround(out Vector3 normal, out float slope)` — a short downward ray
+from `feet + 0.1 m`; `CharacterController.isGrounded` gives no normal, and this is the first state that needs one):
+
+- keep planar velocity, clamp to `slideSpeedCap`;
+- `planar += ProjectOnPlane(gravity · dt, normal) × slideGravityScale` — downhill acceleration with no scripted angle check;
+- friction: `speed -= (slideFlatFriction + slideVelocityFriction × speed) · dt`;
+- steering: `A`/`D` nudge the direction, capped at `slideSteerDegrees` per second — a slide she can aim but not pivot.
+
+**Exit**: `Space` → stand + jump (headroom-checked); any fresh `WASD` press → `Walk`; `Shift` → dash; `Ctrl` released →
+`Crouch`/`Walk` by headroom and speed. Minimum duration 0.15 s so a tap does not flicker.
+Numbers *(my defaults)*: `slideMinSpeed` 4.5 m/s · `slideMinSlope` 8° · `slideSpeedCap` 9 m/s · `slideGravityScale` 1.0 ·
+`slideFlatFriction` 6 m/s² · `slideVelocityFriction` 0.25 /s · `slideSteerDegrees` 90 °/s · `slideHeight` 1.0 m.
+Pose: `CrouchAmount` 1, `LeanDegrees` 12 into the slide; event `Slid` for the feedback layer.
+
+Gate: speed trace at 10 Hz — enters at ≥ 4.5 m/s, decays under friction on flat ground, **gains** speed down the amber
+ramp (slope ≥ 8°), and each of the four exits reproduces from the same start.
+
+### 11.7 Climb entry, and why the amber wall was inconsistent
+
+**Entry** (§11.2 IN2/IN3): four call sites change — `LocomotionState` (was `ClimbHeld`), `AirState` (was `ClimbHeld`),
+`ClimbState`'s release check (was `!ClimbHeld`), `WallHangState`'s release check. All four move to the latch rules; none of
+them starts raycasting. The authored gate (R1: no point, no climb) is untouched.
+
+**The amber wall — diagnosed, not guessed.** The sandbox's amber face is `Climb Wall` at (−7, 2.5, 8), 5 m tall, with its
+authored exit at y **5.32**. Its point was placed with `heightBandHigh` **3.2**, and `MantlePoint.Covers` requires
+`exit.y − feet.y ∈ [−0.2, 3.2]` — so a grab is legal only from feet **y ≥ 2.12 m**. From the floor she is 5.32 below the
+exit: *no grab exists*, and pressing the climb key does nothing, every time. The green hang wall's exit is at y 3.22 with a
+band to 3.4, which covers the floor — that is why it always worked. Three checks also gate a grab (`distance ≤ reach 1.9`,
+`dot(facing, normal) ≤ −0.5`, volume enabled); the band is the one that differs between the two walls.
+
+**Fix, two parts:**
+
+1. **Author the band to the face, not around a guess.** `MantleTooling.PlacePoint` gains "band to floor": `heightBandLow`
+   from the wall's own `bounds.min.y`, `heightBandHigh` from `exit.y − bounds.min.y + margin`. The sandbox's three points
+   are re-placed with it (builder regenerates them).
+2. **The validator learns the defect class.** New rule: *an authored point whose band does not reach its wall's base within
+   0.3 m → one named error, "floor-level grab unreachable"*. Before the fix the sandbox raises exactly one (the amber
+   wall); after it, zero. That before/after is T3's gate — the check exists because the failure was invisible in the
+   validator that was supposed to catch exactly this.
+
+### 11.8 Mantle — the exit becomes a line, not a point
+
+She asked for a mantle that lands "above the wall but in the same relative position (horizontally at the wall)" as where
+she was. The authored exit keeps everything that must be designed — the **height** of the ledge surface, the **inset** from
+the lip, the side, the duration — and gives up one thing: the lateral coordinate.
+
+- `MantlePoint` gains `exitLateralSpan` (defaults to the volume's own width, so no re-authoring is needed) and keeps
+  `EntryNormal` as the lateral basis: `lateral = cross(up, EntryNormal)`.
+- `MantleState.Enter` computes `_to` = authored exit **+ lateral × (herColumn − authoredColumn)**, clamped to
+  `±(halfWidth − margin)`, then a single downward ray at `_to` (feet height + 1 m, `SolidMask`) must find a surface —
+  if it does not, `_to` falls back to the authored exit rather than dropping her off the level.
+- The camera script still turns her to face `_to`, so the "ends facing where you land" property survives.
+- `climbColumn` is captured **when the mantle begins** (Q‑D: at the top-out threshold, not at the grab — at the grab, a
+  climb that drifts sideways would still land back where she started, which is the complaint).
+
+**Partial supersede of D26 / §10.5:** the rule "the mantle ends exactly at the authored exit" becomes "ends at the authored
+**height and inset**, at her own column". The reason is preserved (the level still decides where a mantle exists and how
+tall the ledge is; nothing raycasts for a top surface, no look direction participates). Gate: mantle from the amber wall's
+left edge, centre and right edge → each ends within **0.15 m of its own column** and standing on the platform.
+
+### 11.9 Implementation sequence
+
+Branch `motor-rewrite`, checkpoint tag **`mode-b-2026-11-17`** before the first change, one commit per step, one tuning
+session reverted as a whole. Each step lands *and* raises the taste-debt rows it closes.
+
+| Step | What lands | Files | Gate before moving on |
+|---|---|---|---|
+| **T1** | Input scheme (IN1–IN6 + the press/hold reader), sprint as momentum with `groundDrag`, dash horizontal-only, marker deleted, +30 % numbers | `MotorInput.cs` (+ reader), `PlayerMotor.cs`, `MotorStates/{Locomotion,Dash}State.cs`, `MovementProfile` asset values, `MovementSandboxBuilder.cs` (marker, control sign); `DESIGN.md` §3.2/§3.3 rewritten in place | Shift dashes flat at ±45° pitch; direction dot ≥ 0.9998 with each of `WASD`; no-input dash = body forward, dy = 0; tier reads `Sprint` after a dash and drops to `Walk` under 4.0 m/s with no input; the marker object and script are gone (`git ls-files`, scene grep) |
+| **T2** | Stance clock (tap / hold / leave-prone), blended capsule + eye transitions, walk bob | `LocomotionState.cs`, `MotorContext.cs`, `PlayerCameraRig.cs`, `FeedbackProfile` (bob) | Per-frame trace of capsule height and `pivot.y` across walk→crouch→prone→walk: no single-frame step > 0.05 m; `Space` from prone → `Air` with +Y velocity and the headroom refusal still blocks a stand under the duct |
+| **T3** | Climb on `Space` + latch + wall-jump re-press; band-to-floor placement; validator rule | the four call sites, `Traversal/MantlePoint.cs` (no change), `Editor/MantleTooling.cs`, builder | From the floor: hold `Space` at the amber wall → `Climb`; at the green wall → `Climb`; an unpointed wall → jump only; validator raises exactly 1 error on the pre-fix band, 0 after; `Space` mid-climb → `WallJump` with +Y |
+| **T4** | Mantle lateral projection + the surface check | `Traversal/MantlePoint.cs`, `MotorStates/MantleState.cs` | Three columns on the amber wall → each within 0.15 m of its own column, standing, no state resting between the cubes |
+| **T5** | `Slide` state, `ProbeGround`, pose/event | new `MotorStates/SlideState.cs`, `MotorTypes.cs` (`Slide` id), `MotorContext.cs`, `MovementProfile.cs`, `MotorFeedback.cs` | 10 Hz speed trace: entry ≥ 4.5, flat decay, downhill gain, all four exits |
+| **T6** | Full re-probe of the §10.10 gate table against the changed numbers, `DESIGN.md` §3.2–§3.4, then her playtest | docs + probes | Every §10.10 gate still passes at the new speeds, **then S8-style playtest** — feel is hers |
+
+### 11.10 What this makes stale (fix in the same pass, not later)
+
+- **§10.13's input column is superseded by §11.2** (`E`/`F`/`C`/`Ctrl`/`Shift`) — patched in place with a pointer.
+- **`DESIGN.md` §3.2 (input table) and §3.3 (dash row, stance row) are read as truth** and would now lie: rewritten in
+  place during T1, no revision line, no changelog, per that file's own contract.
+- **The sandbox's control sign** (`HOLD E at an authored wall`, `SPACE wall-jumps`) is wrong the moment T1 lands.
+- **The scene is generator-owned**: the fixes land in `MovementSandboxBuilder` and the scene is regenerated from its menu,
+  then the mantle validator re-run — never hand-edited YAML while the editor holds the project.
+- **`wallJumpOut/Up` +30 %** widens the push-off; the green hang wall was tuned at 4.0/5.0, so T3 re-checks that she does
+  not overshoot its landing.
+- **Taste debt** gains the bob, blend, hold-threshold and slide numbers (mine until she plays T5/T6); the six rows her
+  playtest answered leave the list when T1–T4 land.
+- **`MotorStateId.Slide`** joins the enum the body rig will read — planned only, nothing renders it.
+
+### 11.11 Decisions she owes before T1 (one form, recommendations first)
+
+| # | The clause that cannot be built two ways | Recommended | Blocks |
+|---|---|---|---|
+| **Q‑A** | Her scheme gives `Space` three jobs; "hold space at walls to climb" + "space while climbing will wall jump" only coexist if the climb **latches** | Latch on the press; a fresh `Space` press wall-jumps; `Ctrl` drops straight down | T3 |
+| **Q‑B** | `Ctrl` hold is both **prone** and **slide** | Hold `Ctrl`: fast → slide, slow → prone after 0.22 s; releasing mid-slide ends it into crouch/walk | T2, T5 |
+| **Q‑C** | "dash only horizontal in the direction of input" says nothing about no input | Dash along body forward | T1 |
+| **Q‑D** | "same relative position … as when the player started climbing and got to the mantle threshold" names two moments | The top-out threshold (where her eyes are when the mantle starts) | T4 |
+| **Q‑E** | Should the amber 5 m wall be climbable **from its floor**? The band fix assumes yes | Yes — authored bands cover the wall's own base, and the validator enforces it | T3 |
+
+---
+
+*End of §11. Nothing in this section is built. `docs/tasks/2026-11-17_feel-plan.md` holds the probe commands each gate will
+run, written when T1 starts.*
