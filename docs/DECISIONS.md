@@ -524,3 +524,13 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 **Her wording (verbatim from the choice form).** "Use this same slice for the level-design assignment (Recommended — one design serves both, though the required blueprint/document still need to be produced)"
 
 **Reconciled.** This avoids planning a separate assignment level: the same lower-tower entry / first-terrace slice will serve as the playable blockout and the subject of the level-design blueprint/document. The blueprint, document, format/language and rubric still need to be checked and produced; this choice does not remove those deliverables.
+
+---
+
+## D36 — Markdown-first level-design authoring; defer Notion gap (2026-11-17)
+
+**Choice.** Author the level-design blueprint and design deliverable in Markdown; resolve the Notion gap later, when those artifacts are due.
+
+**Her wording (verbatim).** "when we get to it- we'll write the blueprint and design deliverable in markdown and solve the notion gap later"
+
+**Reconciled.** Markdown is the working authoring format for the blueprint and design deliverable. The previous class deliverable/rubric and the eventual Notion workflow remain to be checked before final submission; this decision defers that integration rather than claiming it is solved.
