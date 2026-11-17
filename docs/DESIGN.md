@@ -291,7 +291,9 @@ district contains a dense arrangement of spaces and connections; the route onwar
 them. Openings and rooms that lead into the walls provide secondary paths. The terraces vary in their
 spatial character and layout. At major landmark points, some terraces and routes reach outward from
 the wall into the central volume, making those structures memorable destinations and cross-tower
-references. The main progression rises toward the top, while the local paths between districts remain
+references. They also serve as long-range breadcrumbs: looking back at landmarks already passed and
+forward to those still ahead lets the player read her progression and extrapolate the next part of the
+route. The main progression rises toward the top, while the local paths between districts remain
 exploratory.
 
 | Beat | Content | Teaches |
