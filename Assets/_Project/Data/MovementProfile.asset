@@ -35,15 +35,22 @@ MonoBehaviour:
   coyoteTime: 0.1
   slideLandBuffer: 0.1
   jumpBufferTime: 0.1
-  lookSensitivity: 0.08
-  lookSmoothing: 0.03
-  standPitchLimit: 82
-  pronePitchLimit: 45
   dashSpeed: 26
   dashDuration: 0.18
   dashCooldown: 0.45
   airDashCharges: 1
   dashExitRetain: 0.32
+  slideMinSpeed: 5.5
+  slideMinSlopeDegrees: 8
+  slideSpeedCap: 25
+  slideGravityScale: 1.5
+  slideFlatFriction: 5
+  slideVelocityFriction: 0.25
+  slideSteerDegrees: 90
+  slideHeight: 1
+  slideEyeHeight: 0.85
+  slideMinDuration: 0.15
+  slideStopSpeed: 2
   climbSpeed: 5.6
   climbLateralSpeed: 2.8
   climbStandoff: 0.38
@@ -58,19 +65,12 @@ MonoBehaviour:
   mantleExitSpeed: 2.21
   mantleDriftDegrees: 8
   mantleEndPitch: 8
+  mantlePitchBudget: 10
   mantleAirGrabWindow: 0.35
   wallJumpOut: 5.2
   wallJumpUp: 6.5
   wallJumpLock: 0.15
-  slideMinSpeed: 5.5
-  slideMinSlopeDegrees: 8
-  slideSpeedCap: 25
-  slideGravityScale: 1
-  slideFlatFriction: 5
-  slideVelocityFriction: 0.25
-  slideSteerDegrees: 90
-  slideHeight: 1
-  slideEyeHeight: 0.85
-  mantlePitchBudget: 10
-  slideMinDuration: 0.15
-  slideStopSpeed: 2
+  lookSensitivity: 0.08
+  lookSmoothing: 0.03
+  standPitchLimit: 82
+  pronePitchLimit: 45
