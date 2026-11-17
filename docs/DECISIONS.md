@@ -543,4 +543,14 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 
 **Her wording (verbatim from the choice form).** "Keep the slice first, but target full brief coverage by Dec 4; do a separate effort estimate for the remaining requirements before implementation."
 
-**Reconciled.** The slice remains the first build target; the 18 game requirements and both cross-class deliverables remain in the deadline target. `PLAN.md` §6 records a provisional 103–171-hour estimate (137-hour midpoint) and its assumptions. This is not yet a confirmed availability budget or permission to begin implementation; the next decision is whether the estimated effort can be made available before the deadline.
+**Reconciled.** The slice remains the first build target; the 18 game requirements and both cross-class deliverables remain in the deadline target. `PLAN.md` §6 records a provisional 103–171-hour estimate (137-hour midpoint) and its assumptions. D38 later clarifies that this estimate is not an availability commitment: work proceeds daily without a fixed hour budget, and full coverage remains a target rather than a guarantee.
+
+---
+
+## D38 — Daily organic progress; no fixed hour budget (2026-11-17)
+
+**Choice.** Keep this project as Chloe's top priority through 2026-12-04, progress one step at a time each day without a fixed total-hours target, and assess near the deadline what was actually accomplished, following the directions she chooses to prioritize.
+
+**Her wording (verbatim).** "can't really specify time budget myself. this project has my highest priority and is my only demand over the remaining days towards the deadline now. it'll be done when it's done, near the deadline with what will be accomplished, focused on the directions that I target to focus on. I'm not good at giving timed estimates, we'll figure it out each step of the plan more organically as we progress work on it daily."
+
+**Reconciled.** D37's full-brief coverage remains the target, not a guarantee. The 103–171-hour estimate is retained as rough effort context only; it is not a user commitment, session quota or daily schedule. Work should progress phase by phase, with Chloe's priorities guiding each next step and the completed scope verified honestly at the deadline.

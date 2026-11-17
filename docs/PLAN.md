@@ -1,8 +1,8 @@
 # Action/Adventure — build plan
 
-Revision 20 · 2026-11-17 · D22 remains the current game frame. The movement sprint is complete and accepted. D31–D36 define the first playable slice, its assignment use, and Markdown-first authoring. D37 keeps the slice first while targeting full brief coverage by **2026-12-04**, and requires an effort estimate before implementation. The estimate is **103–171 hours** (planning midpoint **137 hours**); the earlier availability answer was **11+ hours**, with no commitment at the 137-hour midpoint yet.
+Revision 21 · 2026-11-17 · D22 remains the current game frame. The movement sprint is complete and accepted. D31–D37 set the slice-first order and full-brief target. D38 replaces a fixed hour budget with daily, organic phase-by-phase progress through **2026-12-04**; actual completion will be assessed near the deadline. The **103–171 hour** full-effort estimate remains planning context, not a daily quota or a promise of full coverage.
 
-Status: **Movement sprint complete and accepted 2026-11-17.** Next: confirm whether the estimated **137-hour** full-brief effort can be made available before 2026-12-04, then finalize dated phases and gates. The first playable slice is one lower-tower entry / first-terrace blockout, rising through dense terrace pockets toward a landmark visible ahead, with one melee pursuer in its initial encounter; this same slice is the level-design assignment level. Keep the full-height non-playable tower experiment separate. Author the blueprint and design deliverable in Markdown; resolve the Notion gap when those artifacts are due. No post-movement gameplay implementation begins until the full-scope estimate and schedule are agreed.
+Status: **Movement sprint complete and accepted 2026-11-17.** Next: progress one phase at a time, starting with the playable lower-tower entry / first-terrace slice and its needed melee pursuer. The slice rises through dense terrace pockets toward a landmark visible ahead and also serves as the level-design assignment. Keep the full-height non-playable tower experiment separate. Author the blueprint and design deliverable in Markdown; resolve the Notion gap when those artifacts are due. Advance daily according to Chloe's priorities, verify each phase, and reassess scope near 2026-12-04; no fixed hours-per-day or guarantee of full-brief completion.
 
 ## 0. Facts this plan is built on (verified 2026-11-07)
 
@@ -157,14 +157,14 @@ The 2026-12-04 deadline remains hard. The former schedule is superseded and must
 
 The level-design document and blueprint (cross-class requirement 19) are included in the 24-hour slice package; the animation assignment (cross-class requirement 20) is included in the animation estimate above. Therefore the estimated full effort is **103–171 hours**, with a **137-hour planning midpoint**. This is a rough estimate, not a promise: it assumes blockout geometry, reuse of the motor and existing prototypes, suitable CC0 character/animation assets, and no major rubric-driven redesign. The Markdown authoring time is included; Notion migration is not. The previous class rubric/headings and asset availability remain unverified.
 
-From 2026-11-18 through 2026-12-03 there are 16 development days if 2026-12-04 is reserved for freeze/submission. The estimated range implies **6.4–10.7 hours per development day** (midpoint 8.6). Chloe earlier estimated 11+ total hours; that does not establish capacity for this full-coverage target. **No dated phase schedule or implementation authorization is inferred from this estimate.** The next gate is to reconcile the required effort with available hours, then set phase order, acceptance gates and cuts without moving the deadline.
+**Progress model (D38).** Chloe does not want a fixed total-hour or hours-per-day commitment: this project is her highest priority through the deadline, and progress will be worked out organically, one plan step at a time each day. Keep the full brief as the target, but do not promise that every requirement will be complete. At each step, follow her chosen focus, finish and verify that phase, then reassess the next step and remaining rubric coverage. Near 2026-12-04, freeze and report what is actually complete; anything unfinished remains explicitly incomplete rather than being silently counted as covered. The 103–171h figure is only a rough effort estimate, not a time quota or evidence of available hours.
 
 | Status | Work |
 |---|---|
 | Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
 | Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
 | **Done 2026-11-17** | The movement sprint: motor rewrite (S1–S7), five feel rounds (T1–T8), her verdict "i'm satisfied with the movement like this for now". Accepted; the branch is not yet merged to `main` |
-| **Next** | Reconcile the **103–171h** full-brief estimate with actual available time, then set the dated phase schedule and gates. Keep slice first; do not begin implementation before this schedule is agreed. |
+| **Next** | Begin the first daily phase: design and build the playable entry slice, then its melee pursuer and integrated encounter; record the gate and choose the following phase based on progress and Chloe's priorities. |
 
 
 ## 7. Cut list — superseded pending re-baseline
@@ -179,7 +179,7 @@ The previous cut order is not approved for the 2026-12-04 deadline. The movement
 
 1. Define five optional mechanics for fun and mechanical identity during the re-baseline, not to satisfy the superseded D20 safe-channel story.
 2. D33 chooses one melee pursuer for the first slice's initial encounter. Its identity/behavior and the wider enemy roster, including the three required boss identities/placement, remain open. D23 requires one animation-class showcase boss and two lower-polish programming-class bosses.
-3. Re-baseline playable scope and phase schedule against 2026-12-04; Chloe decides ambition/cuts. D31–D37 keep one lower-tower entry / first-terrace slice with one melee pursuer first, use it for the level-design assignment, and still target full coverage by the deadline. The current effort estimate is 103–171h (137h midpoint), while actual availability beyond the earlier 11+ hour estimate is unconfirmed. Reconcile the gap before implementation; exact footprint/connections, landmark identity/placement, pursuer behavior, wider roster, rubric and phase gates remain open.
+3. D37 keeps slice-first order while targeting full brief coverage by 2026-12-04. D38 sets daily organic progress with no fixed hour budget; reassess coverage near the deadline and report only completed work. Exact footprint/connections, landmark identity/placement, pursuer behavior, wider roster, rubric and phase gates remain to be resolved step by step.
 4. Exact Quaternius pack/version and asset scope, after re-baselining.
 5. Design document language: PT-BR, English, or both.
 6. Level-design assignment: D35 selects the first playable slice as the assignment level; D36 selects Markdown-first authoring and defers the Notion gap. The prior-class rubric/headings and the eventual Notion submission workflow remain to be checked before final delivery.
