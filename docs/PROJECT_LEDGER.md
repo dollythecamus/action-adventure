@@ -291,6 +291,15 @@ assuming this ledger is the newest statement in the repo.
 
 ## Last verified
 
+2026-11-17 13:12 (-03) — **read-only status pass, session `local-7ad814605ef855f2461c34425289d528b1ab4a947bd7f2d13af8ad14b0a7760e`;
+nothing in the tree has changed.** `motor-rewrite` is still `83ff772`, `0 0` against `origin/motor-rewrite`, 4 ahead
+of `main`; `git status --porcelain -uall` = the same 4 paths (three `ProjectSettings/*` edits + `notes.md`), all hers
+and untouched; no file outside `Library`/`Temp`/`Logs` is newer than 2026-11-16 16:34. The live editor is **up**
+(launched 13:04) with `99_MovementSandbox.unity` loaded, `Logs/Editor.log` shows **0 `error CS`**, the MCP bridge
+answers on `:8089` (v10.0.0, `--project-scoped-tools`), and **play mode is already running**
+(`Application.isPlaying=True`, `timeScale=1`) — so P8 (her playtest) is in progress, not merely next. Human pass (B)
+per her 2026-11-13 mode switch; this pass built, opened and saved nothing. Deadline 2026-12-04 is 17 days out.
+
 2026-11-16 16:34 (-03) — **read-only re-verification, session `20261116_163151_d989b472`**. Nothing has moved since
 2026-11-13 23:56: `motor-rewrite` HEAD is still `83ff772`, 4 commits ahead of `main` (`34f56de`) and level with
 `origin/motor-rewrite` (`git rev-list --left-right --count origin/motor-rewrite...motor-rewrite` → `0 0`); `main`
