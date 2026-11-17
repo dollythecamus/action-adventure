@@ -699,10 +699,11 @@ run, written when T1 starts.*
 
 ## 12. Her fourth playtest — the readout's blind spot, coyote time, and input that arrives early (mode B, 2026-11-17)
 
-**Status: plan only. Nothing built.** Her fourth pass produced two items: the readout shows `0.0 m/s` during a dash, and
+**Status: built 2026-11-17 in `6320b97` (T7 + T8 probed; T9 is her fifth playtest).** Her fourth pass produced two items: the readout shows `0.0 m/s` during a dash, and
 movement transitions should tolerate input that lands a frame or two on the wrong side of the ground flag — jump after
 leaving a ledge (coyote time), slide at the moment of landing while `Ctrl` is held in the air. The mechanism is settled
-below (mine). **Four numbers and one scope call are hers — Q‑F … Q‑I in §12.6 — and T7 does not start until she answers.**
+below (mine). **All four answers arrived in one form the same session (§12.6) and are folded in below: coyote 0.10 s, landing-slide
+window 0.10 s, a readout line for the last assisted jump, and the buffered jump in this pass at ≤ 0.10 s.**
 
 ### 12.1 Why `Dash` reads `0.0 m/s` — the readout is honest, the dash is the outlier
 
@@ -745,7 +746,8 @@ reported as which of the two, because only the second one proves the input path.
 
 The grace is a number and a clock, not a new state.
 
-**`MovementProfile` gains `coyoteTime`** (seconds; her number, Q‑F). **`MotorContext` gains two fields**, both public
+**`MovementProfile` gains `coyoteTime` = 0.10 s** (hers, Q‑F — the tight end on purpose: floor flicker is forgiven, a
+deliberate step off a ledge can still miss, which she chose over a floaty late jump). **`MotorContext` gains two fields**, both public
 like `DashCooldownLeft`: `CoyoteLeft` (seconds of grace remaining) and `SlideIntentLeft` (seconds a slide request
 survives, §12.3).
 
@@ -808,8 +810,8 @@ way through a landing can never start a slide today.
 Same seam, one latch:
 
 - `AirState.Tick`: while airborne, if `input.CtrlHeld` and `context.HorizontalSpeed >= profile.slideMinSpeed`, set
-  `context.SlideIntentLeft = profile.slideLandBuffer`; if `!input.CtrlHeld`, clear it (her word was *holding*, so letting
-  go cancels the request).
+  `context.SlideIntentLeft = profile.slideLandBuffer` **= 0.10 s** (hers, Q‑G — deliberately only the handover gap, not an
+  early-commit window); if `!input.CtrlHeld`, clear it (her word was *holding*, so letting go cancels the request).
 - `LocomotionState.Tick`, slide entry becomes
   `if ((input.CtrlPressed || context.SlideIntentLeft > 0f) && !ctrlConsumed && SlideState.EntryAllowed(context))`.
   Entering `Slide` clears the latch.
@@ -825,9 +827,28 @@ before touchdown does not. This is also what turns the dash-end case in §12.1 i
 or she releases `Ctrl`. If a jump-exit ever comes back, it is one condition in `SlideState.Tick`; it is not in this pass
 because she asked for those two exits specifically.
 
-**Scope boundary, queued not built:** the same latch would make a jump pressed just before landing fire on touchdown
-(jump buffering, the standard third member of this family). It is deliberately **not** in this pass — it changes what a
-mistimed press does, which is hers to want or not (Q‑I).
+**Third member of the family — the buffered jump is in this pass** (her Q‑I answer: "in this pass but tighter at 0.1s or
+less"). Same latch, its own field and its own ceiling:
+
+- `MovementProfile` gains `jumpBufferTime` **= 0.10 s** — her ceiling, adjustable only downwards.
+- `AirState.Tick`, after the grab and dash checks (a press that grabbed a wall or dashed is not a jump request): a
+  `JumpPressed` with no grab and no dash sets `context.JumpIntentLeft = profile.jumpBufferTime`.
+- `AirState`'s landing branch: when `Grounded && VerticalVelocity <= 0`, raise `Landed` as it does today, then — if
+  `JumpIntentLeft > 0` **and** the tier is `Walk` or `Sprint` (a crouched landing does not auto-jump, same rule as the
+  ground jump) — call `context.Jump(jumpHeight, MotorAssistKind.Buffered)`, clear the latch, and **stay in `Air`**. The
+  next tick's `MoveWithGravity` sees a positive `VerticalVelocity`, so the `Grounded && VerticalVelocity <= 0` reset cannot
+  eat the launch.
+- Cleared on consumption, on expiry, and on entering `Slide`/`Climb`/`Mantle`/`WallHang`/`WallJump` with the coyote timer.
+
+**The readout line she asked for (Q‑H).** Not "grace remaining" — *which jump was assisted, and how long ago*:
+`MotorContext` gains `LastAssist` (`MotorAssistKind.None | Coyote | Buffered`), `LastAssistAt`, `CoyoteJumps`,
+`BufferedJumps`; `context.Jump(height, assist)` stamps them. `MotorDebugHud` gains one line:
+
+```
+assist   coyote 1.4 s ago (3)          // or: buffered 0.3 s ago (1) · or: none
+```
+
+Counters live in the context, not in the label, so a probe asserts `CoyoteJumps == 1` and reads the label second.
 
 ### 12.4 Sequence
 
@@ -837,7 +858,7 @@ three steps land as commits on top of it, one per step.
 | Step | What lands | Files | Gate before moving on |
 |---|---|---|---|
 | **T7** | the dash writes `PlanarVelocity` and `Pose.Speed`; the readout stops lying; `DESIGN.md` §3.3's slide row corrected (see §12.5) | `MotorStates/DashState.cs`, `docs/DESIGN.md` | mid-dash `HorizontalSpeed ≥ 20` and the readout reads `26.0`; `8.3` at the handover; `Ctrl` at the end of a dash enters `Slide`. Through the intent call **and** a synthetic `Shift` edge |
-| **T8** | `coyoteTime`, `CoyoteLeft`, `SlideIntentLeft`, `MotorContext.Jump`, the three call sites, the zeroing hook | `MovementProfile.cs` + `MovementProfile.asset`, `MotorContext.cs`, `PlayerMotor.cs`, `MotorStates/{Locomotion,Air}State.cs` | five probes, each with its number written down: jump 0.08 s after leaving a ledge → `Air` with +Y velocity; at 0.20 s → nothing; two presses inside the window → exactly one launch (`DashesStarted`-style counter for jumps); `Ctrl` held off a ledge at ≥ `slideMinSpeed` → `Slide` on touchdown at ≥ `slideMinSpeed`; `Ctrl` released 0.3 s before touchdown → `Locomotion` |
+| **T8** | `coyoteTime` 0.10, `CoyoteLeft`, `SlideIntentLeft` 0.10, `JumpIntentLeft` 0.10 (buffered jump), `MotorContext.Jump` + the assist counters, the four call sites, the zeroing hook, the readout's `assist` line | `MovementProfile.cs` + `MovementProfile.asset`, `MotorTypes.cs` (`MotorAssistKind`), `MotorContext.cs`, `PlayerMotor.cs`, `MotorStates/{Locomotion,Air,Slide}State.cs`, `MotorDebugHud.cs` | seven probes, each with its number written down: jump 0.06 s after leaving a ledge → `Air` with +Y velocity and `CoyoteJumps == 1`; at 0.20 s → nothing (`CoyoteJumps` stays 0); two presses inside the window → exactly one launch; `Space` pressed 0.06 s before touchdown → a launch on the landing frame, `BufferedJumps == 1`; pressed 0.20 s before → lands normally; `Ctrl` held off a ledge at ≥ `slideMinSpeed` → `Slide` on touchdown at ≥ `slideMinSpeed`; `Ctrl` released 0.10 s+ before touchdown → `Locomotion` |
 | **T9** | re-probe the §10.10 table against the changed behaviour, then her playtest | docs + probes | every §10.10 gate still passes at the new grace numbers, and the readout answers the two questions it could not before (dash speed, and a slide that starts from the air); then feel is hers |
 
 ### 12.5 What this makes stale (fix in the same pass, not later)
@@ -851,14 +872,16 @@ three steps land as commits on top of it, one per step.
 - **The readout's own meaning.** After T7 the number is the state's real speed in every state; before it, `Dash` was the
   exception. Anything that recorded a dash speed in an earlier pass (the 26 m/s figures in §11.4's gates) was measured by
   displacement, not by the readout, and stays valid — but say which, because the two will now agree and that is new.
-- **Taste debt** gains `coyoteTime` and `slideLandBuffer` as rows until her playtest reads them; the readout's extra line
-  (if she takes Q‑H) is hers too.
+- **Taste debt** gains `coyoteTime` 0.10, `slideLandBuffer` 0.10 and `jumpBufferTime` 0.10 as rows until her playtest reads
+  them — the numbers are hers, but whether the *feel* is right is the playtest's call, and all three are one asset edit.
 
-### 12.6 Open questions — hers (asked as one form, 2026-11-17)
+### 12.6 Her answers (asked 2026-11-17 18:4x, all four resolved in one form)
 
-| # | Question | Options and cost | Recommendation |
+| # | Question | Her answer (verbatim) | Binds |
 |---|---|---|---|
-| **Q‑F** | How long is the jump grace after leaving the ground? | 0.10 s (tight, only floor-flicker is forgiven) · **0.12 s** (a step off a ledge still jumps) · 0.15 s (forgiving, and a late jump starts to read as floaty) | 0.12 s — the shortest window that covers a full walk-off frame at any frame rate this editor reaches |
-| **Q‑G** | How long does a `Ctrl` press in the air survive before touchdown? | 0.10 s (only the handover gap) · **0.20 s** (a deliberate early press works) · 0.35 s (a press a third of a second early slides, can surprise) | 0.20 s |
-| **Q‑H** | Should the corner readout gain a line for the grace (e.g. `coyote 0.08` while it is open)? | yes — she can see why a jump worked or did not, one line to remove later · no — the readout stays four lines | yes during tuning |
-| **Q‑I** | Buffered jump (press `Space` up to ~0.15 s before landing, jump fires on touchdown) — now or queued? | now (one more field, same latch) · **queued** (not asked for; it changes what a mistimed press does) | queued |
+| **Q‑F** | How long is the jump grace after leaving the ground? | "0.10 s — tighter; only floor flicker is forgiven, a deliberate step off a ledge can miss" | `coyoteTime` 0.10, §12.2, T8 |
+| **Q‑G** | How long does a `Ctrl` press in the air survive before touchdown? | "0.10 s — only the Air→Locomotion handover gap is bridged" | `slideLandBuffer` 0.10, §12.3, T8 |
+| **Q‑H** | Should the readout gain a line for the grace? | "some data like 'last time since a coyote time was triggered' - then i'll know in which jumps it was affecting" | the `assist` line and the four assist fields, §12.3, T8 |
+| **Q‑I** | Buffered jump — now or queued? | "in this pass but tigher at 0.1s or less" | `jumpBufferTime` 0.10, §12.3, T8 |
+
+Nothing in §12 is waiting on her any more. **T7 and T8 are built and probed** (`docs/tasks/2026-11-17_transition-grace.md`); T9 is her fifth playtest.

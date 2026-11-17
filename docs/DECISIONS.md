@@ -401,3 +401,37 @@ otherwise. (No-input dash left this list: her Q‑C answer made it hers.)
 ## Taste debt
 
 - 2026-11-06 · P0 scaffold (mode A) · working slug `action-adventure` · decision needed: project title after theme.
+
+---
+
+## D28 — Transition grace: coyote time, slide on landing, buffered jump (mode B, 2026-11-17)
+
+**Context.** Her fourth playtest. Two observations, one of them a defect: the corner readout shows `0.0 m/s` while the
+state reads `Dash` — the dash is the only motor state that keeps its speed in a private vector instead of the shared
+`PlanarVelocity` the readout reads (`PLAN.md` §12.1) — and she asked for the motor to forgive input that lands a frame on
+the wrong side of the ground flag: "jumping from a cliff normally might be a problem for a player that just went out the
+edge for 1 frame and now 'not on the ground' so their jump doesn't count", and "while airborne with speed holding cntrl,
+will go into sliding right after the player landed- not just count sliding when the player is on the ground".
+
+**Her rationale (verbatim from chat).** "dash should show the speed because movement like slide depends on speed";
+"solving this, coyote time is for a small time frame where after the player is out the edge, they can still jump from that
+time. also apply this for some movement transitions".
+
+**The four answers (verbatim, one form).**
+
+| # | Her answer | What it binds |
+|---|---|---|
+| Q‑F | "0.10 s — tighter; only floor flicker is forgiven, a deliberate step off a ledge can miss" | `coyoteTime` 0.10 |
+| Q‑G | "0.10 s — only the Air→Locomotion handover gap is bridged" | `slideLandBuffer` 0.10 |
+| Q‑H | "some data like 'last time since a coyote time was triggered' - then i'll know in which jumps it was affecting" | one `assist` line in the readout + assist counters in `MotorContext` |
+| Q‑I | "in this pass but tigher at 0.1s or less" | `jumpBufferTime` 0.10, built with the rest (not queued) |
+
+**What this replaces.** Nothing of hers: the slide's exit rule (only `!CtrlHeld` or `speed <= slideStopSpeed`) and the
+"slide cannot be jumped out of" consequence both stand — coyote time adds no jump out of a slide, and that is recorded in
+`PLAN.md` §12.3 as a named casualty with its one-condition cost. It *does* add a third member of the family she did not ask
+for in her first sentence (the buffered jump), which is why it was asked and not assumed.
+
+**Reconciled.** `PLAN.md` §12 carries the mechanism (one clock in `PlayerMotor.Update`, two latches in `MotorContext`, one
+`Jump(height, assist)` verb, the zeroing rules), the three steps **T7** (dash speed), **T8** (the grace), **T9** (re-probe
++ her fifth playtest), and the seven probes T8 must show numbers for. `DESIGN.md` §3.3's slide row is stale against her
+2026-11-17 correction and is rewritten in place during T7 — that file has no revision history by contract.
