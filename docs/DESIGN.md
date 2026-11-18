@@ -24,8 +24,9 @@ Everything else is done with the body. She climbs, dashes, grapples and fights u
 varied terrace districts toward the tower-top objective and the arenas where the machines keep their
 strongest bodies. The ending breaks the tower apart; the final boss is fought in the resulting ruins.
 
-The game is built movement-first. Traversal is the primary skill expression, the brain link is the
-secondary one, and combat is what makes both of them dangerous to attempt. Story exists to give the
+The game is built movement-first. Traversal and stealth are the primary skill expression, the brain link is
+the secondary one, and **combat is a cost**: it is how a room becomes dangerous when she is caught, never a
+reward, never a ladder to climb, and it pays nothing but the removal of one immediate threat. Story exists to give the
 player somewhere to go and something to want; it is deliberately thin and it never gates a mechanic
 behind a scene the player has to sit through.
 
@@ -89,7 +90,7 @@ usable in the same body, and any two of them can chain.
 | Wall hang | hold position on a climbable face without ascending | pausing to read the room before committing |
 | Wall jump | leave a wall face with an upward push | chaining faces; changing direction high up |
 | Obstacle cross (vault) | carry momentum over waist-high geometry | keeping a line through the room instead of around it |
-| Stealth | **a modifier, not a state**: movement tiers change what detects her | bypassing fights without spending them |
+| Stealth | **the loop's spine, not a modifier**: movement tiers change what detects her, and not being detected is the point | bypassing fights without spending them |
 | Grapple hook | pull to a traversal point, an item, or an enemy | the only verb that reaches across a room |
 | Climb/descend points | authored spots that connect two heights | structure the level designer controls |
 
@@ -124,6 +125,9 @@ which transition, and where each number is read: §3.7.
 
 
 ### 3.4 Combat set
+
+Combat is deliberately thin. Three weapon families exist because the assignment requires them and because the
+boss arenas are built on them; in the traversal districts a weapon is a last resort with a price, not a loop.
 
 Three weapon families, one at a time, all first-person:
 
@@ -219,9 +223,9 @@ starting values.
 
 ## 4. Core loop
 
-**Moment to moment:** read the room → take a line through it with the body → deal with what is
-between her and the objective (fight it, avoid it, or turn it off) → link to a system that opens the
-way → go deeper.
+**Moment to moment:** read the room → find what is watching it → take a line through it with the body that the
+machines never see → when a threat blocks the only line, remove it, slip it, or turn it off → link to a system
+that opens the way → go deeper. Combat is the fourth resort in that sentence, not the second sentence.
 
 **Zone loop:** enter → be taught the one new verb or system this zone is built around → cross a
 sequence that calls for it → reach an arena when one is scheduled → beat the boss → the zone pays out
@@ -230,9 +234,16 @@ sequence that calls for it → reach an arena when one is scheduled → beat the
 **Whole game:** diegetic start → ascend through the tower's dense terrace districts, punctuated by
 three boss arenas → cinematic destruction and tower break → final boss in the ruins.
 
-The loop rewards movement competence first, system knowledge second, combat third. A player who
-fights well but moves badly is slower than one who moves well and picks her fights, and the levels
-are built so that running past a fight is a legitimate solution that costs something.
+**The loop rewards movement and reading a room's machines, and it never rewards combat.** A fight is entered
+to clear one immediate threat off a line she needs, it pays nothing, and it is the riskiest thing she can
+choose: a player who fights well but moves and reads badly is slower than one who never has to fight at all.
+Levels are built so that slipping past a machine is the good solution and the cost it carries is time and
+exposure, not health.
+
+The three boss arenas are the exception and the whole of the game's mandatory combat. Nothing else forces a
+fight, so the melee, ranged and magic families and every bit of combat depth live there, and the traversal
+districts stay about movement, stealth and the link. Stealth is therefore not a modifier here: reading what can
+see her, and moving so that nothing does, is the spine the loop is built on.
 
 ## 5. Enemies
 
@@ -240,6 +251,12 @@ Two bodies, one brain. A single state machine (search, chase, attack, flee, retu
 body and a ranged body; the difference is the attack strategy, the movement envelope and the body
 itself. The first playable slice's initial encounter uses one melee pursuer. The sentry drone remains
 the prototype body for broader enemy work. Three enemy characters carry the animation work.
+
+**An enemy is an obstacle, not a prize.** In a traversal district it is something standing on a line she needs:
+what it costs is the risk of being seen, of being caught in the open, and of having to spend an exchange on it.
+It drops nothing, awards nothing and gates nothing. So each body's design is judged on two questions — *can
+she read what it is about to do from across the room*, and *how many ways past it does the room offer* — and
+perception is the system that decides whether a district becomes a fight at all.
 
 | State | Behavior |
 |---|---|
@@ -249,8 +266,51 @@ the prototype body for broader enemy work. Three enemy characters carry the anim
 | Flee | breaks off when badly damaged or disarmed, and calls attention |
 | Return | disengages to its post and resumes searching |
 
-The initial pursuer's identity, silhouette and individual attack strategy; the other enemy bodies,
-perception model, group behaviour, and how the player defeats each: TBD.
+The initial pursuer is the radial five-leg body in §5.1, and how the player defeats it is settled there. The
+other enemy bodies, perception model, group behaviour and each one's counter: TBD.
+
+### 5.1 The radial five-leg pursuer
+
+Five legs attach radially to one core module. Each leg has a pivot at the core and two joints further out,
+ending in a claw or a foot. Three of the five limbs carry a melee claw; the other two are only feet. It stands
+1 m tall with all five feet level, and it rears to about 1.8 m to strike.
+
+**No front to protect.** The armed limbs are spread around the body and its face is a single core light rather
+than a side of the body, so flanking it buys nothing. What the player reads instead is which limb is winding
+up.
+
+**The legs drive the body, never the reverse.** Every foot is an IK target on a walkable surface, the gait
+keeps four feet planted while the others move, and the core's position and orientation are solved from the
+feet that are down. Standing among obstacles it tilts and settles into them instead of fighting the geometry,
+and that visible settle is how the player reads its effort. The core is never posed by hand and the rear-up is
+not an animation override: the strike posture is the legs pushing the core up, so one rule holds on a floor, a
+wall and a ceiling.
+
+**It goes where its feet can hold.** Floors, walls, ceilings and the undersides of ledges, and it strikes from
+whichever of them it is standing on. A strike is only legal when its arc can reach her, so it has to be on a
+surface adjacent to her — which also puts it inside her own melee reach. Walls are how it arrives, repositions
+and escapes, not a place she cannot answer it. Walkable surfaces are authored in the level, the same discipline
+as climbing being gated on mantle-point data; nothing raycasts for a surface to walk.
+
+**The telegraph is three layers.** The core light fixes on her, the body rears, the striking limb folds back.
+The eye says it has noticed her, the rear says it has committed, the limb says where the arc comes from — and
+because the armed limbs are spread, only the limb answers the last question. Arrival on a surface she cannot
+follow is announced by the same light and by the sound of its feet, including from overhead.
+
+**Two ways the first encounter ends.** A melee kill, or a console that shuts it down and drops the body. The
+console is the answer for a player who cannot win the exchange — the link's stationary cost in front of a
+machine that can arrive from above is the price of not fighting it.
+
+**A slash is beaten by movement.** Its arc does not track her: the wind-up is the dodge window, and moving
+during it makes the strike miss. An evaded slash is visibly spent — the limb carries on into nothing — so she
+can tell she escaped it. The wind-up duration is the fight's dominant number and starts generous.
+
+**Badly damaged, it leaves the floor and waits.** The flee state is vertical: it climbs onto a wall or the
+ceiling, out of her reach, and returns when she disengages. When it retreats it visibly gives up the room, so
+the retreat reads as a release rather than a stall — which matters, because leaving is a legitimate end to this
+encounter.
+
+Its health, speed envelope, damage, wind-up duration, strike arc and reach, and the console's placement: TBD.
 
 ## 6. Bosses
 
@@ -376,7 +436,7 @@ actions between them and no fewer than eight total.
 | Character | Animated actions |
 |---|---|
 | Enemy 1 (boss) | TBD |
-| Enemy 2 | TBD |
+| Enemy 2 — radial five-leg pursuer (§5.1) | slash, rear-up and wind-up, stagger, collapse on death, shutdown drop. Locomotion is procedural (IK gait on solved feet), not a clip |
 | Enemy 3 | TBD |
 
 ## 13. Audio

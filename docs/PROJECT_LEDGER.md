@@ -1,7 +1,8 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 21:30 (-03) · branch `motor-rewrite`; HEAD is a **docs-only** commit on top of
-`8617afb`, the last commit carrying project content · last session log: `docs/sessions/2026-11-17_ledger-split.md`
+Updated: 2026-11-17 22:16 (-03) · branch `motor-rewrite`; HEAD is a **docs-only** commit on top of
+`8617afb`, the last commit carrying project content · last session log:
+`docs/sessions/2026-11-17_pursuer-decisions.md`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -24,15 +25,29 @@ authored Markdown-first (D36). **No playable tower scene exists yet**: the only 
 non-playable `00_TowerInteriorExperiment` showcase, untracked and deliberately outside Build Settings.
 What runs today is still the movement sandbox and its prototype slice.
 
-Undecided, and hers: the slice's footprint and pocket connections, the landmark's identity and
-placement, the pursuer's identity and behaviour, the wider enemy roster, and the cut/phase split for the
-rest of the brief.
+**The pursuer is designed** (D39–D46, one decisions-only pass): a 1 m radial five-leg machine that rears to
+~1.8 m to strike, three armed limbs spread so there is no safe side, a core light plus rear plus limb-wind-up
+telegraph, a strike legal from any surface it stands on and beaten by moving during its wind-up, a vertical flee
+(wall or ceiling) with a return when she disengages, and a console that can shut it down.
+
+**D44 changed the game's shape in the same pass:** combat is now **a cost, not a reward** — the loop's spine is
+movement and stealth, a fight exists only to remove one immediate threat off a line, and the three boss arenas
+are the game's only mandatory combat. Combat frequency, kill rewards and the old three-rung reward ladder are
+gone from the design; stealth and perception are now load-bearing instead.
+
+Undecided, and hers: the slice's footprint and pocket connections, the landmark's identity and placement, the
+pursuer's tuning numbers, the wider enemy roster, the **stealth/perception model**, what replaces combat as the
+loop's payoff, and the cut/phase split for the rest of the brief. The core loop is being defined forward
+(D44 — "we'll continue defining the core loop forward").
 
 ## Next action
 
-**Begin the first daily phase: design and build the playable entry-slice blockout, then its melee
-pursuer and the integrated encounter** — the *Next* row of `PLAN.md` §6. That row is the plan's next
-step, not a go taken by this pass; starting it is hers to say.
+**Define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
+slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
+loop pays a player with come before the blockout, not after it.
+
+Then the *Next* row of `PLAN.md` §6: design and build the playable entry-slice blockout, then its melee
+pursuer and the integrated encounter. Neither is a go taken by this pass — starting either is hers to say.
 
 Also hers, separately: the **`motor-rewrite` → `main` merge**.
 
@@ -86,15 +101,25 @@ Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-
    (D32/D34 leave it open).
 7. **Landmark identity and placement** — what the visible landmark *is* (D34 fixes only that one exists
    ahead).
-8. **Pursuer identity and behaviour** — silhouette, attack, pursuit (D33 settles the role and count only).
+8. **Pursuer — numbers only** — D39–D46 settle body, posture, telegraph, armed-limb layout, surface rule,
+   both endings, the vertical flee and the dodge rule. Health, speed, damage, wind-up length, arc and reach are
+   tuning, moved in a later human pass once it is playable.
 9. **Cut list and per-phase split** — D37 fixes the target, not the order or what gets cut.
 10. **Level-design assignment rubric** — the class's required blueprint/document format is unchecked;
     D36 defers only the Notion gap.
+11. **Stealth and perception model** — D44 makes stealth the spine of the loop, so how a machine perceives her
+    (sight cone, hearing from stance tiers, memory, alerting others) is now load-bearing and still TBD. The
+    **hacking-link rework** belongs to this pass, and with it the console's window in the pursuer encounter,
+    which Chloe deferred ("we'll rework the hacking links when we get to it").
+12. **The loop's payoff** — combat now pays nothing, so what a player is rewarded *with* (route opened, depth
+    gained, information, access) has no decision yet. Being defined forward with her (D44).
+13. **Boss combat depth** — the three arenas are now the game's only mandatory combat, so they carry melee,
+    ranged and magic at depth. Their identities stay open, but the depth budget has moved onto them (D44).
 
 ## Decisions
 
 One dated line per decision that still moves `Status` or `Next action`. Reasoning, alternatives and her
-verbatim wording: `docs/DECISIONS.md` (D1–D38). The pre-2026-11-12 story decisions (D3–D19) are
+verbatim wording: `docs/DECISIONS.md` (D1–D46). The pre-2026-11-12 story decisions (D3–D19) are
 optional undercurrent after D22 and are recorded in the session logs, not here.
 
 - **2026-11-10** — deadline **2026-12-04**, set by Chloe. Hard.
@@ -117,6 +142,16 @@ optional undercurrent after D22 and are recorded in the session logs, not here.
   design deliverable authored in Markdown, the Notion gap deferred.
 - **2026-11-17** — **D37/D38**: slice first, full brief targeted by the deadline; daily organic progress
   with no fixed hour budget.
+- **2026-11-17** — **D39–D43**: the melee pursuer — 1 m radial five-leg body rearing to ~1.8 m to strike; core
+  light + rear + limb wind-up telegraph; three armed limbs spread with no safe side; strikes from any surface it
+  stands on, legal only when its arc reaches her; ends by melee kill or console shutdown. Decisions only, nothing
+  built.
+- **2026-11-17** — **D44**: **combat is a cost, not a reward.** The loop's spine is movement and stealth; direct
+  combat is a risk that pays nothing but the removal of one immediate threat; the three boss arenas are the only
+  mandatory combat and carry the weapon depth. Replaces D22's equal weighting and `DESIGN.md` §4's three-rung
+  reward order. **D45**: the pursuer's flee is vertical — wall or ceiling, returning when she disengages.
+  **D46**: a slash's wind-up is its dodge window and its arc does not track her. The hacking links — and with
+  them the console's window — are deferred to their own rework.
 
 ## Issues
 

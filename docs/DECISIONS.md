@@ -554,3 +554,194 @@ provenance matters, it goes in this file, and the designer's sheet says only wha
 **Her wording (verbatim).** "can't really specify time budget myself. this project has my highest priority and is my only demand over the remaining days towards the deadline now. it'll be done when it's done, near the deadline with what will be accomplished, focused on the directions that I target to focus on. I'm not good at giving timed estimates, we'll figure it out each step of the plan more organically as we progress work on it daily."
 
 **Reconciled.** D37's full-brief coverage remains the target, not a guarantee. The 103–171-hour estimate is retained as rough effort context only; it is not a user commitment, session quota or daily schedule. Work should progress phase by phase, with Chloe's priorities guiding each next step and the completed scope verified honestly at the deadline.
+
+---
+
+## D39 — The pursuer's body and posture (mode B, decisions-only, 2026-11-17)
+
+**Choice.** One melee pursuer built as a radial five-leg machine — five legs on one core module, three joints
+per leg (one at the core pivot, two further out), a claw or foot at the end, three of the five limbs carrying a
+melee claw. It stands **1 m tall with all five feet level**, and it **rears to about 1.8 m to strike**.
+
+**Her wording (verbatim from the choice form).** "1 m standing, and it rears to ~1.8 m to strike — it's small
+until it commits, and the rear-up is itself the warning. Costs one held pose per attack, but the rise is the
+thing her eye catches."
+
+**Replaces.** Nothing decided before — D33 fixed the role and the count only. Her seed idea's "1m height
+standing with all feet level" is now the *idle* stance rather than the whole encounter's silhouette.
+
+**Reconciled.** The body drives itself: every foot is an IK target on a walkable surface and the core's
+position and orientation are solved from the feet that are down, so the machine tilts and settles into
+obstacles instead of fighting them. **The core is never posed by hand, and the rear-up is not an animation
+override** — it is the legs pushing the core up (front feet planted close, the rear pair extended), so the
+one rule that makes the body legible holds on a floor, a wall and a ceiling alike. Consequence for the build:
+the rear-up must be solved procedurally in surface-local space, not authored as one clip; on a wall it reads as
+the core pulling *away* from the surface while the striking limb reaches back at it.
+
+---
+
+## D40 — How the pursuer reads (mode B, 2026-11-17)
+
+**Choice.** A **core light / eye that fixes on the player before any limb commits**, together with the
+striking limb winding up and the body rearing.
+
+**Her wording (verbatim from the choice form).** "A core light/eye that fixes on her before any limb commits,
+plus the limb winding up. Readable at a glance from any angle, but risks feeling like a UI cue bolted onto a
+body."
+
+**Replaces.** The spec's "loosely defined front face, but not immediately identifiable" as the only reading cue.
+The machine does have a face — a single light — but the face is not a side of the body.
+
+**Reconciled.** Three layers, in the order the player learns them: **the eye says it has noticed her, the rear
+says it has committed, and the limb that folds back says where the arc comes from.** Because the armed limbs
+are spread (D41), the eye cannot answer the last question — only the limb can. Two consequences the build
+inherits: the winding limb needs a cue that works in peripheral vision, since on a radial body a coil can
+happen behind her (a limb-side light change and an audible arc); and the overhead case (D42) needs its own cue
+or the first death from the ceiling will read as unfair, against pillar 4. Audio content is still TBD in
+`DESIGN.md` §13, so the *sound* half of this is a build requirement, not yet a decision.
+
+---
+
+## D41 — The three armed limbs are spread evenly (mode B, 2026-11-17)
+
+**Choice.** Distribute the three armed limbs around the body rather than clustering them into a front arc.
+
+**Her wording (verbatim from the choice form).** "Spread evenly around the body — there is no safe side, so
+flanking is a real risk and she has to read which limb is winding up rather than assume a back."
+
+**Replaces.** The option of an implied front the player could learn and flank.
+
+**Reconciled.** **There is no safe side**, which makes the pursuer's answer to positioning be timing rather
+than geometry: the player survives an exchange by reading the wind-up, not by standing somewhere safe. It also
+keeps "no identifiable front" honest — the machine has a face (D40) but no protected back. The counter-pressure
+lands on D43: with no safe side, the console is the only answer that does not require winning the exchange.
+
+---
+
+## D42 — It strikes from whatever surface it is standing on (mode B, 2026-11-17)
+
+**Choice.** The pursuer can strike from any surface it stands on — floor, wall or ceiling — not only with its
+feet on the player's floor.
+
+**Her wording (verbatim from the choice form).** "It can strike from any surface it's standing on — including
+arriving on a wall beside her and slashing down. Much stronger pressure and it makes the wall path matter in
+combat, but she has no answer to it until the ranged/magic weapons and wall-run exist."
+
+**Replaces.** The narrower rule that walls and ceilings would be travel only.
+
+**Reconciled.** The threat volume is surface-relative, so its vertical reach is the design's main pressure.
+Two build rules follow from the risk she accepted:
+
+1. **A strike is only legal when its arc can reach her** — so a wall or ceiling strike happens only from a
+   surface *adjacent* to her, which also puts the machine inside her own melee reach. That is what keeps her
+   answer to a wall attack existing without adding the ranged weapon or wall run first. It bounds the
+   advantage to arrival direction, not to untouchable attack positions.
+2. **Arrival must be announced** on every surface, ceiling included (D40), because she cannot follow it there:
+   `ClimbState` only exists at authored mantle points and there is no wall-run state among the eight built
+   states. Unannounced arrival is the failure mode that makes this decision feel unfair rather than strong.
+
+Walkability is authored, not discovered: the blockout declares the surfaces the machine may walk (the same
+discipline as climbing being gated on mantle-point data), and nothing raycasts for a surface to climb.
+
+---
+
+## D43 — Two ways the first encounter ends (mode B, 2026-11-17)
+
+**Choice.** The encounter ends by **melee kill**, or by a **console that shuts the pursuer down**. So the
+slice's first fight teaches the first weapon *and* the brain link.
+
+**Her wording (verbatim from the choice form).** "Melee kill, but a console in the encounter can also shut it
+down — so the same fight teaches both the weapon and the link, at the cost of one more console and wiring."
+
+**Replaces.** D33's initial encounter being a weapon-teaching target only; the link's first lesson is no longer
+parked on doors and sentries alone.
+
+**Reconciled.** The console is the answer for a player who cannot win the exchange — which matters more than
+usual here, because D41 leaves her no safe side to retreat to. That collides with `DESIGN.md` §3.6: the link
+costs about 1.6 s standing still, in front of a machine that can arrive from above (D42). So the console
+cannot be reachable at all times or the link is never survivable, and cannot be unreachable or the alternative
+answer does not exist.
+
+**Deferred, not open (same session).** *What makes the link window survivable* was put to her as the blocking
+question and she deferred it: "we'll rework the hacking links when we get to it." So the console's placement in
+the encounter is unset for now and the melee kill is the only end the blockout can route. **D44 then changes
+this entry's weight:** with combat made a cost, the console stops being a fallback and becomes the answer the
+game prefers.
+
+---
+
+## D44 — Combat is a cost, not a ladder; the loop is movement and stealth (mode B, 2026-11-17)
+
+**Choice.** **Severely limit combat.** The core loop is built around **movement and stealth**. Direct combat is
+one of the loop's **risks and never one of its rewards**, and its only function is **eliminating one immediate
+threat** that stands between her and a line through the room.
+
+**Her wording (verbatim from the choice form, answering the link-window question).** "we'll rework the hacking
+links when we get to it. actually a much more pressing decision which is currently just assumed is a combat
+system- i'd actually severely limit combat and have this game focused more on movement and stealth mechanics
+core loops. and direct combat being one of risk and non rewarding besides eliminating one immediate threat.
+we'll continue defining the core loop forward"
+
+**Replaces.** The balanced weighting D22 carried ("fun movement, hacking and combat mechanics") and
+`DESIGN.md` §4's three-rung ladder, where combat was the third and cheapest rung of a reward order. Combat is no
+longer a rung at all; it is a price. Also replaces the assumption behind the whole first encounter's framing:
+the pursuer is not a fight to be won well, it is an obstacle to be solved or paid for.
+
+**What the brief still requires** (checked against `docs/ASSIGNMENT.md` before recording, since "limit combat"
+could strand a graded row): first-person camera with **melee, ranged and magic**; **ranged and melee enemies with
+a five-state FSM**; **three boss fights in arenas**. None of those requires combat to be frequent, rewarded or
+the game's spine. So the pivot is compatible — but it moves load:
+
+1. **The three boss arenas become the game's only mandatory combat**, and carry the combat budget: melee, ranged
+   and magic are exercised there, at depth, because nowhere else forces a fight. Requirement 6 gets heavier;
+   rows 1–3 and the traversal rows get lighter.
+2. **Stealth stops being "a modifier, not a state"** (`DESIGN.md` §3.3) and becomes the spine of the loop. That
+   makes a real perception model load-bearing, and it is currently TBD in §5 — it is the next decision surface.
+3. **Row 17 ("+5 mechanics of her choice") gets its first content**: stealth mechanics are the natural candidates
+   now, where before they were unassigned.
+4. **Nothing pays out for a kill.** No drops, no score, no progression from combat; the reward for removing a
+   threat is the path it was blocking. Kill-based incentives are out of the design.
+5. **An enemy in a traversal district is an obstacle, not a fight.** The player's preferred answer is to route
+   around it, slip past it, or turn it off; fighting it is what she does when the room has already failed her.
+
+**Reconciled.** `DESIGN.md` §1, §3.4, §4 and §5 carry this; `PLAN.md` §4 rows 10 and 17 now name it. **Left open,
+and hers:** the perception/stealth model, what replaces combat as the loop's payoff, how the three bosses carry
+the combat depth, and — as she said — the core loop continues to be defined going forward.
+
+---
+
+## D45 — The pursuer's flee is vertical (mode B, 2026-11-17)
+
+**Choice.** When badly damaged, the pursuer **climbs out of her reach** — onto a wall or the ceiling — and waits,
+returning when she disengages. The surface rule *is* its flee behaviour.
+
+**Her wording (verbatim from the choice form).** "It goes where she can't: badly damaged, it climbs onto a wall
+or the ceiling and waits, then returns when she disengages. The surface rule becomes the flee behaviour and it's
+instantly readable. Costs a way to force it down — the encounter must give her one, or it stalls."
+
+**Replaces.** Nothing prior; this fills in two of the five FSM states for this body, which D33 left open.
+
+**Reconciled, and the cost she named is already paid by D44.** "The encounter stalls" stops being a defect the
+moment combat is non-rewarding: a player who cannot finish the fight is *meant* to leave, and the machine waiting
+overhead is the game telling her the room is still hers to route through. The forcing answer, if she wants the
+kill, is the console (D43) or waiting it out. So the blockout needs no special "bring it down" verb — but the
+machine must visibly *give up* the room when it retreats, or the retreat reads as a stall rather than a release.
+
+---
+
+## D46 — The wind-up is the dodge window (mode B, 2026-11-17)
+
+**Choice.** A slash **misses her if she moves during its wind-up**. The fight is solved by timing and reading,
+not by standing in the right place.
+
+**Her wording (verbatim from the choice form).** "The wind-up is the dodge window: dash or move during it and
+the arc misses, so the fight is timing. Keeps 'movement is the argument' true in combat. Costs a wind-up she
+must learn, so it has to start generous."
+
+**Replaces.** The alternative arcs: locked-to-position (any movement beats it) and tracking (no dodge at all).
+
+**Reconciled.** This is pillar 1 applied inside combat: the answer to the machine is a movement read, which is
+exactly what D44 wants a fight to cost her. Two build consequences: the arc does **not** track her, so an evaded
+slash must be visibly spent (the limb continues into nothing) — otherwise she cannot tell she escaped; and the
+**wind-up duration is the fight's dominant number**, so it is the first entry on the tuning surface and starts
+generous, per her own cost line.
