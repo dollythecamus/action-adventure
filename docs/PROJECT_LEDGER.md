@@ -1,7 +1,7 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 21:30 (-03) · branch `motor-rewrite` at `8617afb` · last session log:
-`docs/sessions/2026-11-17_ledger-split.md`
+Updated: 2026-11-17 21:30 (-03) · branch `motor-rewrite`; HEAD is a **docs-only** commit on top of
+`8617afb`, the last commit carrying project content · last session log: `docs/sessions/2026-11-17_ledger-split.md`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -221,7 +221,7 @@ design decision, not a mechanical one.
   `Materials/TowerExperiment/*` (four materials), `Assets/Screenshots/*` (eleven captures). Not in Build
   Settings and not played by a human.
 - **This session's work:** the ledger split — `docs/PROJECT_LEDGER.md` and the ten files in
-  `docs/sessions/` — committed as the docs commit on top of the two above.
+  `docs/sessions/` — committed as one docs commit on top of `8204cdc`.
 
 ## Nothing shared
 
