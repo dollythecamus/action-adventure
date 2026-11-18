@@ -68,11 +68,12 @@ needs her decision is reached.
 
 ## Key dates
 
+Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-B slot, the abandoned
+"mid December" reading) are in `docs/sessions/2026-11-06_project-setup-and-working-rules.md`.
+
 | Date | Weekday | What | Who set it |
 |---|---|---|---|
-| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop. Slot passed without the session running; superseded 2026-11-13 | hers, 2026-11-07 |
-| 2026-12-04 | Friday | **Project deadline** | Chloe, 2026-11-10 |
-| ~2026-12-15 | Tuesday | **Superseded deadline assumption** — prior "mid December" interpretation | agent, 2026-11-07; superseded 2026-11-10 by Dec 4 |
+| 2026-12-04 | Friday | **Project deadline** — hard | Chloe, 2026-11-10 |
 
 ## Open questions (hers)
 
@@ -126,7 +127,7 @@ and a false alarm stays as `declined` so a later session can tell "we looked and
 
 | Date | Issue (their words) | Severity | Status |
 |---|---|---|---|
-| 2026-11-13 | "climbing doesn't let the player actually go over and on top of the wall" | blocks-use | accepted — mantle onto the ledge, built this session |
+| 2026-11-13 | "climbing doesn't let the player actually go over and on top of the wall" | blocks-use | accepted — mantle onto the ledge, built 2026-11-13 |
 | 2026-11-13 | "flying is not meant to be a freefly without limits. we can have a quick dash flight that goes in any direction so the player can propell themselves up" | friction | accepted — free-fly toggle removed, replaced by a bounded directional dash |
 | 2026-11-13 | "climbing mantle is inconsistent and feels weird" | friction | **accepted 2026-11-17** — closed by her movement verdict, not scheduled · rewritten as a committed mantle on an authored exit; **probe: 4/4 landings on the authored exit in 0.50 s**; feel still hers to judge |
 | 2026-11-13 | "the rate going up is too slow, and the mantle is quick in comparison" | friction | **accepted 2026-11-17** — closed by her movement verdict, not scheduled · **probe: climb 4.20 m/s, mantle 0.50 s** (her numbers); feel still hers to judge |
@@ -205,7 +206,7 @@ design decision, not a mechanical one.
 
 ## Uncommitted at last checkpoint
 
-`git status --porcelain -uall` at 2026-11-17 21:15 → **53 paths**. Grouped by who owns them:
+`git status --porcelain -uall` after this session's commits → **41 paths**. Grouped by who owns them:
 
 - **Hers, untouched:** the five `ProjectSettings/*` edits
   (`Packages/com.unity.probuilder/Settings.json`, `ProjectSettings.asset`, `QualitySettings.asset`,
@@ -214,13 +215,13 @@ design decision, not a mechanical one.
   `docs/sessions/2026-11-17_scope-first-slice-and-tower.md`. `ProjectSettings.asset` carries
   `runInBackground: 1`, set through a probe by an earlier session so the play loop would tick while the
   editor was unfocused — harmless for a prototype and revertible in one line.
-- **Hers, committed this session:** `Assets/_Project/Data/MovementProfile.asset` — two eye heights she
+- **Hers, committed separately:** `Assets/_Project/Data/MovementProfile.asset` — two eye heights she
   tuned in the editor at 21:06 (`eyeCrouch` 1.15 → 1.10, `slideEyeHeight` 0.85 → 0.75). Committed on its
   own as `8204cdc`, naming the numbers, per D30's standing rule that her `.asset` edits are hers.
 - **The tower showcase, built by the offloaded session, untracked:** `00_TowerInteriorExperiment.unity`,
   `Materials/TowerExperiment/*` (four materials), `Assets/Screenshots/*` (eleven captures). Not in Build
   Settings and not played by a human.
-- **This session's work:** the ledger split — `docs/PROJECT_LEDGER.md` and the ten files in
+- **This session's work:** the ledger split — `docs/PROJECT_LEDGER.md` and the eleven files in
   `docs/sessions/` — committed as one docs commit on top of `8204cdc`.
 
 ## Nothing shared

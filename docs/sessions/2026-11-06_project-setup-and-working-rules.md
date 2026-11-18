@@ -69,3 +69,12 @@
   five free mechanics and the art/animation approach deferred to a **mode B session 2026-11-08 10:00**; builds
   **Linux + Windows**; code **written fresh** (no reuse from `hero-shooter`); art imported rather than authored,
   but must not look like programmer art. Applied as `docs/PLAN.md` revision 2.
+
+## Key dates as recorded at the time
+
+| Date | Weekday | What | Who set it |
+|---|---|---|---|
+| 2026-11-08 10:00 | Sunday | **Mode B #1** — theme, art family, 5 mechanics, core loop. Slot passed without the session running; superseded 2026-11-13 | hers, 2026-11-07 |
+| ~2026-12-15 | Tuesday | **Superseded deadline assumption** — prior "mid December" interpretation | agent, 2026-11-07; superseded 2026-11-10 by Dec 4 |
+
+Moved out of the ledger's key-dates table on 2026-11-17: it keeps only dates that still gate work.
