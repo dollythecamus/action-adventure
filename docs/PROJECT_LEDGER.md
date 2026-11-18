@@ -1,8 +1,9 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-18 10:57 (-03) · branch `motor-rewrite`; HEAD is a **docs-only** commit on top of
-`8617afb`, the last commit carrying project content · last session log:
-`docs/sessions/2026-11-17_pursuer-build.md`
+Updated: 2026-11-18 18:50 (-03) · branch `motor-rewrite`; HEAD is a **docs commit** (this file + the movement
+session log) on top of `9403bb4` (her pursuer-gait data), `426500e` (the movement-defect pass, D48) and `dd76712`
+(the tower-kit workbench, another workstream) · last session logs:
+`docs/sessions/2026-11-18_movement-bugs-bob.md` and `docs/sessions/2026-11-18_tower-kit.md`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -51,9 +52,17 @@ pursuer's tuning numbers, the wider enemy roster, the **stealth/perception model
 loop's payoff, and the cut/phase split for the rest of the brief. The core loop is being defined forward
 (D44 — "we'll continue defining the core loop forward").
 
+**Three movement defects she found on 2026-11-18 are fixed and gated** (D48): a no-input dash now stops on the
+ground instead of coasting, a mantle grab is refused from the ledge above the wall it belongs to, the mantle camera
+never turns more than 90°, and the walk bob's rate is a setting (1.6 Hz default) instead of a speed derivation that
+ran at 6.5 Hz. Reproduced first, then measured: `docs/tasks/2026-11-18_movement-probe.md`, **15 checks, 15 pass**.
+Her replay is the closing evidence.
+
 ## Next action
 
-**Define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
+**Level creation · 2026-11-18 · Mode B (human pass).** Chloe is dissatisfied with the earlier tower scene and asks for better level-building tools: create reusable modular pieces to assemble the tower layer by layer. D47 (tower kit) settles the first authoring loop: one terrace band at a time, in a separate one-pocket workbench. The 180 m showcase is too short as a scale reference; wider upper bands need more pockets and connections, not just wider spacing. Overall dimensions and playable functions are still open. The workshop scene and four starter prefabs now exist; a Unity editor probe read 5/5 prefab links and 5 → 6 → 5 pieces on placement and Undo. Tower kit and decision docs committed in `dd76712`. The rerun of the editor guard probe accepted unit-scale bands, rejected scaled bands and parents, and disarmed placement with no band. Next: try the actual Scene view controls. Independent review complete; placement now respects other Scene view controls, disarms on invalid band, and requires unit band/parent scale. Review was dispatched from session `local-dee7a3d121f5d07a0ac71028f6889f5bcd0f2427104c68650e2500a4f7f64489` (dispatch `deleg_2a139f78`). Checkpoint `tuning/2026-11-18-tower-kit` → `14ee773900eb07036378e8d80aedd329ccc332dd`; the untracked showcase and existing tuning work are outside the checkpoint and untouched. See `docs/sessions/2026-11-18_tower-kit.md` for the handoff.
+
+**Separate gameplay workstream: define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
 slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
 loop pays a player with come before the blockout, not after it.
 
@@ -62,6 +71,10 @@ and place this pursuer in its initial encounter (console shutdown wiring, `Pursu
 exists and is unused). Neither is a go taken by this pass — starting either is hers to say.
 
 Also hers, separately: the **`motor-rewrite` → `main` merge**.
+
+**Her movement replay** (2026-11-18) is the closing evidence for the three defects fixed under D48; the gate and
+its numbers are `docs/tasks/2026-11-18_movement-probe.md`. No new movement round is scheduled — only her verdict
+on the fixes, and `bobFrequency` (1.6) is one asset edit if it is not the rate she wants.
 
 **Stopping point:** the slice blockout opens and runs with its route shape, or the first thing that
 needs her decision is reached.
@@ -170,6 +183,7 @@ optional undercurrent after D22 and are recorded in the session logs, not here.
 
 - 2026-11-18 — **every pursuer number moved into `PursuerProfile.asset`**, and a debug rig (F1 overlay, T command mode with click-a-face travel) was added, on her ask; the walking-crawl bug (reach limit applied to locomotion) was fixed the same pass.
 - 2026-11-18 — **the pursuer is built** (offload, her scope answer): body + brain + an authored-surface test arena in `01_PursuerArena`; block-body primitives; procedural animation; console wiring and slice placement left to the encounter phase.
+- 2026-11-18 — **D48**: three movement defects fixed as defects — a no-input sprint brakes at `groundAcceleration`, a mantle grab is legal only from in front of the authored face, the mantle camera never turns past 90°, and the walk bob's rate is `FeedbackProfile.bobFrequency` (1.6 Hz default). Probe 15/15 after reproducing all three; her replay is the closing evidence.
 
 ## Issues
 
@@ -206,6 +220,9 @@ and a false alarm stays as `declined` so a later session can tell "we looked and
 | 2026-11-17 | "while airborne with speed holding cntrl, will go into sliding right after the player landed- not just count sliding when the player is on the ground" | friction | **fixed 2026-11-17 — built (T8)**: the air latch is set while `CtrlHeld` above `slideMinSpeed` and consumed by the landing. Probe: latch 0.10 while airborne at 6.00 m/s → landing (`Ctrl` still held, no fresh edge) enters **`Slide` at 6.00 m/s**; the same landing without the latch stays `Locomotion`. Her replay is the closing evidence |
 | 2026-11-17 | "the .asset files for data rates… the labels were written over after i edited them, with text like 'her request - 2026-11-17' that was not asked for, can be removed. these labels and data sheets should remain organized and clarified for when i need to edit them" | friction | **fixed 2026-11-17** — every dated provenance removed from both profile scripts' headers and tooltips, fields regrouped by system with units and effects, both assets re-saved in that order. Rule recorded as **D30**: the tuning surface names what a number does, never who chose it or when |
 | 2026-11-17 | "mantle and climbing distance: ok fine but still feels slightly dissatisfying but we can move on" | polish | **accepted 2026-11-17** — not fixed by her instruction; the standoff (0.38) and mantle pitch budget (10°) are the two knobs if it comes back |
+| 2026-11-18 | "if i dash and not have any other input direction, the player in sprint tier keeps sliding for a long distance across the surface like there's very little friction. weird because when not pressing any buttons on the ground the player really expects to not move at all" | friction | **fixed 2026-11-18 — built (D48)**: a sprint with no direction held brakes at `groundAcceleration` (24 m/s²) instead of coasting on `groundDrag`. Probe: post-burst coast **6.93 m / 1.25 s → 1.37 m / 0.35 s**. Evidence `docs/tasks/2026-11-18_movement-probe.md`; her replay is the closing evidence |
+| 2026-11-18 | "wall climbing bug: when i'm up on the wall and on the edge where the mantle lands, if i press space to jump- it's like the mantle and climbing position locks go in effect again, even that it seems i'm not looking at the wall at all- i'm above the wall- then the camera locks and spins the camera 180 degrees backwards or back to that mantle position" | friction | **fixed 2026-11-18 — built (D48)**: `MantlePoint.Covers` now requires her feet to be on the outward side of the authored face, and the mantle camera never turns yaw more than 90°. Probe: Space on the landing was `Climb` + `Mantle` with a **180.0°** turn → now `Air`, **0.0°**, and a grab from the approach step still starts the climb; guard mutated out goes red. Evidence `docs/tasks/2026-11-18_movement-probe.md` |
+| 2026-11-18 | "walk bobbing: … no matter what i tune in the settings, the actual frequency of bobs doesn't change. changing the smoothing and exponent seem affect the amplitude but not the frequency. the problem of weird looking bobs is high frequency, frequency of this subtle movement feedback needs to be lower" | polish | **fixed 2026-11-18 — built (D48)**: `FeedbackProfile.bobFrequency` (cycles/s, default 1.6) now drives the pose phase; it was `speed × 1.6` turns/m. Probe: camera **6.47 Hz → 1.47 Hz**, and **3.24 Hz** when the setting is doubled at runtime. Her rate is one asset edit; evidence `docs/tasks/2026-11-18_movement-probe.md` |
 
 ## Taste debt
 
@@ -230,6 +247,7 @@ by clearing this list.
 | 2026-11-18 | **Pursuer look (offload)** | Block-body primitives, one emissive core sphere plus a point light, rig built at runtime — nothing visible in the editor until play mode | **APPROVED 2026-11-18** — "it looks cute ! i think they're adorable (not a problem about if they should look like a proper scary enemy, just my taste, it's fine)". Not scheduled; a creature look is not wanted now |
 | 2026-11-18 | **Pursuer animation (her answer this session)** | Procedural only — gait, rear-up, strike, stagger, collapse all solved in code | Animation pass: DESIGN §12 expects `.anim` clips for the discrete actions. She is tuning the procedural numbers herself in the profile asset now |
 | 2026-11-18 | **Pursuer audio** | None; arrival is a core-light pulse only | Her audio direction (DESIGN §13 is TBD); "the sound of its feet" has no asset behind it |
+| 2026-11-18 | **Bob frequency fix (D48)** | `bobFrequency` **1.6 cycles/s** | Her rate: one asset edit (`FeedbackProfile.bobFrequency`). 1.6 was chosen as the lowest rate that still reads as a step cycle at walk; anything faster reintroduces what she called "high frequency" |
 
 ## Needs her eyes — design / satisfaction review
 
@@ -243,9 +261,14 @@ by clearing this list.
 
 ## Evidence
 
-Current only, from the last measured pass (2026-11-17; numbers and commands in
-`docs/sessions/2026-11-17_movement-feel-pass-and-transition-grace.md`). Older measurements are in the
-session logs.
+Current only, from the last measured passes; numbers and commands in the session logs and task docs.
+
+- **Movement gate (2026-11-18, in the open editor on `99_MovementSandbox`):** **15 checks, 15 pass** —
+  `docs/tasks/2026-11-18_movement-probe.json` (raw) and `docs/tasks/2026-11-18_movement-probe.md` (commands, table).
+  Pre-fix run **8 failed / 5 passed**: no-input coast 6.93 m / 1.25 s, `Climb` + `Mantle` and a 180.0° turn at the
+  mantle landing, bob 6.47 Hz with no frequency field. After: coast 1.37 m / 0.35 s, `Air` and 0.0°, bob 1.47 Hz at
+  the shipped 1.6 and 3.24 Hz when the setting is doubled at runtime. Mutating the mantle-yaw guard out made exactly
+  that one check fail (180° → 360°), then was restored.
 
 - **Pursuer gate (2026-11-18 10:55, inside the open editor via MCP):** **24 checks, 24 passed, 0 failed** —
   `Logs/pursuer-probe.json`. The same probe ran 22/22 in a headless player build three times before the tuning
@@ -279,6 +302,7 @@ session logs.
 | `docs/tasks/*.md` | the probes behind one change: commands and their numbers | evidence for the session that wrote it |
 | `docs/features/pursuer.md` | the radial five-leg body as built: files, the rules it holds, starting values, what this pass does not do | state of that system as built |
 | `docs/tasks/2026-11-17_pursuer-build.md` | the headless gate's command pair, the 22 checks, and the seven bugs the gate caught | evidence for the 2026-11-18 offload |
+| `docs/tasks/2026-11-18_movement-probe.md` + `.json` | the movement gate: how to run it, the 15 checks, the before/after numbers and the mutation | evidence for the 2026-11-18 defect pass (D48) |
 
 **Design-vs-build gap found 2026-11-13:** DESIGN.md §3.6 says the player is "stationary and vulnerable"
 while linking. `HackConsole` does not enforce that — the player can walk away mid-hack and the progress
@@ -287,32 +311,29 @@ design decision, not a mechanical one.
 
 ## Uncommitted at last checkpoint
 
-`git status --porcelain -uall` before this session's commits → **90 paths**. Grouped by who owns them:
+`git status --porcelain -uall` at the 2026-11-18 close, before the docs commit → **47 paths**, none of them mine.
 
-- **Mine, this session (the pursuer build):** 10 new runtime files + `.meta` in
-  `Assets/_Project/Scripts/Enemies/` (`IDamageable`, `WalkableSurface`, `WalkableSurfaceSet`, `PursuerLeg`,
-  `PursuerBody`, `EnemyBrain`, `MeleeSlashAttack`, `PursuerBrain`, `PursuerProbe`, plus the existing
-  `SentryDrone` modified to implement `IDamageable`); `Assets/Editor/PursuerArenaBuilder.cs`; the scene
-  `Assets/_Project/Scenes/01_PursuerArena.unity`; six arena materials in
-  `Assets/_Project/Art/Materials/PursuerArena/`; `.gitignore` (`/Builds/`); `ProjectSettings/EditorBuildSettings.asset`
-  (the scene added to Build Settings); the two probe seams in `PlayerCameraRig.cs` and `PlayerMotor.cs`, and the
-  `IDamageable` switch in `PlayerCombat.cs`; this ledger and the three new docs.
+- **Hers, committed 2026-11-18 as its own commit (`9403bb4`):** `Assets/_Project/Data/PursuerProfile.asset` —
+  gait `stepStride` 0.42 → **0.24**, `stepDuration` 0.18 → **0.10**, `stepLift` 0.11 → **0.25**, `stepCooldown`
+  0.04 → **0.07**, `turnRate` 7 → **12**. Her own tuning, untouched by any fix.
 - **Hers, untouched:** the five `ProjectSettings/*` edits (`Packages/com.unity.probuilder/Settings.json`,
   `ProjectSettings.asset`, `QualitySettings.asset`, `TimeManager.asset`, `URPProjectSettings.asset`) and the
-  untracked `notes.md`. Unity also rewrote `Assets/Settings/*` (three URP assets),
-  `ProjectSettings/GraphicsSettings.asset` and `ProjectSettings/UnityConnectSettings.asset` on import during
-  this session's headless runs — not edits of mine, left alone.
+  untracked `notes.md`.
+- **Unity rewrites on import, not edits of anyone's:** `Assets/Settings/*` (three URP assets),
+  `ProjectSettings/GraphicsSettings.asset`, `ProjectSettings/UnityConnectSettings.asset`.
 - **The tower showcase, built by an earlier offloaded session, untracked:** `00_TowerInteriorExperiment.unity`,
-  `Assets/_Project/Materials/TowerExperiment/*` (four materials), `Assets/Screenshots/*` (eleven captures).
-  Not in Build Settings and not played by a human.
-- **Stray folders:** `Assets/Resources.meta` (an empty folder Unity created on import) — untracked, not mine.
+  `Assets/_Project/Materials/TowerExperiment/*` (five materials), `Assets/Screenshots/*` (eleven captures), plus
+  the folder `.meta` files Unity created (`Assets/Resources.meta`, `Materials.meta`). Not in Build Settings.
+
+**A second workstream committed into this tree during the session** (`dd76712`, tower kit + D47, its DESIGN §8 and
+PLAN status edits) and left its tower-kit statement in `Next action` uncommitted. This ledger's docs commit adopts
+that paragraph as current state, attributed to `docs/sessions/2026-11-18_tower-kit.md`; nothing of it was rewritten.
 
 ## Nothing shared
 
-Single-author repo (Chloe); the ledger stays tracked in `docs/` beside its session logs. A second writer
-has been active in this tree before, so a future session should re-read `git log` before treating this
-file's prose as the newest statement in the repo — the commits are the newest statement, and a docs-only
-commit at HEAD says nothing about the project's content.
+Single-author repo (Chloe); the ledger stays tracked in `docs/` beside its session logs. A second writer has been
+active in this tree repeatedly, so a future session should re-read `git log` before treating this file's prose as
+the newest statement in the repo — the commits are the newest statement.
 
 ## Design document open decisions (hers to edit)
 
@@ -322,12 +343,18 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
 
 ## Handoff (last session)
 
-- **Changed:** the melee pursuer from DESIGN §5.1 exists as code, a scene and a gate. Nine new runtime files and
-  one editor builder; `PlayerCombat` now targets `IDamageable`; two probe seams added to the player scripts.
-  Arena scene `01_PursuerArena.unity` in Build Settings; probe player in `Builds/` (gitignored).
-- **Verified:** headless player run, 22 checks, 22 passed, exit 0 — reproduced on three consecutive builds.
-  Numbers: `docs/tasks/2026-11-17_pursuer-build.md`; how the body works: `docs/features/pursuer.md`.
-- **Not verified:** how any of it **looks** (no frame was rendered — `-nographics`), and how it **feels** (no human
-  has fought it). The console ending is unwired by scope. `.anim` clips and audio do not exist.
-- **Next:** the entry-slice blockout and the pursuer's live encounter (console wiring included), or her tuning
-  pass on the numbers — whichever she calls first.
+- **Changed:** three movement defects fixed and gated (D48). `LocomotionState` brakes a no-input sprint at
+  `groundAcceleration` and drives `BodyPose.BobPhase` from a new `FeedbackProfile.bobFrequency` (1.6 Hz);
+  `MantlePoint.Covers` requires the player to stand in front of the authored face; `PlayerCameraRig` caps the
+  mantle script's yaw turn at 90°. Commits: `426500e` (code + feature doc + task doc + D48 + DESIGN §15), and her
+  own gait tuning in `9403bb4`. The movement gate is `MovementProbe` + the editor menu
+  **Action Adventure → Run Movement Probe (Play Mode)**.
+- **Verified:** in the open editor on `99_MovementSandbox`, **15 checks, 15 pass** (pre-fix 8 failed / 5 passed).
+  Coast 6.93 m → 1.37 m, stop 1.25 s → 0.35 s; landing Space `Climb`+`Mantle`+180.0° → `Air`+0.0°; bob 6.47 Hz →
+  1.47 Hz and 3.24 Hz at a doubled setting; the mantle-yaw guard mutated out goes red and was restored.
+  `docs/tasks/2026-11-18_movement-probe.md`, raw JSON beside it.
+- **Not verified:** how any of it **feels** — nobody has replayed the three situations; `groundDrag` on a held
+  sprint and the 1.6 Hz bob rate are deliberately unchanged/unchosen by her and are one asset edit each; the gate
+  ran in the editor, not a player build.
+- **Next:** her replay of the three situations (dash with no input; Space on the mantle landing; walking bob) is
+  the closing evidence. Separately, the tower-kit workstream's next step is its own (see `Next action`).
