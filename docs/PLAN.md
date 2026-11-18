@@ -2,7 +2,7 @@
 
 Revision 21 · 2026-11-17 · D22 remains the current game frame. The movement sprint is complete and accepted. D31–D37 set the slice-first order and full-brief target. D38 replaces a fixed hour budget with daily, organic phase-by-phase progress through **2026-12-04**; actual completion will be assessed near the deadline. The **103–171 hour** full-effort estimate remains planning context, not a daily quota or a promise of full coverage.
 
-Status: **Movement sprint complete and accepted 2026-11-17.** Next: progress one phase at a time, starting with the playable lower-tower entry / first-terrace slice and its needed melee pursuer. The slice rises through dense terrace pockets toward a landmark visible ahead and also serves as the level-design assignment. Keep the full-height non-playable tower experiment separate. Author the blueprint and design deliverable in Markdown; resolve the Notion gap when those artifacts are due. Advance daily according to Chloe's priorities, verify each phase, and reassess scope near 2026-12-04; no fixed hours-per-day or guarantee of full-brief completion.
+Status: **Movement sprint complete and accepted 2026-11-17.** Next for level creation: prove a modular terrace-band authoring loop in a separate one-pocket kit workbench (D47), then use the kit for the playable lower-tower entry / first-terrace slice and integrate the existing melee pursuer. The slice rises through dense terrace pockets toward a landmark visible ahead and also serves as the level-design assignment. Keep the full-height non-playable tower experiment separate. Author the blueprint and design deliverable in Markdown; resolve the Notion gap when those artifacts are due. Advance daily according to Chloe's priorities, verify each phase, and reassess scope near 2026-12-04; no fixed hours-per-day or guarantee of full-brief completion.
 
 ## 0. Facts this plan is built on (verified 2026-11-07)
 
@@ -164,7 +164,8 @@ The level-design document and blueprint (cross-class requirement 19) are include
 | Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
 | Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
 | **Done 2026-11-17** | The movement sprint: motor rewrite (S1–S7), five feel rounds (T1–T8), her verdict "i'm satisfied with the movement like this for now". Accepted; the branch is not yet merged to `main` |
-| **Next** | Begin the first daily phase: design and build the playable entry slice, then its melee pursuer and integrated encounter; record the gate and choose the following phase based on progress and Chloe's priorities. |
+| **Next for level creation** | Prove placement, rearrangement, Undo and independent band inspection with a one-pocket workbench (D47). Verify that saved parts stay reusable. It is not a playable level. |
+| **Then** | Design and block out the playable entry slice for the movement-and-stealth loop; integrate the existing melee pursuer. Actual level functions and playable routes belong here, not in the workbench. |
 
 
 ## 7. Cut list — superseded pending re-baseline

@@ -341,14 +341,17 @@ and which puzzles require which traversal verb: TBD.
 
 ## 8. World structure
 
-The tower is a vast interior whose radius grows toward the top. Its open central volume is a major
+The tower should look and feel like a colossal megastructure, with a radius that grows toward the top.
+The 180 m showcase is too short as a scale reference; the eventual height is TBD. Its open central volume is a major
 orientation space: from within, the player can look up and down and see across to the opposite inner
 walls. Large, distinct landmark structures are visible from all sides across the open interior. The
 objective is at the top of the tower; what it is: TBD.
 
 The player ascends through dense, varied terrace districts built along the inner walls. These are not
 continuous curved walkways, nor a sparse chain of destinations joined by an obvious route. Each
-district contains a dense arrangement of spaces and connections; the route onward is discovered among
+district contains a dense arrangement of spaces and connections. Wider upper bands need more pockets
+and connections to keep that density: do not stretch the lower band’s piece count over a larger wall.
+The route onward is discovered among
 them. Openings and rooms that lead into the walls provide secondary paths. The terraces vary in their
 spatial character and layout. At major landmark points, some terraces and routes reach outward from
 the wall into the central volume, making those structures memorable destinations and cross-tower

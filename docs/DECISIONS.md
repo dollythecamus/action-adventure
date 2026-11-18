@@ -745,3 +745,19 @@ exactly what D44 wants a fight to cost her. Two build consequences: the arc does
 slash must be visibly spent (the limb continues into nothing) — otherwise she cannot tell she escaped; and the
 **wind-up duration is the fight's dominant number**, so it is the first entry on the tuning surface and starts
 generous, per her own cost line.
+
+---
+
+## D47 — Tower kit: one terrace band at a time (mode B, 2026-11-18)
+
+**Choice form, selected options (verbatim, rationale included).**
+- “A terrace band at a time, each with its own pockets and routes — easy to isolate, but routes between bands need explicit connections”
+- “A separate kit workbench with one terrace pocket — fast to rearrange, no commitment to a playable layout”
+
+**Chloe’s critique (verbatim).** “first it should look and feel like a colossal megastructure. in the scene the tower was just 180m tall and i think that's short. bottom start of the tower has higher density than the top looking sparse, just really because the bottom was smaller and needs more to fill in at the higher levels- that should be taken into account. but generally the scene felt empty and useless because the functions of a playable level don't exist in it yet, but ok that's what we fix when designing the actual levels”
+
+**Replaces.** The 180 m showcase as a scale or density target. It stays intact as a reference (D31), not the starting scene or an acceptance gate. D29’s dense pockets and flared interior still stand: wider upper bands need more local content, not the same small allotment spread farther apart. D31–D36’s playable entry-slice and blueprint obligations still stand; a kit workbench does not satisfy either.
+
+**Left mechanical.** Save individual prefab instances under independently inspectable band groups; use native scene editing and Undo when available. Keep cross-band connections explicit when a second band is designed, rather than inferring them from height or mesh contact.
+
+**Still open (Chloe).** Overall dimensions and scale cues, how to distribute density in upper bands, and what the first playable pocket is for. The playable pass owns game functions and route/encounter design; the workbench owns the authoring loop only.
