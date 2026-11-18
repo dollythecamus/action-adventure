@@ -761,3 +761,40 @@ generous, per her own cost line.
 **Left mechanical.** Save individual prefab instances under independently inspectable band groups; use native scene editing and Undo when available. Keep cross-band connections explicit when a second band is designed, rather than inferring them from height or mesh contact.
 
 **Still open (Chloe).** Overall dimensions and scale cues, how to distribute density in upper bands, and what the first playable pocket is for. The playable pass owns game functions and route/encounter design; the workbench owns the authoring loop only.
+
+---
+
+## D48 — Three movement defects fixed as defects, not feel (2026-11-18)
+
+**Her report (verbatim, one message per line).**
+- “if i dash and not have any other input direction, the player in sprint tier keeps sliding for a long distance across the surface like there's very little friction. weird because when not pressing any buttons on the ground the player really expects to not move at all”
+- “wall climbing bug: when i'm up on the wall and on the edge where the mantle lands, if i press space to jump- it's like the mantle and climbing position locks go in effect again, even that it seems i'm not looking at the wall at all- i'm above the wall- then the camera locks and spins the camera 180 degrees backwards or back to that mantle position”
+- “walk bobbing: there seems to be something wrong with the function for bobbing, no matter what i tune in the settings, the actual frequency of bobs doesn't change. changing the smoothing and exponent seem affect the amplitude but not the frequency. the problem of weird looking bobs is high frequency, frequency of this subtle movement feedback needs to be lower.”
+
+**Choice.** All three are treated as defects of the built layer, not as a new feel round. The numbers the fixes
+needed were already on the surface, except the bob's rate:
+
+1. **A sprint with no direction held brakes at `groundAcceleration`** (24 m/s²), the same deceleration a walk uses;
+   `groundDrag` (3.5 m/s²) still bleeds a sprint while input steers it. This reuses the existing stopping number rather
+   than adding a knob, per the standing bias to fewer, clearer values.
+2. **A mantle grab requires standing in front of the authored face.** `Covers` now rejects a zero horizontal offset
+   (standing on the wall) and any offset on the inward side of `EntryNormal`. The facing test stays as it was — it was
+   never wrong, it was just insufficient.
+3. **The mantle camera script never turns yaw more than 90°** in its committed half second; when the exit lies
+   behind her, it keeps the yaw she is holding.
+4. **The walk bob's rate is `FeedbackProfile.bobFrequency`, in cycles per second, default 1.6**, and it drives
+   `BodyPose.BobPhase` while she is grounded and moving. Speed still changes depth only. 1.6 is my value, chosen as
+   the lowest rate that still reads as a step cycle at walk; it is hers to change in the asset (D30).
+
+**Replaces.** The stride-driven bob phase (`speed × 1.6` turns per metre, 6.65 Hz at walk) and the assumption that a
+facing-into-the-face test is enough to identify a legal grab. Nothing about the accepted 2026-11-17 feel set moves:
+speeds, dash, mantle timing and the stance numbers are untouched.
+
+**Reconciled.** The tuning surface stays the only place to change them: `groundAcceleration` and `groundDrag` in
+`MovementProfile`, `bobFrequency` beside the other bob fields in `FeedbackProfile`. No new input, no new state, no
+new public verb. The probe (`docs/tasks/2026-11-18_movement-probe.md`) is the movement gate from this pass on:
+15 checks, 15 pass, after reproducing each report first (6.93 m coast; Climb + Mantle and a 180.0° turn; 6.47 Hz),
+and with the mantle-yaw guard mutated out to prove that check can fail.
+
+**Still open (Chloe).** Whether 1.6 Hz is the rate she wants, and whether a sprint with input held should keep its
+current long glide — both are one asset edit each, and her replay is the closing evidence.

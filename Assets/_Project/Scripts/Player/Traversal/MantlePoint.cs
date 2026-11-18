@@ -123,6 +123,15 @@ namespace ActionAdventure.Traversal
 
             Vector3 closest = volume.bounds.ClosestPoint(feet);
             Vector3 delta = new Vector3(closest.x - feet.x, 0f, closest.z - feet.z);
+
+            // She must stand in FRONT of the authored face, not on top of it or past it. Facing alone cannot tell
+            // "walking into the wall" from "walking away over the ledge": on the landing a mantle ends on, both read as
+            // the same yaw, so a Space press there re-grabbed the wall she had just topped out of and the mantle camera
+            // then spun her 180° back to the point she had left (her report, 2026-11-18). `delta` points from her feet
+            // to the nearest point of the volume, so on the outward side it opposes the normal.
+            if (delta.sqrMagnitude < 0.0001f) return false;               // directly above the volume: standing on top
+            if (Vector3.Dot(delta, EntryNormal) > -0.02f) return false;   // not out in front of the face
+
             distance = delta.magnitude;
             return distance <= reach;
         }

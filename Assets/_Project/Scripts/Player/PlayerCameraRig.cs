@@ -257,6 +257,11 @@ namespace ActionAdventure.Player
                 _scriptToYaw = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg;
             }
 
+            // A committed half-second mantle cannot turn her more than a quarter turn without becoming the
+            // disorientation the script exists to prevent: if the exit lies more behind her than beside her — she
+            // looked over her shoulder on the wall, or a grab from past the lip — keep the yaw she is already holding.
+            if (Mathf.Abs(Mathf.DeltaAngle(_yaw, _scriptToYaw)) > 90f) _scriptToYaw = _yaw;
+
             // The script's job is to turn her toward where she lands. Climbing means she is already looking at the wall,
             // so the yaw target is normally where she is — and the only motion left was a large pitch swing around the
             // camera's tilt axis, which she reported twice ("rotates the camera at the axis that tilts the camera"). So

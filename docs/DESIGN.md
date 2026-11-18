@@ -469,7 +469,7 @@ Numbers that exist today, as starting points for feel passes. None of them is a 
 
 | Value | Starting number |
 |---|---|
-| Walk / sprint / crouch / prone | 4.16 / 7.8 / 2.3 / 1.2 m/s; ground acceleration 24 m/s²; sprint drag 4 m/s² |
+| Walk / sprint / crouch / prone | 4.16 / 7.8 / 2.3 / 1.2 m/s; ground acceleration 24 m/s²; sprint drag 3.5 m/s² while input steers, 24 m/s² when no direction is held |
 | Jump and gravity | 1.4 m apex; gravity −22 m/s² |
 | Transition grace | coyote 0.10 s; landing slide 0.10 s; buffered jump 0.10 s |
 | Look | sensitivity 0.08; smoothing 0.03 s; pitch ±82° standing, ±45° prone |
@@ -478,7 +478,7 @@ Numbers that exist today, as starting points for feel passes. None of them is a 
 | Climb | 5.6 m/s, lateral 2.8 m/s, held 0.38 m off the face; a hang after 0.25 s with no vertical input |
 | Mantle | 0.5 s, leaving at 2.21 m/s; exit height and inset authored per mantle point |
 | Wall jump | 5.2 m/s away, 6.5 m/s up, 0.15 s steering lock |
-| Walk bob | 0.06 m at 6 m/s, exponent 0.3, lateral 0.6, smoothed 0.09 s |
+| Walk bob | 1.6 cycles/s, 0.12 m at 8 m/s, exponent 1, lateral 0.6, smoothed 0.3 s |
 | Player health | 100, respawn delay 1.2 s |
 | Attack (prototype) | 14 damage, 0.28 s cooldown, 16 m range |
 | Sentry drone | patrol 1.7 m/s, chase 2.9 m/s, sight 14 m, contact 1.5 m for 12 damage |

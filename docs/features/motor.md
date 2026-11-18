@@ -50,7 +50,7 @@ the schema that shows which state reads which number is `docs/DESIGN.md` §3.7.
 | Verb | Input | Numbers | Camera | FOV |
 |---|---|---|---|---|
 | Walk | `WASD` | 4.16 m/s, ground accel 24 | free, pitch ±82° | 75 |
-| Sprint | momentum after a dash, no key | starts at 7.8 m/s, `groundDrag` 4 m/s², steered at 220 °/s, falls back to walk under 4.0 | free | 82 |
+| Sprint | momentum after a dash, no key | the speed the dash retained (8.32 m/s from the shipped numbers); `groundDrag` 3.5 m/s² bleeds it while input steers, and with no direction held it brakes at `groundAcceleration` 24 m/s²; falls back to walk under 4.0 | free | 82 |
 | Crouch | `Ctrl` tap | 2.3 m/s, capsule 1.2 m, eye 1.15 m, blended 0.18 s | free, lower | 75 |
 | Prone | `Ctrl` held 0.22 s | 1.2 m/s, capsule 0.7 m, eye 0.45 m | pitch ±45° | 72 |
 | Jump | `Space` | 1.4 m apex, gravity −22; also fires inside a 0.10 s coyote window and from a 0.10 s buffered press | free | 75 |
@@ -74,9 +74,10 @@ The level owns the mantle, not the motor (`PLAN.md` §10.5):
 - Fields: `exit` (child transform, where her feet end up), `entryNormal` (outward face normal), `reach` 1.9 m,
   `heightBandLow`/`heightBandHigh` (feet-height band relative to the exit), `duration`, `style`, `usableFrom`.
 - `MantlePoint.TryFind(feet, facing, source, out point)` returns the nearest point whose band, reach, face and
-  source all match. **No raycast, no clearance test, no ledge ranking exists anywhere in the motor** — the
-  "climbed into a top with no exit" state cannot be authored by accident because a wall with no point is not
-  climbable at all.
+  source all match **and from which she stands in front of the authored face** — the facing test alone also passes
+  on the ledge above the wall, where a grab is meaningless. **No raycast, no clearance test, no ledge ranking exists
+  anywhere in the motor** — the "climbed into a top with no exit" state cannot be authored by accident because a
+  wall with no point is not climbable at all.
 - A started mantle is **committed**: it plays to the authored exit and ends there, with momentum kept
   (`mantleExitSpeed` 1.7 m/s along the travel direction).
 
@@ -178,6 +179,38 @@ counter, outside it nothing; two presses inside the window give one launch; a bu
 frame and does not hand over to `Locomotion`; the control key held at 6.00 m/s enters `Slide` at 6.00 m/s on touchdown
 with no fresh edge, and the same landing without the latch stays in `Locomotion`. **Not verified: the device press path**
 (state-seam measurement) and the authored numbers before her pass.
+
+## 2026-11-18 — three defects from her play session
+
+Her report, the same evening: a no-input dash slid across the ground; a Space press on the ledge a mantle lands
+on re-entered the climb and the mantle and spun the camera 180° back toward the wall; and the walk bob's frequency
+ignored every setting she changed while looking far too fast. All three were reproduced in the movement probe
+before anything changed (`docs/tasks/2026-11-18_movement-probe.md`).
+
+- **No input means standing still on the ground.** A post-dash sprint had 8.32 m/s of momentum and only
+  `groundDrag` (3.5 m/s²) against it, so releasing every key from a dash coasted **6.93 m over 1.25 s**. The sprint
+  now brakes at `groundAcceleration` (24 m/s²) when no direction is held — the same deceleration a walk uses — and
+  still bleeds on `groundDrag` while input steers it. Measured after the fix: **1.37 m over 0.35 s**.
+- **A grab must come from in front of the face.** `Covers` tested only the facing direction, and on the landing a
+  mantle ends on, the way she faces after the mantle is the same yaw as "facing into the wall". Standing one step
+  past the authored exit and pressing Space produced `Climb` + `Mantle` and a **180.0°** view turn. It now also
+  requires the nearest point of the volume to lie on the outward side of `EntryNormal` (`dot(delta, normal) <
+  -0.02 m`), which rejects standing on top of the wall (zero horizontal delta) and standing past the lip alike.
+  After the fix the same press is a jump, the view does not turn, and a grab from the authored approach step still
+  starts the climb.
+- **The mantle camera never turns past 90°.** A half-second committed move that whips the view 180° is the
+  disorientation the script exists to remove, so when the exit lies behind her (she looked over her shoulder on the
+  wall) the script keeps the yaw she is holding instead of aligning. The probe drives that path — climb, look back,
+  top out — and proves the guard: with the guard removed the same run reports 180° → 360°, i.e. a full turn.
+- **The walk bob's rate is a setting.** The phase advanced by `speed × 1.6` turns per metre — **6.47 Hz measured**
+  at walk — and no field existed to change it. `FeedbackProfile.bobFrequency` (cycles per second, default **1.6**)
+  now drives `BodyPose.BobPhase` while grounded and moving; speed still scales the depth through amplitude and
+  exponent, and the camera keeps reading the pose phase. Measured: **1.59–1.60 Hz** at the shipped setting and
+  **3.17–3.24 Hz** when the field is set to 3.2 in the same run.
+
+The probe is the movement gate: **15 checks, 15 pass**, run from the open editor on `99_MovementSandbox`
+(menu **Action Adventure → Run Movement Probe (Play Mode)**). It also keeps the regression checks the 2026-11-17
+pass needed: the dash still starts from a Shift press with no direction, leaves a sprint, and falls back to walk.
 
 ## Open the sandbox
 

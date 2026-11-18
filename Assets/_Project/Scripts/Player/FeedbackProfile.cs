@@ -26,6 +26,8 @@ namespace ActionAdventure.Player
         public float fovBlendTime = 0.2f;
 
         [Header("Walk bob")]
+        [Tooltip("Bob cycles per second while walking or sprinting. The speed only changes the bob's depth; this is its rate. 1.6 = one full up-and-down every 0.63 s.")]
+        public float bobFrequency = 1.6f;
         [Tooltip("Vertical metres of head bob at bobReferenceSpeed. Scales with speed and only applies walking or sprinting on the ground.")]
         public float bobAmplitude = 0.035f;
         [Tooltip("Speed in m/s the bob is normalised against: at this speed the bob reaches bobAmplitude.")]

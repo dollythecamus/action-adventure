@@ -94,7 +94,15 @@ namespace ActionAdventure.Player
             context.Pose.LeanDegrees = context.Tier == LocomotionTier.Sprint ? 8f : 0f;
             context.Pose.StrideLength = context.HorizontalSpeed * dt;
             context.Pose.Speed = context.HorizontalSpeed;
-            context.Pose.BobPhase = Mathf.Repeat(context.Pose.BobPhase + context.HorizontalSpeed * dt * 1.6f, 1f);
+
+            // The bob's rate is a setting, not a stride derivation. Speed × 1.6 turns per metre ran at 6.6 Hz at walk
+            // and ignored every value she tuned (her 2026-11-18 report); speed still scales the depth in the rig, and
+            // the phase only advances while she is actually moving.
+            if (context.HorizontalSpeed > 0.2f)
+            {
+                float bobRate = context.Feedback != null ? Mathf.Max(0.05f, context.Feedback.bobFrequency) : 1.6f;
+                context.Pose.BobPhase = Mathf.Repeat(context.Pose.BobPhase + bobRate * dt, 1f);
+            }
             context.Pose.EyeHeight = context.Policy.EyeHeight;
             context.Pose.LeftArmReach = Mathf.Clamp01(context.Pose.LeftArmReach - dt * 4f);
             context.Pose.RightArmReach = Mathf.Clamp01(context.Pose.RightArmReach - dt * 4f);
@@ -105,7 +113,9 @@ namespace ActionAdventure.Player
 
         /// <summary>
         /// Sprint is not driven by input — it is what is left of a dash. Input may steer it, nothing accelerates it, and
-        /// ground drag bleeds it off until the tier falls back to walk.
+        /// ground drag bleeds it off while she keeps driving it. Letting go is different: on the ground, no input means
+        /// standing still, so the tier brakes at the same acceleration the walk uses instead of coasting on drag
+        /// (her report, 2026-11-18: a no-input dash slid "a long distance … like there's very little friction").
         /// </summary>
         private static void MoveWithMomentum(MotorContext context, MotorInput input, float dt)
         {
@@ -120,7 +130,10 @@ namespace ActionAdventure.Player
                 speed = planar.magnitude;
             }
 
-            speed = Mathf.Max(0f, speed - context.Profile.groundDrag * dt);
+            float deceleration = input.HasMove
+                ? context.Profile.groundDrag
+                : context.Profile.groundAcceleration;
+            speed = Mathf.Max(0f, speed - deceleration * dt);
             context.PlanarVelocity = planar.sqrMagnitude > 0.0001f
                 ? planar.normalized * speed
                 : Vector3.zero;

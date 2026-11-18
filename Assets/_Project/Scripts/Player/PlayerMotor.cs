@@ -49,6 +49,7 @@ namespace ActionAdventure.Player
         public BodyPose Pose { get { return _context.Pose; } }
         public CameraPolicy Policy { get { return _context.Policy; } }
         public MovementProfile Profile { get { return _context.Profile; } }
+        public FeedbackProfile Feedback { get { return _context.Feedback; } }
         public CharacterController Controller { get { return _context.Controller; } }
 
         public bool IsGrounded { get { return _context.Grounded; } }

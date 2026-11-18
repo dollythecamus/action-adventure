@@ -18,6 +18,7 @@ MonoBehaviour:
   climbFov: 78
   proneFov: 72
   fovBlendTime: 0.2
+  bobFrequency: 1.6
   bobAmplitude: 0.12
   bobReferenceSpeed: 8
   bobSpeedExponent: 1
