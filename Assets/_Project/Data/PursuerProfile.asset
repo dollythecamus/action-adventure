@@ -25,12 +25,12 @@ MonoBehaviour:
   rearFootCircleRadius: 0.5
   raiseRate: 2.4
   stanceSmoothing: 9
-  stepStride: 0.42
-  stepDuration: 0.18
-  stepLift: 0.11
-  stepCooldown: 0.04
+  stepStride: 0.24
+  stepDuration: 0.1
+  stepLift: 0.25
+  stepCooldown: 0.07
   moveSpeed: 2.2
-  turnRate: 7
+  turnRate: 12
   travelDuration: 1.1
   travelArcHeight: 0.4
   windupDuration: 1
