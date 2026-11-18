@@ -180,6 +180,17 @@ namespace ActionAdventure.Player
             _bobX = Mathf.Lerp(_bobX, targetX, k);
         }
 
+        /// <summary>
+        /// Probe/scripting seam: writes the look angles without a device. Devices keep going through
+        /// <see cref="ApplyLook"/>; this exists so a headless probe can aim the camera at a body.
+        /// </summary>
+        public void SetLookAngles(float yawDegrees, float pitchDegrees, CameraPolicy policy)
+        {
+            _yaw = yawDegrees;
+            _pitch = Mathf.Clamp(pitchDegrees, policy.PitchMin, policy.PitchMax);
+            ApplyTransforms(policy);
+        }
+
         private void ApplyTransforms(CameraPolicy policy)
         {
             if (body != null) body.rotation = Quaternion.Euler(0f, _yaw, 0f);

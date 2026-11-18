@@ -68,6 +68,9 @@ namespace ActionAdventure.Player
         /// </summary>
         public Vector3 PreviewDashDirection { get; private set; }
 
+        /// <summary>The snapshot the motor used this frame — a read-only seam for probes and the debug HUD.</summary>
+        public MotorInput LastInput { get; private set; }
+
         public bool CanDash
         {
             get
@@ -140,6 +143,7 @@ namespace ActionAdventure.Player
                 : 0f;
 
             _input = MotorInput.Read(_ctrlHoldTime);
+            LastInput = _input;
             if (_input.CursorTogglePressed) ToggleCursor();
             if (Cursor.lockState != CursorLockMode.Locked) _input.LookDelta = Vector2.zero;
 

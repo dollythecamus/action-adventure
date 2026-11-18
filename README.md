@@ -4,7 +4,9 @@ UNICAP *Level Design e Programação 3D* — Action/Adventure assignment (brief 
 A separate project and a separate game from `hero-shooter`; the working method is the same (agent drives
 the editor and code, Chloe plays, gates each phase).
 
-**Status:** P0 scaffold plus a bounded first-person climb/flight movement sandbox. No other gameplay is implemented. **Deadline: 2026-12-04 (Friday)**; the whole-project scope/schedule remains unbaselined. Current direction (D22): a robot-AI-controlled place; a human with an embodied brain interface hacks environmental systems, moves through levels and defeats robot enemies. Fun movement, hacking and combat mechanics are the focus; the narrative is lean, and earlier coexistence/body-wire/AI-ecology ideas are optional undercurrent only. The movement sandbox is the only authorized gameplay prototype; Chloe's playtest is next. Quaternius remains the eventual premade base, but no pack was imported; exact assets wait for scope re-baselining.
+**Status:** the movement sprint is built and accepted, and the first enemy now exists — the radial five-leg
+pursuer from DESIGN §5.1 runs in its own arena scene (`01_PursuerArena`, headless probe 22/22) but is not yet
+placed in a slice or wired to a console. No other gameplay is implemented. **Deadline: 2026-12-04 (Friday)**; the whole-project scope/schedule remains unbaselined. Current direction (D22): a robot-AI-controlled place; a human with an embodied brain interface hacks environmental systems, moves through levels and defeats robot enemies. Fun movement, hacking and combat mechanics are the focus; the narrative is lean, and earlier coexistence/body-wire/AI-ecology ideas are optional undercurrent only. The movement sandbox is the only authorized gameplay prototype; Chloe's playtest is next. Quaternius remains the eventual premade base, but no pack was imported; exact assets wait for scope re-baselining.
 
 Reading order:
 

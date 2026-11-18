@@ -1,8 +1,8 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-17 22:16 (-03) · branch `motor-rewrite`; HEAD is a **docs-only** commit on top of
+Updated: 2026-11-18 10:57 (-03) · branch `motor-rewrite`; HEAD is a **docs-only** commit on top of
 `8617afb`, the last commit carrying project content · last session log:
-`docs/sessions/2026-11-17_pursuer-decisions.md`
+`docs/sessions/2026-11-17_pursuer-build.md`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -35,6 +35,17 @@ movement and stealth, a fight exists only to remove one immediate threat off a l
 are the game's only mandatory combat. Combat frequency, kill rewards and the old three-rung reward ladder are
 gone from the design; stealth and perception are now load-bearing instead.
 
+**It is built** (2026-11-18, offload): `Assets/_Project/Scenes/01_PursuerArena.unity` holds the five-leg body on
+seven authored faces — floor, ceiling, four walls, one ledge underside — driven by `PursuerBrain` over
+`EnemyBrain` and `MeleeSlashAttack`, with a procedural gait, a procedural rear-up, a frozen-arc strike and the
+vertical flee. Her first look (2026-11-18) approved the body ("it looks cute ! i think they're adorable") and found
+one real bug: it **crawled while walking**, because the leg-reach limit was applied every frame instead of to the
+rear-up only. Fixed the same morning, together with the two things she asked for: a **`PursuerProfile` data asset**
+holding every tunable number, and a **debug rig** (F1 overlay, T command mode, click a face to send the body there
+— walls and ceiling included). Gate now **24 checks, 24 pass**, in the open editor as well as a player build
+(`docs/features/pursuer.md`, `docs/tasks/2026-11-17_pursuer-build.md`). Still **not placed in a slice**, **not wired
+to a console**, and every number is a default she is now tuning.
+
 Undecided, and hers: the slice's footprint and pocket connections, the landmark's identity and placement, the
 pursuer's tuning numbers, the wider enemy roster, the **stealth/perception model**, what replaces combat as the
 loop's payoff, and the cut/phase split for the rest of the brief. The core loop is being defined forward
@@ -46,8 +57,9 @@ loop's payoff, and the cut/phase split for the rest of the brief. The core loop 
 slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
 loop pays a player with come before the blockout, not after it.
 
-Then the *Next* row of `PLAN.md` §6: design and build the playable entry-slice blockout, then its melee
-pursuer and the integrated encounter. Neither is a go taken by this pass — starting either is hers to say.
+Then the rest of the *Next* row of `PLAN.md` §6, now minus its pursuer: build the playable entry-slice blockout
+and place this pursuer in its initial encounter (console shutdown wiring, `PursuerBody.Shutdown()` already
+exists and is unused). Neither is a go taken by this pass — starting either is hers to say.
 
 Also hers, separately: the **`motor-rewrite` → `main` merge**.
 
@@ -62,8 +74,11 @@ needs her decision is reached.
 - **Motor architecture rewrite (P1–P7)** — built 2026-11-13 on `motor-rewrite`, every behavioural gate
   probed the same night; **not merged**.
 - **Movement feel pass and transition grace (P8, T1–T8)** — built, probed, **accepted 2026-11-17**. Closed.
-- **First playable slice: entry blockout → melee pursuer → integrated encounter** — **next**; scope set
-  by D31–D34, details open.
+- **Melee pursuer (body + brain + arena + tuning rig)** — built 2026-11-18, then fixed and instrumented after her
+  first look: profile asset for every number, F1/T debug rig, walk-crawl bug fixed. Gate 24/24. Not placed in the
+  slice, not wired to a console.
+- **First playable slice: entry blockout → integrated encounter** — **next**; scope set by D31–D34, details
+  open. The pursuer body it depends on now exists.
 - **Level-design blueprint and design deliverable** — on the same slice (D35), Markdown-first (D36); the
   class's own rubric and prior deliverable are still unchecked.
 - **Full-brief remainder** — weapons, ranged enemy and FSM, three bosses, puzzles, diegetic UI, the
@@ -153,6 +168,9 @@ optional undercurrent after D22 and are recorded in the session logs, not here.
   **D46**: a slash's wind-up is its dodge window and its arc does not track her. The hacking links — and with
   them the console's window — are deferred to their own rework.
 
+- 2026-11-18 — **every pursuer number moved into `PursuerProfile.asset`**, and a debug rig (F1 overlay, T command mode with click-a-face travel) was added, on her ask; the walking-crawl bug (reach limit applied to locomotion) was fixed the same pass.
+- 2026-11-18 — **the pursuer is built** (offload, her scope answer): body + brain + an authored-surface test arena in `01_PursuerArena`; block-body primitives; procedural animation; console wiring and slice placement left to the encounter phase.
+
 ## Issues
 
 Her complaints, one row each, in her words. **0 open** — the six movement-era rows were closed by her
@@ -208,6 +226,20 @@ by clearing this list.
 | 2026-11-17 | **Transition grace (D28)** | `coyoteTime` 0.10 · `slideLandBuffer` 0.10 · `jumpBufferTime` 0.10 | **ACCEPTED 2026-11-17** — "i'm satisfied with the movement like this for now". Closed by her instruction, not tuned: nothing is planned against it, and each value is still one asset edit if it comes back |
 | 2026-11-17 | Feel-pass defaults I take to make §11 buildable (original list) | walk bob **0.035 m at walk, scaling with speed, suppressed in crouch/prone/air**; stance transition **0.18 s**; slide numbers (**trigger 4.5 m/s**, flat friction **6 m/s²**, downhill accel **gravity × sin(slope)**, cap **9 m/s**, crouch-height capsule **1.0 m**); prone hold threshold **0.22 s**; the amber approach step **2.6 m** (no-input dash left this row — her Q‑C answer made it camera forward, hers) | Any of these that your next playtest reads as wrong is a change, not a debate — say which and T-numbers move |
 | 2026-11-17 | Tower interior showcase | Temporary neutral grey structural materials, with amber/cyan landmarks | Visual review may tune the palette; the chosen 1:4 flare is hers |
+| 2026-11-18 | **Pursuer numbers (offload)** — since this pass they live in `Data/PursuerProfile.asset`, not in code | health 90 · wind-up **1.0 s** · swing 0.26 · recover 0.55 · cooldown 0.7 · reach **2.2 m** · arc **±55°** · damage **18** · move 2.2 m/s · commit 2.6 m / drop 3.6 m · flee below 40 % · disengage 8 m or 3 s unseen or 6 s out of the exchange · stance 0.80 m core (0.97 m shell, measured) rearing to 1.60 m core (**1.73 m shell, measured**) · legs 0.80 + 0.74 + 0.18 · foot circle 0.72 m standing / 0.50 m reared | She fights it once and moves them; D46 makes the wind-up the fight's dominant number and it starts generous on purpose |
+| 2026-11-18 | **Pursuer look (offload)** | Block-body primitives, one emissive core sphere plus a point light, rig built at runtime — nothing visible in the editor until play mode | **APPROVED 2026-11-18** — "it looks cute ! i think they're adorable (not a problem about if they should look like a proper scary enemy, just my taste, it's fine)". Not scheduled; a creature look is not wanted now |
+| 2026-11-18 | **Pursuer animation (her answer this session)** | Procedural only — gait, rear-up, strike, stagger, collapse all solved in code | Animation pass: DESIGN §12 expects `.anim` clips for the discrete actions. She is tuning the procedural numbers herself in the profile asset now |
+| 2026-11-18 | **Pursuer audio** | None; arrival is a core-light pulse only | Her audio direction (DESIGN §13 is TBD); "the sound of its feet" has no asset behind it |
+
+## Needs her eyes — design / satisfaction review
+
+| # | Item | What needs deciding | Status |
+|---|---|---|---|
+| 1 | The body itself (`01_PursuerArena`, play it) | Does it read as the machine in DESIGN §5.1 — 1 m crouched on five splayed legs, the core light as its face — or does it read as scaffolding? | **APPROVED 2026-11-18** — "it looks cute ! i think they're adorable" |
+| 2 | The rear-up and the strike | Does the rise read as **legs pushing the core up** (the design's one rule) or as a body stretching? Does the striking limb's fold-back tell her where the arc comes from from the side? | pending — rear now tops at 1.667 m shell; leg length and `rearFootCircleRadius` are the levers |
+| 3 | The gait, now that it stands | Do the steps read as deliberate, or twitchy? Stride, step duration, lift and foot radius are hers in the profile asset | pending — she is tuning it |
+| 4 | The flee to the ceiling | Is "it leaves the floor and waits" readable as a release, and is 6 s out of the exchange the right patience before it comes back? | pending |
+| 5 | The tuning rig (F1 overlay, T command mode) | Is the overlay readable at play size, and does click-a-face do what she expects on walls and ceilings? | pending |
 
 ## Evidence
 
@@ -215,13 +247,25 @@ Current only, from the last measured pass (2026-11-17; numbers and commands in
 `docs/sessions/2026-11-17_movement-feel-pass-and-transition-grace.md`). Older measurements are in the
 session logs.
 
-- **Compile:** 0 `error CS` in `Logs/Editor.log`; `Assembly-CSharp.dll` rebuilt 19:12:30 on 2026-11-17.
-- **Tracked scenes:** `99_MovementSandbox.unity` (regenerable from `MovementSandboxBuilder` in one menu
-  click) and the untracked `00_TowerInteriorExperiment.unity`.
-- **Player build:** none anywhere in the tree — no `*.x86_64`, `*.exe`, `Build*/`, `*_Data/`. The itch.io
-  delivery gate has nothing behind it yet.
-- **Animation:** 0 `.anim` assets; `Assets/_Project/Scripts/Enemies/` holds only `SentryDrone.cs`.
-- **Clock:** deadline 2026-12-04 is **17 days** out (measured 2026-11-17 21:15).
+- **Pursuer gate (2026-11-18 10:55, inside the open editor via MCP):** **24 checks, 24 passed, 0 failed** —
+  `Logs/pursuer-probe.json`. The same probe ran 22/22 in a headless player build three times before the tuning
+  pass; the two new checks cover the profile asset and the walking height. Commands in
+  `docs/tasks/2026-11-17_pursuer-build.md`.
+- **Measured through the current run:** stand 0.970 m shell · **walking shell height min/mean 0.970 m** (the crawl
+  is gone) · rear 1.667 m shell (capped by the planted feet — the design's rule) · 9 steps in 1.6 s with ≥4 planted
+  and ≤1 leg in flight · wind-up 1.001 s · dodge 2.361 m out of the arc, swing spent, health unchanged · strike 18
+  in, 18 configured · flee `floor` → `ceiling` (up.y −1.00) in 0.883 s · return to `floor` 7.12 s after she left ·
+  death collapse to 0.350 m.
+- **Click resolver, verified in the open editor (edit mode):** rays from the player camera hit `Floor` and
+  `Wall North` and resolve their authored surfaces; the `Pursuer Debug` object's body, brain, surface set and camera
+  are wired, and the body points at `PursuerProfile.asset`.
+- **Compile:** 0 `error CS` on the same builds (`Logs/build-probe-player22.log`).
+- **Scenes:** `01_PursuerArena.unity` (new, regenerable from `PursuerArenaBuilder`), `99_MovementSandbox.unity`
+  (regenerable from `MovementSandboxBuilder`), the untracked `00_TowerInteriorExperiment.unity`.
+- **Player build:** `Builds/pursuer-probe/PursuerProbe.x86_64`, 108 MB, **gitignored** (`/Builds/`) — a probe
+  artifact, not an itch.io deliverable.
+- **Animation:** 0 `.anim` assets still; the pursuer's motion is procedural by her decision this session.
+- **Clock:** deadline 2026-12-04 is **16 days** out (measured 2026-11-18 00:45).
 
 ## Documents
 
@@ -233,6 +277,8 @@ session logs.
 | `docs/features/*.md` | what is built, and how it was verified | state of a system as built |
 | `docs/sessions/*.md` | one file per session: the dated record — requirements, status as it changed, evidence, superseded next-actions | history; consolidated into this file at each close, never authoritative for current state |
 | `docs/tasks/*.md` | the probes behind one change: commands and their numbers | evidence for the session that wrote it |
+| `docs/features/pursuer.md` | the radial five-leg body as built: files, the rules it holds, starting values, what this pass does not do | state of that system as built |
+| `docs/tasks/2026-11-17_pursuer-build.md` | the headless gate's command pair, the 22 checks, and the seven bugs the gate caught | evidence for the 2026-11-18 offload |
 
 **Design-vs-build gap found 2026-11-13:** DESIGN.md §3.6 says the player is "stationary and vulnerable"
 while linking. `HackConsole` does not enforce that — the player can walk away mid-hack and the progress
@@ -241,23 +287,25 @@ design decision, not a mechanical one.
 
 ## Uncommitted at last checkpoint
 
-`git status --porcelain -uall` after this session's commits → **41 paths**. Grouped by who owns them:
+`git status --porcelain -uall` before this session's commits → **90 paths**. Grouped by who owns them:
 
-- **Hers, untouched:** the five `ProjectSettings/*` edits
-  (`Packages/com.unity.probuilder/Settings.json`, `ProjectSettings.asset`, `QualitySettings.asset`,
-  `TimeManager.asset`, `URPProjectSettings.asset`) and `notes.md` (untracked, 2026-11-10). Provenance per
-  path, including which ones the editor wrote on its own refresh, is in the last block of
-  `docs/sessions/2026-11-17_scope-first-slice-and-tower.md`. `ProjectSettings.asset` carries
-  `runInBackground: 1`, set through a probe by an earlier session so the play loop would tick while the
-  editor was unfocused — harmless for a prototype and revertible in one line.
-- **Hers, committed separately:** `Assets/_Project/Data/MovementProfile.asset` — two eye heights she
-  tuned in the editor at 21:06 (`eyeCrouch` 1.15 → 1.10, `slideEyeHeight` 0.85 → 0.75). Committed on its
-  own as `8204cdc`, naming the numbers, per D30's standing rule that her `.asset` edits are hers.
-- **The tower showcase, built by the offloaded session, untracked:** `00_TowerInteriorExperiment.unity`,
-  `Materials/TowerExperiment/*` (four materials), `Assets/Screenshots/*` (eleven captures). Not in Build
-  Settings and not played by a human.
-- **This session's work:** the ledger split — `docs/PROJECT_LEDGER.md` and the eleven files in
-  `docs/sessions/` — committed as one docs commit on top of `8204cdc`.
+- **Mine, this session (the pursuer build):** 10 new runtime files + `.meta` in
+  `Assets/_Project/Scripts/Enemies/` (`IDamageable`, `WalkableSurface`, `WalkableSurfaceSet`, `PursuerLeg`,
+  `PursuerBody`, `EnemyBrain`, `MeleeSlashAttack`, `PursuerBrain`, `PursuerProbe`, plus the existing
+  `SentryDrone` modified to implement `IDamageable`); `Assets/Editor/PursuerArenaBuilder.cs`; the scene
+  `Assets/_Project/Scenes/01_PursuerArena.unity`; six arena materials in
+  `Assets/_Project/Art/Materials/PursuerArena/`; `.gitignore` (`/Builds/`); `ProjectSettings/EditorBuildSettings.asset`
+  (the scene added to Build Settings); the two probe seams in `PlayerCameraRig.cs` and `PlayerMotor.cs`, and the
+  `IDamageable` switch in `PlayerCombat.cs`; this ledger and the three new docs.
+- **Hers, untouched:** the five `ProjectSettings/*` edits (`Packages/com.unity.probuilder/Settings.json`,
+  `ProjectSettings.asset`, `QualitySettings.asset`, `TimeManager.asset`, `URPProjectSettings.asset`) and the
+  untracked `notes.md`. Unity also rewrote `Assets/Settings/*` (three URP assets),
+  `ProjectSettings/GraphicsSettings.asset` and `ProjectSettings/UnityConnectSettings.asset` on import during
+  this session's headless runs — not edits of mine, left alone.
+- **The tower showcase, built by an earlier offloaded session, untracked:** `00_TowerInteriorExperiment.unity`,
+  `Assets/_Project/Materials/TowerExperiment/*` (four materials), `Assets/Screenshots/*` (eleven captures).
+  Not in Build Settings and not played by a human.
+- **Stray folders:** `Assets/Resources.meta` (an empty folder Unity created on import) — untracked, not mine.
 
 ## Nothing shared
 
@@ -274,13 +322,12 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
 
 ## Handoff (last session)
 
-- **Changed:** the ledger was split into current-state-only form. Ten per-session logs now hold the dated
-  history in `docs/sessions/`; this file holds status, next action, phase list, scope, registers and
-  evidence. `MovementProfile.asset`'s two eye heights were committed as her edit.
-- **Verified:** every non-blank line of the previous ledger is either in a session file or in this file —
-  a line-by-line set check, not a reading. Compile marks quoted above are the last measured pass, not a
-  re-run.
-- **Not verified:** nothing about the game — no code, scene, prefab or asset was touched. The two eye
-  heights were committed as found, not played.
-- **Next:** `PLAN.md` §6's *Next* row (the entry-slice blockout), or her `motor-rewrite` merge decision.
-
+- **Changed:** the melee pursuer from DESIGN §5.1 exists as code, a scene and a gate. Nine new runtime files and
+  one editor builder; `PlayerCombat` now targets `IDamageable`; two probe seams added to the player scripts.
+  Arena scene `01_PursuerArena.unity` in Build Settings; probe player in `Builds/` (gitignored).
+- **Verified:** headless player run, 22 checks, 22 passed, exit 0 — reproduced on three consecutive builds.
+  Numbers: `docs/tasks/2026-11-17_pursuer-build.md`; how the body works: `docs/features/pursuer.md`.
+- **Not verified:** how any of it **looks** (no frame was rendered — `-nographics`), and how it **feels** (no human
+  has fought it). The console ending is unwired by scope. `.anim` clips and audio do not exist.
+- **Next:** the entry-slice blockout and the pursuer's live encounter (console wiring included), or her tuning
+  pass on the numbers — whichever she calls first.

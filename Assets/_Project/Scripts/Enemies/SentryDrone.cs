@@ -7,7 +7,7 @@ namespace ActionAdventure.Enemies
     /// sight range, damages on contact, and can be destroyed or disarmed by a hacked console.
     /// Block-body art on purpose — the read a designer needs right now is behaviour, not looks.
     /// </summary>
-    public sealed class SentryDrone : MonoBehaviour
+    public sealed class SentryDrone : MonoBehaviour, IDamageable
     {
         [Header("Patrol")]
         [SerializeField] private Transform pointA;

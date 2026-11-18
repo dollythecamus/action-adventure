@@ -80,17 +80,17 @@ namespace ActionAdventure.Player
                 return LastAttackResult;
             }
 
-            SentryDrone drone = hit.collider.GetComponentInParent<SentryDrone>();
-            if (drone == null)
+            IDamageable targetBody = hit.collider.GetComponentInParent<IDamageable>();
+            if (targetBody == null)
             {
-                LastAttackResult = "hit " + hit.collider.name + " (not a sentry)";
+                LastAttackResult = "hit " + hit.collider.name + " (not a body)";
                 return LastAttackResult;
             }
 
-            bool stayedAlive = drone.TakeDamage(attackDamage, out bool wasFinal);
-            LastAttackResult = wasFinal ? "killed " + drone.name : "hit " + drone.name;
+            bool stayedAlive = targetBody.TakeDamage(attackDamage, out bool wasFinal);
+            LastAttackResult = wasFinal ? "killed " + hit.collider.name : "hit " + hit.collider.name;
             if (wasFinal) Kills++;
-            else if (!stayedAlive) LastAttackResult = "ignored " + drone.name;
+            else if (!stayedAlive) LastAttackResult = "ignored " + hit.collider.name;
             if (logEvents) Debug.Log("[PlayerCombat] " + LastAttackResult);
             return LastAttackResult;
         }
