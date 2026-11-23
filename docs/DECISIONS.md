@@ -856,3 +856,55 @@ likely to be cut. The gait's numbers in `PursuerProfile.asset` stay hers.
 
 **Still open (Chloe).** What the modification changes (proportions, plating, silhouette from below/above/across a
 terrace), and whether the rig-and-clips step stays inside the slice budget or moves after the graded document.
+
+---
+
+## D51 — The tower's detail is infrastructure nobody explains (mode B, 2026-11-22)
+
+**Her words (verbatim).** "energy poles transporting energy, exageratedly tangled and with the hanging attachments
+that looking at it in the landscape every day nobody is really understanding where the cables go, what do those the
+boxes do? they're just out of the way, so i don't have to bother knowing. looking at it longer is not helping my
+understanding. just know they serve some purpose"
+
+**Choice.** That is the identity rule for every piece of the tower: power is carried on poles whose cables are
+tangled past legibility, with attachments hanging off them — boxes, clamps, canisters — whose purpose is never given
+and never needed. Detail sits **out of the way**: overhead, at the edges beyond the walkable line, behind the route.
+Nothing may be labelled, diagrammed, or made symmetric enough to imply a system the player could complete.
+
+**Why it is the right rule, not just a taste.** It answers "boring grey" at the level the complaint was made —
+density — while removing the most expensive trap in game art: detail that has to be legible. Unreadable mechanism is
+authored in an afternoon and reads as *place*; legible mechanism is a design job per object. It also gives the
+pursuer something to arrive out of, and it makes the tower's age and ownership tellable without a single line of
+narrative.
+
+**Consequences.** Every kit piece carries conduit, clamps or hanging mass as part of its construction, not as
+decoration added later; the vocabulary in `PLAN.md` §13.4 inherits it as a rule. The player's route stays clear —
+infrastructure frames the walkable line rather than occupying it.
+
+---
+
+## D52 — The structure is the player's interface (mode B, 2026-11-22)
+
+**Her words (verbatim).** "the diegetic base of the player's interface extends to the whole structure. it's a
+stealth game, and when the enemies are looking for you, or are certain of your location and in pursuit, the walls
+react. not actively, but they display the information that the structure have. lights that run at the bottom edge of
+walls glow brighter red in the whole structure, then 3 streaks of light and pulsing lights increase the tension for
+the player, knowing that they're being hunted."
+
+**Choice.** The largest diegetic readout in the game is the building. Three states, and they are lighting states
+rather than UI: **calm** — ambient work light only; **suspicion** — the strip along the bottom edge of every wall
+brightens toward red, across the whole structure rather than the room she is in; **confirmed pursuit** — three
+streaks of light run the structure's length and the lights begin to pulse, tightening with the pursuit. It never acts
+on her; it displays what the structure already knows.
+
+**Why.** It converts the stealth/perception model — the loop's spine since D44, and still TBD in its own right —
+from an invisible system into architecture, so the player reads threat without a HUD and without a metre of UI. It
+also gives the level a job no static art can do: the same corridor is calm, and then it is not.
+
+**Consequences.** The emissive base strip is part of every wall piece's construction (a kit rule, not a decal), the
+alert driver is one global value the level can set, and the alert layer has to survive being seen at both 1.6 m and
+across the interior — which is why it becomes the only saturated colour in the frame. `DESIGN.md` §10 gains the row
+and §11 rule 2; `PLAN.md` §13 T1 shows the calm and hunted states, T4 builds the driver.
+
+**Still open (Chloe).** The pulse rate and the exact red, and whether the three streaks read as the intended signal
+or as decoration — that verdict is on T1's captures.

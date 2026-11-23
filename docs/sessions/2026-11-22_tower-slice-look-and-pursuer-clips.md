@@ -44,3 +44,25 @@ default materials. Placement/Undo was probed 5 → 6 → 5; the Scene-view mouse
 Art direction variant (A brutalist / B industrial sci-fi / C machine-utilitarian) · slice footprint and pocket
 count · landmark identity and placement · what the pursuer modification actually changes · whether the four
 starter prefabs are replaced or extended.
+
+## 2026-11-22 23:4x · Her aesthetic direction (verbatim, two messages)
+
+> "energy poles transporting energy, exageratedly tangled and with the hanging attachments that looking at it in the
+> landscape every day nobody is really understanding where the cables go, what do those the boxes do? they're just
+> out of the way, so i don't have to bother knowing. looking at it longer is not helping my understanding. just know
+> they serve some purpose"
+
+> "the diegetic base of the player's interface extends to the whole structure. it's a stealth game, and when the
+> enemies are looking for you, or are certain of your location and in pursuit, the walls react. not actively, but
+> they display the information that the structure have. lights that run at the bottom edge of walls glow brighter
+> red in the whole structure, then 3 streaks of light and pulsing lights increase the tension for the player,
+> knowing that they're being hunted."
+
+**What it changed.** It replaces my three invented styles with two rules that hold for every piece, and it leaves
+exactly one dimension open — the surface treatment. Recorded as D51 (infrastructure nobody explains) and D52 (the
+structure is the interface), folded into `DESIGN.md` §11 rules 1–2 and §10's readout table, and `PLAN.md` §13.3
+rewritten so T1 is one pocket × three surface treatments × six states rather than three unrelated looks.
+
+**Also.** She confirmed Unity was open; the bridge is MCP for Unity 10.0.0 on `127.0.0.1:8089` (8080 is Dayboard —
+the wrong-port trap), and the look harness is being generated from `Assets/Editor/TowerLookProbe.cs` into its own
+scene so her workbench is not touched.

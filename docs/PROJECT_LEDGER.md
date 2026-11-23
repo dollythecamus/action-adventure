@@ -68,14 +68,15 @@ Her replay is the closing evidence.
 
 ## Next action
 
-**Tower level build · `PLAN.md` §13 · next is T1, the look pocket.** Her 2026-11-22 verdict reorders the work (D49):
-the four starter prefabs (Deck, Link, Wall, Portal) are fixtures, the first slice is built with the pieces we want on
-it, and the kit is **extracted from that slice** rather than perfected beforehand. T1 is one terrace pocket in
-`00_TowerKitWorkbench` rendered in three reference looks — brutalist concrete / industrial sci-fi / bone-white
-machine-plating — as first-person captures at 1.6 m, for her verdict **per dimension** (surface, palette, lighting,
-silhouette, detail budget). Nothing beyond T1 starts until that verdict, because T2's piece vocabulary is derived from
-it. The 2026-11-18 kit's Scene-view mouse test folds into T1 and is no longer a separate action. T3–T6 then run
-blockout → art pass → the modified pursuer with its `.anim` clips (D50) → `docs/LEVEL_DESIGN.md`.
+**Tower level build · `PLAN.md` §13 · T1 is built, waiting on her verdict.** Her 2026-11-22 direction replaced the
+style pick with two rules (D51 infrastructure nobody explains, D52 the structure is the interface), and T1 renders
+one pocket three times over three surface treatments — structural mass / maintained machine / bone casing — in a calm
+and a hunted state. `Assets/Editor/TowerLookProbe.cs` generates `00_TowerLookTest.unity` (524 objects, 30 material
+assets under `Assets/_Project/Materials/LookTest/`) and writes **12 captures** to `Assets/Screenshots/look/`,
+`Logs/tower-look-probe.json` for the counts. Compile clean; the harness is regenerable from
+**Action Adventure → Tower Look → Build + Render (T1)**. What it is **not**: finished art — the geometry is
+primitives, so the captures test direction, lighting and the alert language, not the finish. Her verdict per
+surface, then T2 extracts the vocabulary from the treatment she picks.
 
 **Separate gameplay workstream: define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
 slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
@@ -285,6 +286,11 @@ by clearing this list.
 | 3 | The gait, now that it stands | Do the steps read as deliberate, or twitchy? Stride, step duration, lift and foot radius are hers in the profile asset | pending — she is tuning it |
 | 4 | The flee to the ceiling | Is "it leaves the floor and waits" readable as a release, and is 6 s out of the exchange the right patience before it comes back? | pending |
 | 5 | The tuning rig (F1 overlay, T command mode) | Is the overlay readable at play size, and does click-a-face do what she expects on walls and ceilings? | pending |
+| 6 | **Surface A — structural mass** (`Assets/Screenshots/look/A_structural_mass_*.png`) | Dark, undecorated mass with the infrastructure carrying all the detail: does it read as a colossal place nobody explains, or just as dark? | **pending 2026-11-22** |
+| 7 | **Surface B — maintained machine** (`B_maintained_machine_*.png`) | Panel grid and trim: does "maintained" survive contact with the alert layer, or does the panel detail fight the red? | **pending 2026-11-22** |
+| 8 | **Surface C — bone casing** (`C_bone_casing_*.png`) | Pale plating and rust: does the alert read as *light thrown across a pale surface* rather than paint on it? | **pending 2026-11-22** |
+| 9 | **The alert language itself** (any `_hunted` capture) | Do the wall-base strip and the three streaks read as *the structure reporting pursuit*, at 1.6 m and across the pocket? A still cannot show the pulse — say whether the still is enough or whether the pulse has to be seen moving. | **pending 2026-11-22** |
+| 10 | **The infrastructure density** | Is the cable/pole/box density right, too sparse, or too busy — and does it read as "serves some purpose, don't need to know" or as noise? | **pending 2026-11-22** |
 
 ## Evidence
 
@@ -316,6 +322,12 @@ Current only, from the last measured passes; numbers and commands in the session
   artifact, not an itch.io deliverable.
 - **Animation:** 0 `.anim` assets still. The pursuer's discrete actions are scheduled as clips on a rigged body
   (D50); that rig does not exist yet, and its gait stays procedural.
+- **T1 look pocket (2026-11-22 23:53, `Action Adventure → Tower Look → Build + Render (T1)`)**: three islands,
+  **524 objects**, **30 saved materials**, **12 captures** at 1600×900, 0 `error CS`. Per island: deck 14×11 m at a
+  4 m band, 6 m walls, ceiling, parapet, portal; 3 poles with crossarms and insulators, 4 spine cables, 2 drops per
+  pole, 6 slack loops, 4 ceiling runs, 9 hanging attachments, 4 conduits, 3 junction boxes; the alert layer = base
+  strip on every wall, 3 streaks, 4 red point lights. Calm and hunted differ only in emissive intensity and light
+  intensity. Scene saved with asset materials (in-memory materials would reopen magenta).
 - **Clock:** deadline 2026-12-04 is **16 days** out (measured 2026-11-18 00:45).
 
 ## Documents
@@ -381,6 +393,8 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
   `main` / 21 unpushed, 48 dirty paths, `Assets/Project/TowerKit` holding four prefabs and no materials of their own.
 - **Not verified:** whether the three reference looks in T1 are achievable at the stated cost (the material set has
   never been authored), and every aesthetic claim in §13.3 is a proposal until she sees captures.
-- **Next:** **T1 — the look pocket.** One pocket in `00_TowerKitWorkbench`, three treatments, rendered as
-  first-person captures for her per-dimension verdict. Nothing else starts until that verdict; T2's vocabulary is
-  derived from it. Her decisions are listed in `PLAN.md` §13.12 and `Open questions` 14–16.
+- **Next:** her verdict on T1's captures (rows 6–10 under *Needs her eyes*) — which surface, and whether the alert
+  language reads. Then T2 extracts the piece vocabulary from the treatment she picks (`PLAN.md` §13.4).
+- **What T1 did not do, said plainly:** the geometry is primitives, so nothing in the captures is authored art; the
+  pieces still have to be modelled in T2. Two things I would fix before showing her anything again — cable
+  terminations (several still float or clip) and a readable fixture for the practical lamp.

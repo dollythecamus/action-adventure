@@ -415,6 +415,7 @@ There is no screen-space HUD. The pause/options screen is the only conventional 
 | Console state and link progress | on the console: a world-space label and a ring that fills |
 | Save | an in-world shrine the player uses |
 | Start | an in-world terminal that boots the run |
+| **Being hunted** | **the structure itself** — see §11, rule 2. Alert level is displayed by the building's own lighting, at a scale no HUD could reach: the wall base runs red brighter as a search closes on her, three streaks of light travel the structure's length when pursuit is certain, and the lights begin to pulse. It never acts on her; it shows what the structure already knows. |
 | Dialogue | spatial, attached to the speaker or the object speaking |
 
 Objective phrasing, prompt copy, the shrine's look and the style of the world-space labels: TBD.
@@ -426,12 +427,35 @@ One coherent kit family as the base (Quaternius), with a procedural identity lay
 shaders, some procedural geometry and animated visuals. No photoreal attempts; materials are faceted
 or PBR-lite, and the palette is driven by the lighting.
 
+**Rule 1 — the structure is infrastructure nobody explains.** Power is carried by poles, and the cables
+are tangled far past the point of legibility: too many of them, running between poles and into the walls
+at angles that never resolve into a circuit. Attachments hang off them — boxes, clamps, canisters, things
+with no name — and their purpose is never given and never needed. A player who looks longer does not learn
+what they do; she learns only that they do *something*, and stops asking. This is the tower's character
+and it is also the cheapest density there is: mechanism is authored as things that serve a purpose
+off-screen, so the level is never decorated with explanation.
+
+Consequence for the kit, stated as a rule: detail sits **out of the way** — overhead, at the edges
+beyond the walkable line, behind the route. Nothing in a piece may be labelled, diagrammed or made
+symmetric enough to imply a system the player could finish. No signage that names a machine, no clean
+cable path, no box whose contents are visible.
+
+**Rule 2 — the structure is the interface.** The largest diegetic surface in the game is the building
+itself, and it reports the stealth state at architectural scale. Calm: nothing but ambient work light.
+Suspicion: the strip that runs along the bottom edge of every wall brightens toward red, across the whole
+structure, not just the room she is in. Confirmed pursuit: three streaks of light run the structure's
+length, and the lights begin to pulse, faster and stronger as the pursuit tightens. It is not aggressive
+and it does not act on her — it displays what the structure already knows, so tension rises before
+anything arrives. That makes the alert lighting a load-bearing system rather than an effect, and it means
+every wall piece carries an emissive base strip as part of its construction.
+
 Lighting is coherent with each zone: a URP volume profile for fog, ambient occlusion, bloom, tone
 mapping and skybox, baked or mixed lights per zone, and occlusion culling baked per scene. Particles
-and VFX are part of the identity, not decoration added last.
+and VFX are part of the identity, not decoration added last. At night-saturated levels of darkness the
+alert layer is the only strong colour, which is what makes it read from across the interior.
 
-Which Quaternius pack and version, the procedural visual language (shape family, palette, shader
-look), and the player character's design: TBD.
+Which Quaternius pack and version, the surface treatment the two rules are built on (structural mass,
+plating, or a mix), the palette and the player character's design: TBD.
 
 ## 12. Animation
 
