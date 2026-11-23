@@ -69,12 +69,13 @@ Her replay is the closing evidence.
 
 ## Next action
 
-**Play the `EntryBlockout` draft and judge the look.** Open `Assets/_Project/TowerAuthoring/EntryBlockout.unity`
+**Review the `EntryBlockout` draft and judge the look.** Open `Assets/_Project/TowerAuthoring/EntryBlockout.unity`
 (clean, out of play mode), use the palette's alert preview to step Calm → Search → Pursuit, and look at the
 terrace, the cables and the red takeover. On her verdict, the next build is the **pursuer encounter** in that
 draft — a rigged/modified pursuer prefab with its `.anim` clips (D50), its post marker, the console, and the
-authored surfaces it may walk. A **Verification pass** (drive the palette, walk the critical path, compare cable
-density with the study, prove reload/negative cases) is recommended before that wiring.
+authored surfaces it may walk. A **Verification pass** (drive the palette, walk the critical path with a
+temporary player rig, compare cable density with the study, prove reload/negative cases) is recommended before
+that wiring.
 
 **Stopping point:** authoring milestones built and committed; no playable encounter, no cross-band connector,
 and no human Scene View pass yet.
