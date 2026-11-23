@@ -1,0 +1,145 @@
+{
+  "date": "2026-11-23",
+  "unity": "6000.6.3f1",
+  "baseline": "3693411",
+  "branch": "motor-rewrite",
+  "gate": {
+    "ok": true,
+    "families": [
+      "AsymmetricSpan",
+      "TrayBend",
+      "ReturnLoop"
+    ],
+    "runs": 4,
+    "attachments": 1,
+    "worstEndpointOffsetM": 0.0,
+    "deterministic": true,
+    "badAnchorRejected": true,
+    "pinStable": true,
+    "orphanLockRejected": true,
+    "mantleRotatedAccepted": true,
+    "mantleOriginalRejected": true,
+    "cableLengthM": 8.291368,
+    "corridorM": 11.77,
+    "perMetre": 0.704449236,
+    "seams": 1,
+    "entryOk": true,
+    "serviceOk": true
+  },
+  "recipes": {
+    "validation-section": {
+      "placements": 3,
+      "cables": 4,
+      "ok": true,
+      "revision": "ae60592c6e73f6a211a9389bdc711aed3b1a41d3fa8d6408304d5674ed87fad3"
+    },
+    "service-bend": {
+      "placements": 4,
+      "cables": 4,
+      "ok": true,
+      "revision": "9dc07576b98ac53ffb264fe7789a96227bd31c4c070f24f04f2ed316eddc51bc"
+    },
+    "entry-blockout": {
+      "placements": 5,
+      "cables": 5,
+      "ok": true,
+      "revision": "ea1a889065029b6d4d1becaa7f4093ca9160762a4ef065f4db443c4a03111a59"
+    }
+  },
+  "sceneAudit": {
+    "validation-section": {
+      "fixtures": 23,
+      "lights": 3,
+      "warmLights": 0,
+      "emissive": 20,
+      "nonRedEmissive": 0,
+      "outsideLights": 0,
+      "outsideEmissive": 0,
+      "valid": true,
+      "cables": 4,
+      "placements": 3,
+      "markers": 0,
+      "mantles": 1,
+      "calmRestoreDelta": 0.0
+    },
+    "service-bend": {
+      "fixtures": 31,
+      "lights": 4,
+      "warmLights": 0,
+      "emissive": 27,
+      "nonRedEmissive": 0,
+      "outsideLights": 0,
+      "outsideEmissive": 0,
+      "valid": true,
+      "cables": 4,
+      "placements": 4,
+      "markers": 1,
+      "mantles": 1,
+      "calmRestoreDelta": 0.0
+    },
+    "entry-blockout": {
+      "fixtures": 40,
+      "lights": 5,
+      "warmLights": 0,
+      "emissive": 35,
+      "nonRedEmissive": 0,
+      "outsideLights": 0,
+      "outsideEmissive": 0,
+      "valid": true,
+      "cables": 5,
+      "placements": 5,
+      "markers": 6,
+      "mantles": 1,
+      "calmRestoreDelta": 0.0
+    }
+  },
+  "negativeCases": [
+    "broken-cable-anchor",
+    "orphan-lock",
+    "stale-seam",
+    "missing-boundary",
+    "duplicate-id",
+    "unknown-cable-profile",
+    "alert-unbound-light",
+    "alert-unbound-emissive",
+    "alert-baked-light",
+    "orphan-binding",
+    "manual-reference",
+    "stale-revision"
+  ],
+  "placementDeterminism": {
+    "validation-section": true,
+    "service-bend": true,
+    "entry-blockout": true
+  },
+  "density": {
+    "studyCables": 42,
+    "studyLengthM": 75.66,
+    "studyCorridorM": 10.0,
+    "studyPerMetre": 7.566,
+    "fixtureLengthM": 8.291368,
+    "fixtureCorridorM": 11.77,
+    "fixturePerMetre": 0.704449236,
+    "ratio": 10.7
+  },
+  "playMode": {
+    "scene": "EntryBlockout",
+    "mantleCount": 1,
+    "mantleNormal": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "fixtures": 40,
+    "state": "Calm"
+  },
+  "notVerified": [
+    "human Scene View place/swap/undo",
+    "batch entry point",
+    "rebuild-preservation replay",
+    "critical path with real motor",
+    "reduced-flash render",
+    "support move + reopen",
+    "load during active pursuit (not implemented cross-section)"
+  ]
+}

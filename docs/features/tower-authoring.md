@@ -50,6 +50,17 @@ Fail closed on: unknown schema/catalog/profile IDs, duplicate IDs, missing or no
 - Hand-authored probe survived `Rebuild Active Section` and was then removed.
 - Captures: `Assets/Screenshots/tower-authoring/<section>_{calm,rising,pursuit_peak,pursuit_trough}.png` and `<section>_transition.mp4` (2.4 s, 12 frames).
 
+## Verification (2026-11-23, independent pass)
+
+A separate pass re-ran the gate through the menu (**byte-identical**, `ok:true`), validated all three recipes (3/4/5 placements, 4/4/5 cables; zero diagnostics), checked each scene's `recipeRevision` against its recipe SHA-256, and audited the built scenes. At Pursuit: **entry 40 fixtures / 5 lights / 35 emissives; service 31 / 4 / 27; validation 23 / 3 / 20 — 0 warm lights, 0 non-red emissives, 0 lights or emissives outside the controller**, calm restored exactly. Orphan binding, direct reference into `Generated`, unbound light, unbound emissive, baked light, bad anchor, orphan lock, stale seam and stale revision are all refused; a valid `TowerStableBinding` resolves. Play mode on `EntryBlockout`: 1 mantle at `(-1,0,0)`, 40 fixtures at Calm. Probes and numbers: `docs/tasks/2026-11-23_tower-authoring-verification.md`.
+
+Two qualifications of the as-built claims:
+
+- **Cable density does not match the accepted study.** The study is **42 segments, 75.66 m over 10.0 m = 7.57 m/m**; the fixture is **8.291 m over 11.77 m = 0.70 m/m** (10.7× sparser). The calm capture reads as one dominant cable and empty walls. The architecture's "density at the accepted study's level" gate is therefore not met; the profiles and attachments themselves are sound.
+- **The alert is per scene, not per loaded tower.** `TowerAlertController.state` is per component and defaults to `Calm`; there is no shared state/clock or on-load sampling, so two loaded sections can disagree during Pursuit.
+
+Also: `*-proof.json` leaves `cableCount`, `cableLength`, `catalogRevision` and `seed` at zero (the scenes have 4/4/5 cable runs), and no committed tool contains the warm/unbound audit — those numbers were reproduced by this pass, not by the proof renderer.
+
 ## What it does not do
 
-No pursuer prefab, console wiring or encounter in the draft; no cross-band connector or rising terrace sequence; no runtime cable simulation; no streaming; no prop library; no automatic critical-path decisions. Scene View place/swap/Undo was not hand-driven in the build pass, and cable density has not been compared numerically with the accepted look study. Slice footprint, landmark identity and alert feel remain Chloe's.
+No pursuer prefab, console wiring or encounter in the draft; no cross-band connector or rising terrace sequence; no runtime cable simulation; no streaming; no prop library; no automatic critical-path decisions. Scene View place/swap/Undo was not hand-driven in the build pass. Cable density has now been compared numerically with the accepted study (0.70 vs 7.57 m/m; 10.7× sparser). Slice footprint, landmark identity and alert feel remain Chloe's.

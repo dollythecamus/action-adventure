@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "families": [
+    "AsymmetricSpan",
+    "TrayBend",
+    "ReturnLoop"
+  ],
+  "runs": 4,
+  "attachments": 1,
+  "worstEndpointOffsetM": 0.0,
+  "deterministic": true,
+  "badAnchorRejected": true,
+  "pinStable": true,
+  "orphanLockRejected": true,
+  "mantleRotatedAccepted": true,
+  "mantleOriginalRejected": true,
+  "cableLengthM": 8.291368,
+  "corridorM": 11.77,
+  "perMetre": 0.704449236,
+  "seams": 1,
+  "entryOk": true,
+  "serviceOk": true
+}

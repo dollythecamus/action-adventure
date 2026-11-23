@@ -1,6 +1,6 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-23 (-03) · branch `motor-rewrite` · session log: `docs/sessions/2026-11-23_tower-section-builder.md` · commits `545a848`, `8f46d93`
+Updated: 2026-11-23 09:50 (-03) · branch `motor-rewrite` · session logs: `docs/sessions/2026-11-23_tower-section-builder.md`, `docs/sessions/2026-11-23_tower-authoring-verification.md` · commits `545a848`, `8f46d93`, `3693411`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -34,6 +34,8 @@ bad anchor and orphan lock refused, pin stable, rotated mantle accepted and its 
 0 warm/unbound fixtures at Pursuit on all three scenes. Doc: `docs/features/tower-authoring.md`; architecture
 status: `TOWER_AUTHORING_ARCHITECTURE.md` §5. **Not done:** the playable encounter, a cross-band connector,
 the human Scene View pass, and the density comparison against the accepted look study.
+
+**Independently verified 2026-11-23 (second pass).** The authoring gate re-ran **byte-identical** through the real menu; all three recipes validate (3/4/5 placements, 4/4/5 cables), each scene's `recipeRevision` matches its recipe SHA-256, and placement output is deterministic. At Pursuit every scene has **0 warm lights, 0 non-red emissives, 0 lights or emissives outside the controller** (entry 40/5/35, service 31/4/27, validation 23/3/20) and restores calm exactly; recipe mutants and unbound/baked fixtures are refused; play mode registers the rotated mantle `(-1,0,0)` and 40 fixtures at Calm. **Two gaps found:** cable density is **0.70 m/m against the accepted study's 7.57 m/m (10.7× sparser)**, and the alert controller is **per section**, not the one tower-wide state/clock the architecture specifies. Proof JSONs also omit cable counts and the alert audit. Probes: `docs/tasks/2026-11-23_tower-authoring-verification.md`.
 
 **The pursuer is designed** (D39–D46, one decisions-only pass): a 1 m radial five-leg machine that rears to
 ~1.8 m to strike, three armed limbs spread so there is no safe side, a core light plus rear plus limb-wind-up
@@ -73,12 +75,14 @@ Her replay is the closing evidence.
 (clean, out of play mode), use the palette's alert preview to step Calm → Search → Pursuit, and look at the
 terrace, the cables and the red takeover. On her verdict, the next build is the **pursuer encounter** in that
 draft — a rigged/modified pursuer prefab with its `.anim` clips (D50), its post marker, the console, and the
-authored surfaces it may walk. A **Verification pass** (drive the palette, walk the critical path with a
-temporary player rig, compare cable density with the study, prove reload/negative cases) is recommended before
-that wiring.
+authored surfaces it may walk. The automated half of the verification pass is done
+(`docs/tasks/2026-11-23_tower-authoring-verification.md`); what remains before that wiring is her Scene View
+walk of the critical path with a temporary player rig, batch parity, and a rebuild-preservation replay. **Judge
+the cable density first:** 0.70 m/m here against 7.57 m/m in the study she accepted, so the draft may need a
+density pass before or with the encounter.
 
-**Stopping point:** authoring milestones built and committed; no playable encounter, no cross-band connector,
-and no human Scene View pass yet.
+**Stopping point:** authoring milestones built and committed; automated verification complete (density gap
+open); no playable encounter, no cross-band connector, and no human Scene View pass yet.
 
 ### Phase list
 
@@ -93,8 +97,9 @@ and no human Scene View pass yet.
   slice, not wired to a console.
 - **Tower authoring systems** — **built 2026-11-23** (`545a848`, `8f46d93`): shared section builder, cable
   authoring/baking, unified red alert, second section with a named seam, and the `EntryBlockout` draft with
-  terrace, markers and one authored mantle. Gate green; doc `docs/features/tower-authoring.md`. Playable
-  encounter, cross-band connector and human Scene View pass remain.
+  terrace, markers and one authored mantle. Gate green; doc `docs/features/tower-authoring.md`. Automated
+  verification 2026-11-23 passed the code, alert and mantle checks; **cable density is 0.70 m/m against the
+  study's 7.57 m/m**. Playable encounter, cross-band connector and human Scene View pass remain.
 - **First playable slice: entry blockout → integrated encounter** — `EntryBlockout` draft exists (5 modules,
   5 cable runs, 40 fixtures, 6 markers); pursuer, console and encounter not wired. Footprint, landmark,
   perception and the pursuer modification remain open.
@@ -160,8 +165,9 @@ Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-
 16. **What the pursuer modification changes** — proportions, plating, whether the silhouette survives being seen
     from below, above and across a terrace (D50). The terrace geometry now exists; asked when she looks at it.
 17. **Cable shape and density** — the three profiles (asymmetric span, tray bend, return loop) carry **0.70 m/m**
-    of visible cable; the accepted study has not been measured the same way. Her eye on whether that density and
-    silhouette match the corridor she accepted, and whether the three families read as different objects.
+    of visible cable; the accepted study measures **7.57 m/m** (42 segments, 75.66 m over 10.0 m) — the fixture
+    is **10.7× sparser**. Her eye on whether that density and silhouette match the corridor she accepted, and
+    whether the three families read as different objects.
 
 ## Decisions
 
@@ -270,7 +276,7 @@ by clearing this list.
 | 2026-11-18 | **Pursuer animation** | Procedural only — gait, rear-up, strike, stagger, collapse all solved in code | **superseded 2026-11-22 (D50)**: the discrete actions become `.anim` clips on a rigged body; the gait stays procedural. Neither the rig nor the clips exist yet (`PLAN.md` §13.7) |
 | 2026-11-18 | **Pursuer audio** | None; arrival is a core-light pulse only | Her audio direction (DESIGN §13 is TBD); "the sound of its feet" has no asset behind it |
 | 2026-11-18 | **Bob frequency fix (D48)** | `bobFrequency` **1.6 cycles/s** | Her rate: one asset edit (`FeedbackProfile.bobFrequency`). 1.6 was chosen as the lowest rate that still reads as a step cycle at walk; anything faster reintroduces what she called "high frequency" |
-| 2026-11-23 | **Cable profiles (offload)** | span radius 0.022 / sag 0.55 / budget 1.2 per m · tray radius 0.030 / sag 0.10 / budget 0.9 · loop radius 0.020 / sag 0.42 / budget 0.9; fixture density **0.70 m/m** | Her eye on density and silhouette against the accepted study; each profile is one asset edit (`CableSpan`, `CableTrayBend`, `CableReturnLoop`) |
+| 2026-11-23 | **Cable profiles (offload)** | span radius 0.022 / sag 0.55 / budget 1.2 per m · tray radius 0.030 / sag 0.10 / budget 0.9 · loop radius 0.020 / sag 0.42 / budget 0.9; fixture density **0.70 m/m** | Her eye on density and silhouette against the accepted study; the study measures **7.57 m/m**, 10.7× denser, so this is the first look question. Each profile is one asset edit (`CableSpan`, `CableTrayBend`, `CableReturnLoop`) |
 | 2026-11-23 | **Alert timings (offload)** | transition 0.7 s · blink 1.45 Hz · pulse depth 0.5 · Search strip 1.4 · alert strip 2.0 / streak 3.2 / lamp 1.5 / service 1.0 | Her verdict on the transition and pulse; all in `TowerAlertProfile.asset`, one edit each |
 | 2026-11-23 | **Entry blockout defaults (offload)** | one band: corridor → turn → ribbed run → 8 × 8 m terrace with a 1.1 m parapet → service room; landmark marker at `(12, 4, 16)` | Footprint, pocket count, landmark identity/placement and whether the route rises are hers (open questions 15 and 7) |
 | 2026-11-23 | **Service ledge and mantle (fixture, offload)** | 1.2 m cube in the room, mantle exit on its top, normal local `(0,0,-1)` | Fixture affordance, not a design decision; confirm the ledge reads as a ledge and the mantle is where she would try it |
@@ -286,7 +292,7 @@ by clearing this list.
 | 5 | The tuning rig (F1 overlay, T command mode) | Is the overlay readable at play size, and does click-a-face do what she expects on walls and ceilings? | pending |
 | 6 | Corridor/room look study | Dark structural surfaces and low working light accepted as baseline; no further polish of this prototype. | closed |
 | 7 | Production alert preview | Full red takeover, including every environmental emissive; judge pulse and readability in the reusable fixture system. | **built 2026-11-23** — pending her verdict on the transition and pulse (`TowerAlertProfile`); stills/clip in `Assets/Screenshots/tower-authoring/` |
-| 8 | Cable authoring | Maintain accepted density, vary shape, and prove the anchors and mounts stay attached. | **built 2026-11-23** — pending her eye on density/shape; attachment is gate-proven (0.0000 m endpoint error) |
+| 8 | Cable authoring | Maintain accepted density, vary shape, and prove the anchors and mounts stay attached. | **built 2026-11-23** — attachment is gate-proven (0.0000 m endpoint error); independent check 2026-11-23 measures **0.70 m/m vs the study's 7.57 m/m**, so the density question is real and hers |
 | 9 | `EntryBlockout` draft | Does the route read as the lower-entry slice, does the terrace carry a landmark sightline, and is the one-band draft worth extending? | **pending** — scene open, palette preview; no encounter yet |
 
 ## Evidence
@@ -307,6 +313,14 @@ Current only, from the last measured passes; numbers and commands in the session
   Calm in the same run.
 - **Hand-authored preservation (2026-11-23):** a probe with `TowerStableBinding` (`run-a:wall-bracket`) survived
   `Rebuild Active Section` and was then removed; scene saved after both edits.
+- **Independent verification (2026-11-23, second pass):** the menu gate re-ran byte-identical (`ok:true`); three
+  recipes validate (3/4/5 placements, 4/4/5 cables), scene `recipeRevision` equals recipe SHA-256, placement JSON
+  is deterministic; at Pursuit entry/service/validation show **0 warm lights, 0 non-red emissives, 0 lights or
+  emissives outside the controller** (40/5/35, 31/4/27, 23/3/20) and calm restores at 0.0000; six recipe mutants, three
+  fixture mutants (unbound light/emissive, baked light), orphan binding and direct `Generated` reference are
+  refused, a valid binding resolves; play mode registers 1 mantle at `(-1,0,0)` and 40 fixtures at Calm.
+  **Cable density 0.70 m/m vs the accepted study's 7.57 m/m (10.7× sparser)**; the alert state is per section.
+  Probes: `docs/tasks/2026-11-23_tower-authoring-verification.md`.
 
 - **Movement gate (2026-11-18, in the open editor on `99_MovementSandbox`):** **15 checks, 15 pass** —
   `docs/tasks/2026-11-18_movement-probe.json` (raw) and `docs/tasks/2026-11-18_movement-probe.md` (commands, table).
@@ -336,7 +350,7 @@ Current only, from the last measured passes; numbers and commands in the session
   artifact, not an itch.io deliverable.
 - **Animation:** 0 `.anim` assets still. The pursuer's discrete actions are scheduled as clips on a rigged body
   (D50); that rig does not exist yet, and its gait stays procedural.
-- **Accepted corridor look study:** `11d4432`, `00_TowerLookTest.unity` and `Assets/Screenshots/look/`. Visual reference only. The authoring system now has runtime evidence (gate, alert audit, proof captures); the study itself was not regenerated, and its cable density has not been compared numerically with the new fixture's `0.70 m/m`.
+- **Accepted corridor look study:** `11d4432`, `00_TowerLookTest.unity` and `Assets/Screenshots/look/`. Visual reference only. The authoring system now has runtime evidence (gate, alert audit, proof captures); the study itself was not regenerated, and its measured cable density is **7.57 m/m** against the fixture's `0.70 m/m` (independent check 2026-11-23).
 
 ## Documents
 
@@ -353,6 +367,7 @@ Current only, from the last measured passes; numbers and commands in the session
 | `docs/features/pursuer.md` | the radial five-leg body as built: files, the rules it holds, starting values, what this pass does not do | state of that system as built |
 | `docs/tasks/2026-11-17_pursuer-build.md` | the headless gate's command pair, the 22 checks, and the seven bugs the gate caught | evidence for the 2026-11-18 offload |
 | `docs/tasks/2026-11-18_movement-probe.md` + `.json` | the movement gate: how to run it, the 15 checks, the before/after numbers and the mutation | evidence for the 2026-11-18 defect pass (D48) |
+| `docs/tasks/2026-11-23_tower-authoring-verification.md` + `results.json` + probes | the independent tower authoring verification: commands, per-check numbers, the density comparison and the gaps | evidence for the 2026-11-23 second pass |
 
 **Design-vs-build gap found 2026-11-13:** DESIGN.md §3.6 says the player is "stationary and vulnerable"
 while linking. `HackConsole` does not enforce that — the player can walk away mid-hack and the progress
@@ -365,6 +380,11 @@ The authoring milestones are committed (`545a848`, `8f46d93`; docs `fdf5388`). S
 untouched: existing changes to `Assets/Settings/`, `ProjectSettings/` and `00_TowerKitWorkbench.unity`; the
 untracked `00_TowerInteriorExperiment` showcase, older tower captures and materials, `notes.md`, and the
 intermediate `Assets/Screenshots/tower-authoring/*_transition_NN.png` frames (the clips are committed).
+
+After the build, at **09:26 on 2026-11-23**, the four fixture prefabs and `ValidationSection.unity` were re-saved
+by the open editor. The prefabs are semantically identical (0 differing normalized blocks); the scene gained three
+URP `UniversalAdditionalLightData` components on prefab-instance lights, and `ValidationCatalog.asset` pins the new
+dependency hashes. Commit or revert these deliberately; they are not part of the docs verification commit.
 
 ## Nothing shared
 
@@ -381,9 +401,12 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
 ## Handoff
 
 The tower authoring milestones are built and committed on `motor-rewrite` (`545a848`, `8f46d93`; session
-`docs/sessions/2026-11-23_tower-section-builder.md`, system doc `docs/features/tower-authoring.md`). The
-`EntryBlockout` draft is open in the editor, clean and out of play mode; no player, pursuer or encounter is in
-it. The next move is her look at that draft and the alert transition, then the pursuer encounter (D50 rig and
-clips), or a separate Verification pass first. The look study, workbench and unrelated working-tree changes
-were left alone. The authoring gate and alert audits are build evidence, not independent verification; the
-human Scene View pass, cable-density comparison and reload/negative-fixture checks remain.
+`docs/sessions/2026-11-23_tower-section-builder.md`, system doc `docs/features/tower-authoring.md`). An
+independent verification pass is recorded in `docs/sessions/2026-11-23_tower-authoring-verification.md` and
+`docs/tasks/2026-11-23_tower-authoring-verification.md`: the code, alert, mantle and negative-case checks pass,
+but **cable density is 0.70 m/m against the study's 7.57 m/m** and the alert state is per section rather than
+tower-wide. The editor was left on `ValidationSection`, clean and out of play mode; `EntryBlockout` remains the
+review target. The next move is her look at that draft and the alert transition, with density judged first, then
+the pursuer encounter (D50 rig and clips). The look study, workbench and unrelated working-tree changes were left
+alone. Still unverified: the human Scene View walk, batch parity, the rebuild-preservation replay, the critical
+path with the real motor, reduced-flash, and support-move/reopen.
