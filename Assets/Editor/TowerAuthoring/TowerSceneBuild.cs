@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using ActionAdventure.TowerAuthoring;
+using ActionAdventure.Traversal;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -161,6 +162,27 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
             return old;
         }
 
+        static void BuildMantle(Transform parent, TowerPose pose, TowerMantle spec)
+        {
+            var node = new GameObject("Mantle " + spec.id);
+            node.transform.SetParent(parent, false);
+            node.transform.position = pose.World(spec.volumeCenter);
+            node.transform.rotation = pose.Rotation;
+            var box = node.AddComponent<BoxCollider>();
+            box.isTrigger = true;
+            box.center = Vector3.zero;
+            box.size = spec.volumeSize;
+            var layer = LayerMask.NameToLayer("Mantle");
+            if (layer >= 0) node.layer = layer;
+            var exit = new GameObject("Exit").transform;
+            exit.SetParent(node.transform, false);
+            exit.position = pose.World(spec.exitPoint);
+            var point = node.AddComponent<MantlePoint>();
+            // The catalog normal is local to the part; the builder resolves it into world space here.
+            point.Configure(exit, pose.Rotation * spec.localNormal, spec.reach, spec.bandLow, spec.bandHigh,
+                spec.duration, spec.style, spec.usableFrom);
+        }
+
         static GameObject Stage(TowerResolved section, Scene stage, string revision, TowerReport report)
         {
             var parent = EditorUtility.CreateGameObjectWithHideFlags("Generated", HideFlags.None);
@@ -181,6 +203,8 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                 child.name = module.id;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(child);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(child.transform);
+                if (pose.part.mantles != null)
+                    foreach (var mantle in pose.part.mantles) BuildMantle(child.transform, pose, mantle);
             }
             TowerCableService.Build(section, section.cablePlans, parent, report);
             var markers = new GameObject("Markers");

@@ -61,6 +61,26 @@ namespace ActionAdventure.Traversal
         public float HeightBandHigh { get { return heightBandHigh; } }
         public bool HasExit { get { return exit != null; } }
 
+        /// <summary>
+        /// Authoring hook for the section builder: the catalog stores the mantle in the part's local
+        /// space, so the builder must pass the already-rotated world normal and world exit. This is
+        /// the rotation resolution `TOWER_AUTHORING_ARCHITECTURE.md` calls for; EntryNormal is never
+        /// rotated by this component.
+        /// </summary>
+        public void Configure(Transform exitTransform, Vector3 worldEntryNormal, float grabReach,
+            float bandLow, float bandHigh, float moveDuration, MantleStyle mantleStyle, MantleSource source)
+        {
+            exit = exitTransform;
+            var flat = new Vector3(worldEntryNormal.x, 0f, worldEntryNormal.z);
+            entryNormal = flat.sqrMagnitude < 0.001f ? Vector3.forward : flat.normalized;
+            reach = grabReach;
+            heightBandLow = bandLow;
+            heightBandHigh = bandHigh;
+            duration = moveDuration;
+            style = mantleStyle;
+            usableFrom = source;
+        }
+
         public Vector3 EntryNormal
         {
             get

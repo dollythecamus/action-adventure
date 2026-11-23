@@ -6,6 +6,7 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 using ActionAdventure.TowerAuthoring;
+using ActionAdventure.Traversal;
 
 namespace ActionAdventure.EditorTools.TowerAuthoring
 {
@@ -84,6 +85,38 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
             sb.AppendLine("orphanLockRejected=" + lockRejected);
             ok &= lockRejected;
 
+            var mantleAccepted = false;
+            var mantleOriginalRejected = false;
+            if (resolved.poses.TryGetValue("room-a", out var roomPose) && roomPose.part.mantles != null && roomPose.part.mantles.Length > 0)
+            {
+                var spec = roomPose.part.mantles[0];
+                var worldNormal = roomPose.Rotation * spec.localNormal;
+                var volume = roomPose.World(spec.volumeCenter);
+                var exitWorld = roomPose.World(spec.exitPoint);
+                var probe = new GameObject("Gate Mantle Probe");
+                probe.transform.position = volume;
+                probe.transform.rotation = roomPose.Rotation;
+                try
+                {
+                    var box = probe.AddComponent<BoxCollider>();
+                    box.isTrigger = true;
+                    box.center = Vector3.zero;
+                    box.size = spec.volumeSize;
+                    var exit = new GameObject("Exit").transform;
+                    exit.SetParent(probe.transform, false);
+                    exit.position = exitWorld;
+                    var point = probe.AddComponent<MantlePoint>();
+                    point.Configure(exit, worldNormal, spec.reach, spec.bandLow, spec.bandHigh, spec.duration, spec.style, spec.usableFrom);
+                    var feet = volume + worldNormal * .8f;
+                    feet.y = exitWorld.y - .6f;
+                    mantleAccepted = point.Covers(feet, -worldNormal, out _);
+                    mantleOriginalRejected = !point.Covers(feet, spec.localNormal, out _);
+                }
+                finally { UnityEngine.Object.DestroyImmediate(probe); }
+            }
+            sb.AppendLine("mantleRotatedAccepted=" + mantleAccepted + " mantleOriginalRejected=" + mantleOriginalRejected);
+            ok &= mantleAccepted && mantleOriginalRejected;
+
             var corridor = resolved.poses.Values.Sum(p => Mathf.Max(p.part.occupied.size.x, p.part.occupied.size.z));
             var perMetre = corridor <= 0f ? 0f : resolved.cablePlans.Sum(p => p.length) / corridor;
             sb.AppendLine("cableLengthM=" + resolved.cablePlans.Sum(p => p.length).ToString("0.00", CultureInfo.InvariantCulture) +
@@ -117,6 +150,8 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                 badAnchorRejected = rejected,
                 pinStable,
                 orphanLockRejected = lockRejected,
+                mantleRotatedAccepted = mantleAccepted,
+                mantleOriginalRejected = mantleOriginalRejected,
                 cableLengthM = resolved.cablePlans.Sum(p => p.length),
                 corridorM = corridor,
                 perMetre,

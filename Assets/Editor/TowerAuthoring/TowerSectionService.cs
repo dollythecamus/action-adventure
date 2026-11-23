@@ -201,6 +201,7 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
             {
                 CheckRoutes(resolved, report);
                 CheckGeometry(resolved, report);
+                CheckMantles(resolved, report);
                 if (report.ok)
                 {
                     resolved.sockets.AddRange(TowerCableService.Sockets(resolved));
@@ -329,7 +330,13 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                     occupiedMinM = TowerRecipeIO.Array(p.occupied.min), occupiedMaxM = TowerRecipeIO.Array(p.occupied.max),
                     ports = p.ports.Select(q => new { q.id, q.kind, q.width, q.height, q.internalOnly,
                         atM = TowerRecipeIO.Array(PortTransform(p, q.id).position), yawDeg = NormalYaw(Yaw(PortTransform(p, q.id))) }).ToArray(),
-                    mounts = p.mounts.Select(m => new { m.id, m.kind }).ToArray()
+                    mounts = p.mounts.Select(m => new { m.id, m.kind }).ToArray(),
+                    mantles = (p.mantles ?? Array.Empty<TowerMantle>()).Select(m => new
+                    {
+                        m.id, volumeCenterM = TowerRecipeIO.Array(m.volumeCenter), volumeSizeM = TowerRecipeIO.Array(m.volumeSize),
+                        exitM = TowerRecipeIO.Array(m.exitPoint), normal = TowerRecipeIO.Array(m.localNormal),
+                        m.reach, m.bandLow, m.bandHigh, m.duration, style = m.style.ToString(), usableFrom = m.usableFrom.ToString()
+                    }).ToArray()
                 }).ToArray()
             };
         }
@@ -460,6 +467,47 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                 }
             }
             return solids;
+        }
+
+        static void CheckMantles(TowerResolved resolved, TowerReport report)
+        {
+            var solids = Solids(resolved);
+            foreach (var pose in resolved.poses.Values)
+            {
+                if (pose.part.mantles == null) continue;
+                var ids = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var mantle in pose.part.mantles)
+                {
+                    if (mantle == null || !IsId(mantle.id) || !ids.Add(mantle.id))
+                    {
+                        report.Error("mantle-id", pose.module.id, "mantles.id", "Mantle IDs must be unique lowercase identifiers.");
+                        continue;
+                    }
+                    if (!ValidPoint(mantle.volumeCenter) || !ValidPoint(mantle.volumeSize) || mantle.volumeSize.x <= 0 ||
+                        mantle.volumeSize.y <= 0 || mantle.volumeSize.z <= 0)
+                    {
+                        report.Error("mantle-shape", pose.module.id + "/" + mantle.id, "mantles", "Mantle volume and exit must be finite and non-degenerate.");
+                        continue;
+                    }
+                    if (Mathf.Abs(mantle.localNormal.y) > .01f || new Vector2(mantle.localNormal.x, mantle.localNormal.z).sqrMagnitude < .9f)
+                        report.Error("mantle-normal", pose.module.id + "/" + mantle.id, "mantles.localNormal", "A mantle normal must be horizontal and unit length.");
+                    var exit = pose.World(mantle.exitPoint);
+                    var volume = pose.World(mantle.volumeCenter);
+                    var frame = Quaternion.Euler(0, resolved.recipe.yawDeg, 0);
+                    var origin = TowerRecipeIO.Vector(resolved.recipe.originM);
+                    foreach (var point in new[] { exit, volume })
+                    {
+                        var local = Quaternion.Inverse(frame) * (point - origin);
+                        if (Enumerable.Range(0, 3).Any(i => local[i] < resolved.recipe.boundsM[i] - Coincidence || local[i] > resolved.recipe.boundsM[i + 3] + Coincidence))
+                            report.Error("mantle-bounds", pose.module.id + "/" + mantle.id, "mantles", "Mantle lies outside the section bounds.");
+                    }
+                    var supported = solids.Any(s => Mathf.Abs(s.box.max.y - exit.y) < .02f &&
+                        exit.x >= s.box.min.x - .02f && exit.x <= s.box.max.x + .02f &&
+                        exit.z >= s.box.min.z - .02f && exit.z <= s.box.max.z + .02f);
+                    if (!supported)
+                        report.Error("mantle-exit", pose.module.id + "/" + mantle.id, "mantles.exitPoint", "The authored exit has no structural floor under it.");
+                }
+            }
         }
 
         static void CheckGeometry(TowerResolved section, TowerReport report)

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using ActionAdventure.Player;
+using ActionAdventure.Traversal;
 using ActionAdventure.TowerAuthoring;
 
 namespace ActionAdventure.EditorTools.TowerAuthoring
@@ -29,6 +30,17 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
         public TowerPort[] ports;
         public TowerLane[] lanes;
         public TowerMount[] mounts;
+        public TowerMantle[] mantles;
+    }
+
+    [Serializable]
+    public sealed class TowerMantle
+    {
+        public string id;
+        public Vector3 volumeCenter, volumeSize, exitPoint, localNormal;
+        public float reach = 1.9f, bandLow = -0.2f, bandHigh = 1.2f, duration = .5f;
+        public MantleStyle style = MantleStyle.PullUp;
+        public MantleSource usableFrom = MantleSource.Any;
     }
 
     [Serializable]

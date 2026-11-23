@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using ActionAdventure.Player;
 using ActionAdventure.TowerAuthoring;
+using ActionAdventure.Traversal;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -324,6 +325,17 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                 Across(roomHalf, recessSide, recessStart, -1); Across(roomHalf, recessSide, recessEnd);
                 Across(-roomHalf - Wall, roomHalf + Wall, roomEnd);
                 Across(-roomHalf, -half, 0); Across(half, roomHalf, 0);
+                Box(structure, "Service ledge", new Vector3(1.0f, .6f, 4.2f), new Vector3(1.2f, 1.2f, 1.2f), style.trim);
+                part.mantles = new[]
+                {
+                    new TowerMantle
+                    {
+                        id = "ledge", volumeCenter = new Vector3(1.0f, .6f, 3.55f), volumeSize = new Vector3(1.2f, 1.2f, .12f),
+                        exitPoint = new Vector3(1.0f, 1.2f, 4.2f), localNormal = new Vector3(0f, 0f, -1f),
+                        reach = 1.9f, bandLow = -.2f, bandHigh = 1.2f, duration = .5f,
+                        style = MantleStyle.PullUp, usableFrom = MantleSource.Any
+                    }
+                };
                 part.ports = new[] { Port("in", 0, 0, 180), Port("hide", 2.8f, recessCenter, 90, true) };
                 part.lanes = new[] { Lane("in", "hide", new Vector3(0, 0, recessCenter)) };
                 part.occupied = Occupied(-roomHalf - Wall, recessSide + Wall, 0, roomEnd + Wall);
