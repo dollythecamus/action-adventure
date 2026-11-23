@@ -68,15 +68,21 @@ Her replay is the closing evidence.
 
 ## Next action
 
-**Tower level build · `PLAN.md` §13 · T1 is built, waiting on her verdict.** Her 2026-11-22 direction replaced the
+**Tower level build · `PLAN.md` §13 · T1 second pass is built, waiting on her verdict of the corridor.** Her 2026-11-22 direction replaced the
 style pick with two rules (D51 infrastructure nobody explains, D52 the structure is the interface), and T1 renders
 one pocket three times over three surface treatments — structural mass / maintained machine / bone casing — in a calm
 and a hunted state. `Assets/Editor/TowerLookProbe.cs` generates `00_TowerLookTest.unity` (524 objects, 30 material
 assets under `Assets/_Project/Materials/LookTest/`) and writes **12 captures** to `Assets/Screenshots/look/`,
 `Logs/tower-look-probe.json` for the counts. Compile clean; the harness is regenerable from
 **Action Adventure → Tower Look → Build + Render (T1)**. What it is **not**: finished art — the geometry is
-primitives, so the captures test direction, lighting and the alert language, not the finish. Her verdict per
-surface, then T2 extracts the vocabulary from the treatment she picks.
+primitives, so the captures test direction, lighting and the alert language, not the finish.
+
+**Second pass (D53–D55), built 2026-11-23 00:2x.** Her corrections replaced the three-surface comparison with one
+dark corridor wing: 2.4 m wide, T-junction, lowered ceiling, a full-height hiding crevice with jambs and threshold, a
+ladder that reaches a ceiling hatch, denser floor plating, cables on trays and ceiling runs with wall-to-wall spans and
+**no poles at all**. The alert is now a sequence — warm work light drops, floor line goes red, streaks light, all red
+lights blink on alternating phase — rendered as a **6-second clip** (`Assets/Screenshots/look/tower_alert_transition.mp4`)
+plus five stills. 225 objects, 0 `error CS`.
 
 **Separate gameplay workstream: define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
 slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
@@ -286,11 +292,13 @@ by clearing this list.
 | 3 | The gait, now that it stands | Do the steps read as deliberate, or twitchy? Stride, step duration, lift and foot radius are hers in the profile asset | pending — she is tuning it |
 | 4 | The flee to the ceiling | Is "it leaves the floor and waits" readable as a release, and is 6 s out of the exchange the right patience before it comes back? | pending |
 | 5 | The tuning rig (F1 overlay, T command mode) | Is the overlay readable at play size, and does click-a-face do what she expects on walls and ceilings? | pending |
-| 6 | **Surface A — structural mass** (`Assets/Screenshots/look/A_structural_mass_*.png`) | Dark, undecorated mass with the infrastructure carrying all the detail: does it read as a colossal place nobody explains, or just as dark? | **pending 2026-11-22** |
-| 7 | **Surface B — maintained machine** (`B_maintained_machine_*.png`) | Panel grid and trim: does "maintained" survive contact with the alert layer, or does the panel detail fight the red? | **pending 2026-11-22** |
-| 8 | **Surface C — bone casing** (`C_bone_casing_*.png`) | Pale plating and rust: does the alert read as *light thrown across a pale surface* rather than paint on it? | **pending 2026-11-22** |
-| 9 | **The alert language itself** (any `_hunted` capture) | Do the wall-base strip and the three streaks read as *the structure reporting pursuit*, at 1.6 m and across the pocket? A still cannot show the pulse — say whether the still is enough or whether the pulse has to be seen moving. | **pending 2026-11-22** |
-| 10 | **The infrastructure density** | Is the cable/pole/box density right, too sparse, or too busy — and does it read as "serves some purpose, don't need to know" or as noise? | **pending 2026-11-22** |
+| 6 | ~~Surface A / B / C~~ | **answered 2026-11-22:** A, and it may go darker still. B and C dropped (D53). | closed |
+| 7 | ~~The alert as a still~~ | **answered 2026-11-22:** a still does not answer it. She wants the **transition** — low working light, then all red lights blinking (D54). Rendered as a 6 s clip. | closed |
+| 8 | ~~The infrastructure density~~ | **answered 2026-11-22:** right as it is; "density ok. not more than this" (D55). | closed |
+| 9 | **The corridor wing** (`corridor_lowlight`, `corridor_rising`, `corridor_alert`) | Does a 2.4 m corridor with a lowered stretch read as the tower, and is the low-light state lit well enough to be worth losing? | **pending 2026-11-23** |
+| 10 | **`tower_alert_transition.mp4`** | Watch the 6 s change: does the warm light dropping and every red light blinking sell *being hunted*? Too fast, too slow, too bright? | **pending 2026-11-23** |
+| 11 | **`turn_alert`** | The T junction: does the path read as continuing rather than ending? It is the weakest frame of the set — the corner mass eats the view. | **pending 2026-11-23** |
+| 12 | **`alcove_alert`** | The hiding crevice: would she step into it, and is it dark enough that something could be in there? | **pending 2026-11-23** |
 
 ## Evidence
 
@@ -393,8 +401,9 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
   `main` / 21 unpushed, 48 dirty paths, `Assets/Project/TowerKit` holding four prefabs and no materials of their own.
 - **Not verified:** whether the three reference looks in T1 are achievable at the stated cost (the material set has
   never been authored), and every aesthetic claim in §13.3 is a proposal until she sees captures.
-- **Next:** her verdict on T1's captures (rows 6–10 under *Needs her eyes*) — which surface, and whether the alert
-  language reads. Then T2 extracts the piece vocabulary from the treatment she picks (`PLAN.md` §13.4).
+- **Next:** her read of the corridor wing (rows 9–12 under *Needs her eyes*) — the corridor itself, the 6-second
+  alert clip, the turn and the crevice. Then T2 extracts the piece vocabulary from this wing (`PLAN.md` §13.4): the
+  corridor pieces are straight run, corner, junction, alcove, lowered-ceiling section and the floor-hatch alternate.
 - **What T1 did not do, said plainly:** the geometry is primitives, so nothing in the captures is authored art; the
   pieces still have to be modelled in T2. Two things I would fix before showing her anything again — cable
   terminations (several still float or clip) and a readable fixture for the practical lamp.

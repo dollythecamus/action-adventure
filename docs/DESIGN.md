@@ -352,6 +352,14 @@ orientation space: from within, the player can look up and down and see across t
 walls. Large, distinct landmark structures are visible from all sides across the open interior. The
 objective is at the top of the tower; what it is: TBD.
 
+**Inside a district, the space is corridors, not halls.** The player moves through narrow hallways — 2.4 m
+is the working width — that turn, fork and double back, with stretches that read as maze before they read as
+route. Corridor widths and heights change; a lowered ceiling over one stretch changes the space without
+changing the plan. The geometry is broken by alternates — recesses, alcoves, floor openings, ceiling cavities —
+and these are where the hiding happens: a crevice deep enough to stand in, close enough to the walking line
+that stepping into it is the obvious move, and dark enough that what else might be inside it is unknown. Hiding
+is therefore a property of the level's construction, not a prop placed in a room.
+
 The player ascends through dense, varied terrace districts built along the inner walls. These are not
 continuous curved walkways, nor a sparse chain of destinations joined by an obvious route. Each
 district contains a dense arrangement of spaces and connections. Wider upper bands need more pockets
@@ -427,26 +435,34 @@ One coherent kit family as the base (Quaternius), with a procedural identity lay
 shaders, some procedural geometry and animated visuals. No photoreal attempts; materials are faceted
 or PBR-lite, and the palette is driven by the lighting.
 
-**Rule 1 — the structure is infrastructure nobody explains.** Power is carried by poles, and the cables
-are tangled far past the point of legibility: too many of them, running between poles and into the walls
-at angles that never resolve into a circuit. Attachments hang off them — boxes, clamps, canisters, things
+**Rule 1 — the structure is infrastructure nobody explains.** Power is carried by the structure itself:
+trays and conduit brackets bolted to the walls, runs along the ceilings, and spans between adjacent walls
+that sag across the corridor overhead. There are no free-standing poles anywhere — the building is the frame,
+and a pole in a corridor would be an object standing in the way of the walk. The cables are tangled far past
+the point of legibility: too many of them, at angles that never resolve into a circuit. Attachments hang off them — boxes, clamps, canisters, things
 with no name — and their purpose is never given and never needed. A player who looks longer does not learn
 what they do; she learns only that they do *something*, and stops asking. This is the tower's character
 and it is also the cheapest density there is: mechanism is authored as things that serve a purpose
 off-screen, so the level is never decorated with explanation.
 
-Consequence for the kit, stated as a rule: detail sits **out of the way** — overhead, at the edges
-beyond the walkable line, behind the route. Nothing in a piece may be labelled, diagrammed or made
-symmetric enough to imply a system the player could finish. No signage that names a machine, no clean
-cable path, no box whose contents are visible.
+Consequence for the kit, stated as a rule: detail sits **out of the way** — overhead, at the edges beyond
+the walkable line, and above head height — and every piece of it is doing something. Nothing may be labelled,
+diagrammed or made symmetric enough to imply a system the player could finish: no signage that names a
+machine, no clean cable path, no box whose contents are visible. But **doing nothing is not an option either**:
+a ladder has to reach a hatch, crates have to sit under the panel someone brought them for, a spool has to
+feed a tray. An object that could have been put anywhere reads as clutter however strange it is; an object
+that is evidently in use reads as place. Density is settled: no more of it than a corridor carries now.
 
 **Rule 2 — the structure is the interface.** The largest diegetic surface in the game is the building
 itself, and it reports the stealth state at architectural scale. Calm: nothing but ambient work light.
 Suspicion: the strip that runs along the bottom edge of every wall brightens toward red, across the whole
 structure, not just the room she is in. Confirmed pursuit: three streaks of light run the structure's
-length, and the lights begin to pulse, faster and stronger as the pursuit tightens. It is not aggressive
-and it does not act on her — it displays what the structure already knows, so tension rises before
-anything arrives. That makes the alert lighting a load-bearing system rather than an effect, and it means
+length, and the lights begin to pulse, faster and stronger as the pursuit tightens. **What sells it is the
+change, not the state**: the wing is lit for work, and then it is not — the normal warm light drops as the
+floor line goes red, and every red light in the structure starts blinking on an alternating phase. A player
+who walks into a corridor that has already gone red has missed the best part of the effect. It is not
+aggressive and it does not act on her — it displays what the structure already knows, so tension rises
+before anything arrives. That makes the alert lighting a load-bearing system rather than an effect, and it means
 every wall piece carries an emissive base strip as part of its construction.
 
 Lighting is coherent with each zone: a URP volume profile for fog, ambient occlusion, bloom, tone

@@ -998,6 +998,19 @@ workbench is her authoring scene and is not regenerated, dirtied or captured by 
 
 Cost: ~3 h.
 
+**Resolved, second pass (2026-11-22 23:50–00:30).** She answered the three rows and added four corrections, which
+supersede the three-surface comparison: **A, darker still** (D53); **no poles — cables hang from walls and ceilings
+and span between adjacent walls** (D53); **corridors, narrow and non-straight, some of it maze-like** (D53);
+**denser floor plating** (D53); **the alert must be seen as a transition — low working light, then all red lights
+blinking** (D54); **every prop does a job**, and the geometry carries hiding crevices and corners with unknown
+danger inside them (D55). Density is settled at what the corridor carries — it does not go up.
+
+The harness now builds **one** wing instead of three islands: a 2.4 m corridor with a full-height hiding crevice, a
+lowered-ceiling stretch, a T junction into a second corridor with a ladder to a ceiling hatch, and a chamber with a
+terrace edge, bench and drain. It renders five stills (low light / rising / alert / turn / chamber / crevice) and a
+**6-second transition clip** at 12 fps, encoded to `Assets/Screenshots/look/tower_alert_transition.mp4`. Captures are
+evidence of direction; the pieces still get modelled in T2.
+
 ### 13.4 Phase T2 — extract the vocabulary from the chosen look
 
 The piece set is whatever the chosen pocket needs to be rebuilt plus one connection to a neighbour. Names are

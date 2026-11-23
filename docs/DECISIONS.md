@@ -908,3 +908,72 @@ and §11 rule 2; `PLAN.md` §13 T1 shows the calm and hunted states, T4 builds t
 
 **Still open (Chloe).** The pulse rate and the exact red, and whether the three streaks read as the intended signal
 or as decoration — that verdict is on T1's captures.
+
+---
+
+## D53 — Spaces are corridors, and the infrastructure hangs from the structure (mode B, 2026-11-22)
+
+**Her words (verbatim).** "the poles look completely out of place in this interior. the description of lighting poles
+(literal poles) was the part of the description to not take literally. but as the idea describes the cables have to
+hang from somewhere, ok. they should go attached to walls, traversing also across the ceilings, between adjacent
+walls" · "i want to see narrow hallways and corridors - non-straight paths, some mazes like corridors" · "panels on the
+floor can be more dense for visual interest" · "1. surface A because it's darker. could even be darker to my taste"
+
+**Choice.** Three corrections to T1, all of them mine to have got wrong:
+
+1. **No poles.** The "energy poles" in her brief were the idea of carried power, not a piece of furniture. Cables
+   attach to walls and ceilings and span between adjacent walls; a pole standing in a corridor would be an object in
+   the way of the walk. D51's tangle survives — it hangs from the building instead.
+2. **Corridors, not halls.** 2.4 m is the working width, the path turns and forks rather than opening into a room,
+   and some of it should read as maze before it reads as route. Corridor height changes matter as much as plan does:
+   a lowered ceiling changes a space without moving a wall.
+3. **Surface A, darker still.** The palette baseline is A's structural mass, and the render was not dark enough for
+   her. Dark is the point: the alert layer has to be the only saturated thing in frame.
+
+Floor plating is denser (1 m plates, alternating tones) and is now part of every floor piece, not an afterthought.
+
+**Consequences.** The piece vocabulary in `PLAN.md` §13.4 gains corridor pieces — straight run, corner, junction,
+alcove, lowered-ceiling section — and loses any free-standing prop pose. `DESIGN.md` §8 gains the corridor rule and
+§11 rule 1 is rewritten around the structure as the frame.
+
+---
+
+## D54 — The alert is a transition, not a state (mode B, 2026-11-22)
+
+**Her words (verbatim).** "alert red lights don't read much like the desired. but i'd like to see the transition of the
+environment from a default low light mode, to all red lights blinking- that change would be a big sign of alert"
+
+**Choice.** D52's three states stay as the ladder, but the deliverable changes: what has to work is **the change**, and
+the tell is that the wing is lit for work and then is not. The normal warm lighting drops first, the wall base goes red
+and stays solid, the streaks light, and then **every** red light in the structure blinks on an alternating phase. A
+player who arrives in an already-red corridor has missed the effect, which is why the transition is authored as a
+timed sequence rather than a swapped material.
+
+**Consequences.** The alert is a driver, not a look: one alert value plus a blink clock, and the lighting states are
+functions of both. T1 renders the sequence as a 6-second clip because a still cannot answer this. The system lands at
+`PLAN.md` §13.6 (T4), and it has a hard requirement that came from this: the calm state must be lit well enough to be
+worth losing.
+
+---
+
+## D55 — Every prop does a job, and the geometry hides things (mode B, 2026-11-22)
+
+**Her words (verbatim).** "reading as clutter if they don't have any function at all. like the ladder that goes
+nowhere. but generally yes the props enhance the scene better" · "we can break the walls, floors and ceilings with
+alternates that contain hiding crevases and corners. that in the player could hide in but also unknown dangers" ·
+"3. density ok. not more than this"
+
+**Choice.** Two rules that pull against D51 and sharpen it:
+
+1. **A prop earns its place by being used.** The ladder has to reach a ceiling hatch; the crates sit under the service
+   panel someone brought them for; the spool feeds the tray above it; the drum sits on a drain. Strange is fine;
+   idle is not. An object that could have been put anywhere reads as clutter at any level of detail.
+2. **The geometry hides.** Recesses, alcoves, floor openings and ceiling cavities are part of the construction, sized
+   so the player can stand inside them, close enough to the walking line that stepping in is the obvious move — and
+   dark enough that what else might be in one is unknown. Hiding is a property of the level, not a prop.
+
+Density is settled at what the corridor carries now: it does not go up.
+
+**Consequences.** Every prop placement now has to name what it serves; the piece vocabulary gains the alcove, the
+recessed alternate and the floor opening; and stealth gets its first real affordances (with the perception model still
+open, question 11).

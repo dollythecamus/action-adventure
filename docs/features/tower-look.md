@@ -36,3 +36,23 @@ saturation −6, exposure +0.55. Fog exponential-squared at 0.012.
 **What it is not.** The geometry is primitives, so the captures test direction, lighting and the alert language —
 not finish. Cable terminations are still approximate (some ends float or clip), the practical lamp has no readable
 fixture, and nothing here is a candidate for the kit until T2 authors real pieces.
+
+## Second pass — the corridor wing (2026-11-22 23:50 → 2026-11-23 00:30)
+
+After her verdict on the first pass, the harness builds **one** wing instead of three rooms, on surface A and darker
+(D53–D55):
+
+- **Corridor A** 2.4 m wide, 10 m long, with a full-height hiding crevice in the west wall (jambs, threshold, conduit
+  inside) and a lowered ceiling (6.6 m against 8.0 m) over a 3 m stretch.
+- **A T junction** into **corridor B**, which carries the ladder — and a hatch frame and recess in the ceiling above
+  it, so the ladder goes somewhere.
+- **A chamber** at the east end with a terrace edge, parapet, bench with tool board, and a drain under a drum.
+- **Floor plating** at 1 m with alternating tones, on every floor.
+- **No poles.** A cable tray on brackets along one wall, three ceiling runs, seven spans between the two walls, five
+  drops to junction boxes, five slack loops, six hanging attachments — all attached to the structure.
+- **The alert is a sequence.** `ApplyAlert(island, level, t)` dims the warm work light, brings the floor strip up
+  solid, lights the streaks, and blinks every red light on alternating phase at 1.45 Hz. Stills are taken at
+  (0, t=0), (0.55, t=1.2) and (1, t=2.9); the clip is 72 frames over 6 s at 12 fps.
+
+**Captures:** `corridor_lowlight`, `corridor_rising`, `corridor_alert`, `turn_alert`, `chamber_alert`, `alcove_alert`,
+and `tower_alert_transition.mp4` (1280 × 720, 6 s, 619 KB, H.264). 225 objects, 0 `error CS`.
