@@ -1,5 +1,7 @@
 # Tower look harness — T1
 
+> **Currency 2026-11-23:** the reusable authoring system is now built (`docs/features/tower-authoring.md`). This document remains the record of the look study; its captures are visual reference, not the kit.
+
 The first look test for the tower's terrace pieces: one pocket, built three times over three surface treatments,
 each captured in a calm and a hunted state.
 

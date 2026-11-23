@@ -1,5 +1,7 @@
 # Tower Kit — first authoring workbench
 
+> **Currency 2026-11-23:** this is the earlier four-prefab workbench. The reusable section builder, cables and alert now live in `docs/features/tower-authoring.md`; the four starter prefabs here remain fixtures, not the production kit.
+
 Open `Assets/_Project/Scenes/00_TowerKitWorkbench.unity`, then **Action Adventure → Tower Kit → Open Palette**. Drag `Terrace Bands/Band` from the Hierarchy into **Active band**. Select **Deck**, **Link**, **Wall**, or **Portal**, choose a yaw, and click **Place in Scene view**. The wire preview snaps to a 0.5 m grid at the band's height. Keep the band and its parent at unit scale so the preview matches the piece. Click to place, Esc to stop, and use Unity Undo to remove the last placement. Move or duplicate pieces with the ordinary Unity tools. To inspect one band alone, select it and use Unity's Scene Visibility isolation.
 
 **Add and select terrace band** creates a sibling group at the elevation you enter; it does not create a route to it. The workbench itself contains one example pocket with five linked instances of the four starter prefabs under `Assets/_Project/TowerKit/`. These plain dimensions are test fixtures, not decisions about the playable level. Pieces have simple box colliders; the portal has separate jamb and lintel colliders. The **Create Workbench** menu generates the starter assets and a scene if the scene doesn't already exist. It does not replace the showcase or touch Build Settings.

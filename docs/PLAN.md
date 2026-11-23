@@ -130,7 +130,7 @@ Asset workflow remains: generic blocks for mechanics prototypes; Quaternius is t
 
 The 2026-12-04 deadline remains hard. The former schedule is superseded and must not be used. The movement sprint is complete and accepted. D31–D36 set the slice-first direction; D37 keeps that order while targeting all 18 game requirements plus both cross-class deliverables by the deadline, with a separate estimate required before implementation. The full-height non-playable tower experiment remains separate.
 
-**Measured starting point.** The tracked scenes are the Unity sample scene and `99_MovementSandbox`; no playable tower-slice scene is tracked. The motor is built and accepted, including locomotion, crouch/prone, jump/fall, dash, climb/mantle, wall hang, wall jump and slide. The generated movement sandbox also contains prototype `PlayerCombat`, `SentryDrone`, `HackConsole` and `SecurityDoor` systems. Those are not yet a production level or a full enemy FSM. Cinemachine is installed, but the current player camera is a custom rig. `Vault`, `WallRun`, `Grapple` and `Impact` are unbuilt; the implemented jump is single-jump with coyote/buffer grace, not double jump. The separate dash landing marker was removed and should not be counted as satisfying the brief's "prediction Jump" without clarifying what the rubric means. These facts bound the estimates below; the scene/asset state still needs to be verified at each implementation phase.
+**Measured starting point.** The tracked scenes are the Unity sample scene, `99_MovementSandbox`, and three generated authoring scenes (`ValidationSection`, `ServiceBend`, `EntryBlockout`); no playable tower-slice scene exists. The motor is built and accepted, including locomotion, crouch/prone, jump/fall, dash, climb/mantle, wall hang, wall jump and slide. The generated movement sandbox also contains prototype `PlayerCombat`, `SentryDrone`, `HackConsole` and `SecurityDoor` systems. Those are not yet a production level or a full enemy FSM. Cinemachine is installed, but the current player camera is a custom rig. `Vault`, `WallRun`, `Grapple` and `Impact` are unbuilt; the implemented jump is single-jump with coyote/buffer grace, not double jump. The separate dash landing marker was removed and should not be counted as satisfying the brief's "prediction Jump" without clarifying what the rubric means. These facts bound the estimates below; the scene/asset state still needs to be verified at each implementation phase.
 
 **Planning estimate (not an availability claim).** A slice-first package is estimated at **24 hours**: route/scope baseline 2h; playable slice blockout 6h; one melee pursuer 5h; encounter integration and playtest 4h; Markdown blueprint/design deliverables 3h; verification/freeze 2h; buffer 2h. This covers the first slice and its level-design assignment, not the entire brief.
 
@@ -164,6 +164,7 @@ The level-design document and blueprint (cross-class requirement 19) are include
 | Superseded | All dates, phases and gates from revision 2; see git history for the previous schedule |
 | Built | Bounded movement sandbox: climb + flight comparison; see `docs/features/movement-sandbox.md` |
 | **Done 2026-11-17** | The movement sprint: motor rewrite (S1–S7), five feel rounds (T1–T8), her verdict "i'm satisfied with the movement like this for now". Accepted; the branch is not yet merged to `main` |
+| **Built 2026-11-23** | Tower authoring milestones: shared section builder, cable authoring/baking, unified red alert, second section and `EntryBlockout` draft. Gate green; no playable encounter or cross-band connector. |
 | **Next for level creation** | Prove placement, rearrangement, Undo and independent band inspection with a one-pocket workbench (D47). Verify that saved parts stay reusable. It is not a playable level. |
 | **Then** | Design and block out the playable entry slice for the movement-and-stealth loop; integrate the existing melee pursuer. Actual level functions and playable routes belong here, not in the workbench. |
 
@@ -463,10 +464,7 @@ them as notes on the design above, and rewrite rather than import — the contra
 
 ## 11. Feel pass — her 2026-11-17 playtest change list (mode B)
 
-**Status: recorded, not built.** These are her decisions; the numbers she gave are hers, the numbers I filled in to make
-the section buildable are marked *(my default — override freely)*. Five clauses in her list cannot be implemented two ways
-at once, so they are Q‑A … Q‑E in §11.11 with a recommended reading each; **T1 does not start until she answers them.**
-Everything else in this section is settled.
+**Status: built 2026-11-17 (T1–T8, gated; movement accepted).** This section is kept as the record of her decisions and the build sequence. The numbers she gave are hers, the numbers filled in to make the section buildable are marked *(my default — override freely)*.
 
 Scope note: this is a **tuning pass on the motor built in §10.14 S1–S7**, not a new architecture. The five pieces and the
 state machine stay (`MotorContext`, `IMotorState`, one state per verb, camera policy published by the state). Two things
@@ -926,6 +924,11 @@ Nothing in §12 is waiting on her any more. **T7 and T8 are built and probed** (
 > replaces the prototype-to-art workflow below (the look pocket, vocabulary, blockout and art-pass steps,
 > along with their gates and estimates). The lower-entry slice, pursuer work and Markdown-first
 > level-design deliverable remain in scope; this is not a new commitment on build dates.
+>
+> **Status 2026-11-23:** the shared section builder, cable authoring/baking, unified red alert and the
+> second-section/`EntryBlockout` draft are built and committed (`545a848`, `8f46d93`). No playable encounter or
+> cross-band connector exists yet; see `TOWER_AUTHORING_ARCHITECTURE.md` §5 and
+> `docs/features/tower-authoring.md`.
 
 ### Earlier plan (context, not implementation instructions)
 

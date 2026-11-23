@@ -1,6 +1,6 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-23 (-03) · branch `motor-rewrite` · session log: `docs/sessions/2026-11-22_tower-slice-look-and-pursuer-clips.md`
+Updated: 2026-11-23 (-03) · branch `motor-rewrite` · session log: `docs/sessions/2026-11-23_tower-section-builder.md` · commits `545a848`, `8f46d93`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -18,14 +18,22 @@ movement like this for now". Branch `motor-rewrite` holds all of it, **not merge
 The first playable content target is still: **one playable tower slice** — the lower-tower entry / first-terrace
 district, routed as a rising sequence of dense terrace pockets with a landmark visible ahead, with **one
 melee pursuer** in its initial encounter. The same slice is the level-design assignment's subject (D35),
-authored Markdown-first (D36). **No playable tower scene exists yet**: the only new scene is the
-non-playable `00_TowerInteriorExperiment` showcase, untracked and deliberately outside Build Settings.
-What runs today is still the movement sandbox and its prototype slice.
+authored Markdown-first (D36). **No playable tower scene exists yet.** Three generated authoring scenes
+exist — `ValidationSection`, `ServiceBend`, `EntryBlockout` — and `EntryBlockout` is a **blockout draft with
+markers only**: no player rig, pursuer, console wiring or encounter, and one band rather than a rising
+sequence. The `00_TowerInteriorExperiment` showcase stays untracked and outside Build Settings. What runs
+today is still the movement sandbox and its prototype slice.
 
-**Tower authoring:** the dark corridor/room study and its low working light are accepted as reference. Next
-is reusable section authoring for both Chloe and agents, not polish on the study or its objects. Full alert will
-turn every environmental light and emissive red; cable shapes will vary at the accepted density and require real
-attachment. [Architecture plan](TOWER_AUTHORING_ARCHITECTURE.md) written; implementation not started.
+**Tower authoring is built** (2026-11-23, offload): the shared section builder, cable authoring, unified red
+alert, and the second-section/playable-draft half of the architecture's build order. Three scenes build from
+recipes through one editor service (`ValidationSection`, `ServiceBend`, `EntryBlockout`); `EntryBlockout`
+declares the seam `entry-to-service`; cable runs are `module:socket` anchored and baked; every environmental
+light and emissive is bound to the alert controller and turns red at Pursuit. The gate is green
+(`Logs/TowerAuthoring/authoring-gate.json`): 3 cable families, 0.0000 m endpoint error, deterministic repeat,
+bad anchor and orphan lock refused, pin stable, rotated mantle accepted and its original direction rejected,
+0 warm/unbound fixtures at Pursuit on all three scenes. Doc: `docs/features/tower-authoring.md`; architecture
+status: `TOWER_AUTHORING_ARCHITECTURE.md` §5. **Not done:** the playable encounter, a cross-band connector,
+the human Scene View pass, and the density comparison against the accepted look study.
 
 **The pursuer is designed** (D39–D46, one decisions-only pass): a 1 m radial five-leg machine that rears to
 ~1.8 m to strike, three armed limbs spread so there is no safe side, a core light plus rear plus limb-wind-up
@@ -61,11 +69,15 @@ Her replay is the closing evidence.
 
 ## Next action
 
-**Review the [tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md).** On approval, build only the shared
-section builder in a new validation section. Prove the Unity editing and agent recipe paths before widening scope.
-No more polish or captures of the old look scene are needed to start that tooling milestone.
+**Play the `EntryBlockout` draft and judge the look.** Open `Assets/_Project/TowerAuthoring/EntryBlockout.unity`
+(clean, out of play mode), use the palette's alert preview to step Calm → Search → Pursuit, and look at the
+terrace, the cables and the red takeover. On her verdict, the next build is the **pursuer encounter** in that
+draft — a rigged/modified pursuer prefab with its `.anim` clips (D50), its post marker, the console, and the
+authored surfaces it may walk. A **Verification pass** (drive the palette, walk the critical path, compare cable
+density with the study, prove reload/negative cases) is recommended before that wiring.
 
-**Stopping point:** architecture plan ready for review; no tooling implementation has been authorized.
+**Stopping point:** authoring milestones built and committed; no playable encounter, no cross-band connector,
+and no human Scene View pass yet.
 
 ### Phase list
 
@@ -78,10 +90,13 @@ No more polish or captures of the old look scene are needed to start that toolin
 - **Melee pursuer (body + brain + arena + tuning rig)** — built 2026-11-18, then fixed and instrumented after her
   first look: profile asset for every number, F1/T debug rig, walk-crawl bug fixed. Gate 24/24. Not placed in the
   slice, not wired to a console.
-- **Tower authoring systems** — proposed, not built. Shared section builder first; cable authoring and unified red
-  alert follow; prove a second independent section before bulk authoring.
-- **First playable slice: entry blockout → integrated encounter** — first content use of those tools. Footprint,
-  landmark, perception and the pursuer modification remain open.
+- **Tower authoring systems** — **built 2026-11-23** (`545a848`, `8f46d93`): shared section builder, cable
+  authoring/baking, unified red alert, second section with a named seam, and the `EntryBlockout` draft with
+  terrace, markers and one authored mantle. Gate green; doc `docs/features/tower-authoring.md`. Playable
+  encounter, cross-band connector and human Scene View pass remain.
+- **First playable slice: entry blockout → integrated encounter** — `EntryBlockout` draft exists (5 modules,
+  5 cable runs, 40 fixtures, 6 markers); pursuer, console and encounter not wired. Footprint, landmark,
+  perception and the pursuer modification remain open.
 - **Level-design blueprint and design deliverable** — on the same slice, Markdown-first, with the blueprint drawn
   from the authored section data; the class's own rubric and prior deliverable are still unchecked.
 - **Full-brief remainder** — weapons, ranged enemy and FSM, three bosses, puzzles, diegetic UI, the
@@ -135,12 +150,17 @@ Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-
     gained, information, access) has no decision yet. Being defined forward with her (D44).
 13. **Boss combat depth** — the three arenas are now the game's only mandatory combat, so they carry melee,
     ranged and magic at depth. Their identities stay open, but the depth budget has moved onto them (D44).
-14. **Tower lighting tuning** — the baseline is accepted and full alert is all red. Pulse timing and intensity
-    are for the new fixture system, not a new verdict on the reference study.
-15. **Slice footprint, pocket count and the landmark** — reserve the choices for the first playable blockout,
-    with the section layout visible (see questions 6 and 7).
+14. **Tower lighting tuning** — the baseline is accepted and the full red takeover is built. Pulse rate **1.45 Hz**,
+    pulse depth **0.5**, transition **0.7 s**, Search strip **1.4** and every calm/alert intensity live in
+    `TowerAlertProfile.asset`; her feel call on the transition and pulse.
+15. **Slice footprint, pocket count and the landmark** — the `EntryBlockout` draft now shows one route
+    (corridor → turn → ribbed run → terrace → service room); footprint, pocket count, landmark identity and
+    placement are still hers, with the layout visible.
 16. **What the pursuer modification changes** — proportions, plating, whether the silhouette survives being seen
-    from below, above and across a terrace (D50). Asked when the slice's geometry exists, not before.
+    from below, above and across a terrace (D50). The terrace geometry now exists; asked when she looks at it.
+17. **Cable shape and density** — the three profiles (asymmetric span, tray bend, return loop) carry **0.70 m/m**
+    of visible cable; the accepted study has not been measured the same way. Her eye on whether that density and
+    silhouette match the corridor she accepted, and whether the three families read as different objects.
 
 ## Decisions
 
@@ -249,6 +269,10 @@ by clearing this list.
 | 2026-11-18 | **Pursuer animation** | Procedural only — gait, rear-up, strike, stagger, collapse all solved in code | **superseded 2026-11-22 (D50)**: the discrete actions become `.anim` clips on a rigged body; the gait stays procedural. Neither the rig nor the clips exist yet (`PLAN.md` §13.7) |
 | 2026-11-18 | **Pursuer audio** | None; arrival is a core-light pulse only | Her audio direction (DESIGN §13 is TBD); "the sound of its feet" has no asset behind it |
 | 2026-11-18 | **Bob frequency fix (D48)** | `bobFrequency` **1.6 cycles/s** | Her rate: one asset edit (`FeedbackProfile.bobFrequency`). 1.6 was chosen as the lowest rate that still reads as a step cycle at walk; anything faster reintroduces what she called "high frequency" |
+| 2026-11-23 | **Cable profiles (offload)** | span radius 0.022 / sag 0.55 / budget 1.2 per m · tray radius 0.030 / sag 0.10 / budget 0.9 · loop radius 0.020 / sag 0.42 / budget 0.9; fixture density **0.70 m/m** | Her eye on density and silhouette against the accepted study; each profile is one asset edit (`CableSpan`, `CableTrayBend`, `CableReturnLoop`) |
+| 2026-11-23 | **Alert timings (offload)** | transition 0.7 s · blink 1.45 Hz · pulse depth 0.5 · Search strip 1.4 · alert strip 2.0 / streak 3.2 / lamp 1.5 / service 1.0 | Her verdict on the transition and pulse; all in `TowerAlertProfile.asset`, one edit each |
+| 2026-11-23 | **Entry blockout defaults (offload)** | one band: corridor → turn → ribbed run → 8 × 8 m terrace with a 1.1 m parapet → service room; landmark marker at `(12, 4, 16)` | Footprint, pocket count, landmark identity/placement and whether the route rises are hers (open questions 15 and 7) |
+| 2026-11-23 | **Service ledge and mantle (fixture, offload)** | 1.2 m cube in the room, mantle exit on its top, normal local `(0,0,-1)` | Fixture affordance, not a design decision; confirm the ledge reads as a ledge and the mantle is where she would try it |
 
 ## Needs her eyes — design / satisfaction review
 
@@ -260,12 +284,28 @@ by clearing this list.
 | 4 | The flee to the ceiling | Is "it leaves the floor and waits" readable as a release, and is 6 s out of the exchange the right patience before it comes back? | pending |
 | 5 | The tuning rig (F1 overlay, T command mode) | Is the overlay readable at play size, and does click-a-face do what she expects on walls and ceilings? | pending |
 | 6 | Corridor/room look study | Dark structural surfaces and low working light accepted as baseline; no further polish of this prototype. | closed |
-| 7 | Production alert preview | Full red takeover, including every environmental emissive; judge pulse and readability in the reusable fixture system. | pending implementation |
-| 8 | Cable authoring | Maintain accepted density, vary shape, and prove the anchors and mounts stay attached. | pending implementation |
+| 7 | Production alert preview | Full red takeover, including every environmental emissive; judge pulse and readability in the reusable fixture system. | **built 2026-11-23** — pending her verdict on the transition and pulse (`TowerAlertProfile`); stills/clip in `Assets/Screenshots/tower-authoring/` |
+| 8 | Cable authoring | Maintain accepted density, vary shape, and prove the anchors and mounts stay attached. | **built 2026-11-23** — pending her eye on density/shape; attachment is gate-proven (0.0000 m endpoint error) |
+| 9 | `EntryBlockout` draft | Does the route read as the lower-entry slice, does the terrace carry a landmark sightline, and is the one-band draft worth extending? | **pending** — scene open, palette preview; no encounter yet |
 
 ## Evidence
 
 Current only, from the last measured passes; numbers and commands in the session logs and task docs.
+
+- **Tower authoring gate (2026-11-23, `Run Authoring Gate`):** **ok: true** — 3 cable families, 4 runs, 1 hanging
+  attachment, worst endpoint offset **0.0000 m**, deterministic repeat, bad anchor rejected, pin stable across a
+  reseed, orphan lock rejected, rotated mantle accepted / original direction rejected, **8.29 m** cable over
+  **11.77 m** corridor (**0.70 m/m**), 1 seam, both extra sections `ok: true` —
+  `Logs/TowerAuthoring/authoring-gate.json`.
+- **Alert gate (2026-11-23, edit-mode evaluator on each built scene):** at Pursuit — entry **5 lights / 0 warm /
+  0 unbound / 0 warm emissives / 40 fixtures**; service **4 / 0 / 0 / 0 / 31**; validation **3 / 0 / 0 / 0 / 23**.
+  Calm restored after each probe. Stills and 2.4 s clips: `Assets/Screenshots/tower-authoring/`; proof reports
+  `Logs/TowerAuthoring/<section>-proof.json`.
+- **Mantle rotation, play mode (`EntryBlockout`):** one `MantlePoint` registered with `EntryNormal (-1,0,0)` — the
+  room is placed at yaw 90 from a local normal of `(0,0,-1)` — and the alert controller reported 40 fixtures at
+  Calm in the same run.
+- **Hand-authored preservation (2026-11-23):** a probe with `TowerStableBinding` (`run-a:wall-bracket`) survived
+  `Rebuild Active Section` and was then removed; scene saved after both edits.
 
 - **Movement gate (2026-11-18, in the open editor on `99_MovementSandbox`):** **15 checks, 15 pass** —
   `docs/tasks/2026-11-18_movement-probe.json` (raw) and `docs/tasks/2026-11-18_movement-probe.md` (commands, table).
@@ -287,13 +327,15 @@ Current only, from the last measured passes; numbers and commands in the session
   `Wall North` and resolve their authored surfaces; the `Pursuer Debug` object's body, brain, surface set and camera
   are wired, and the body points at `PursuerProfile.asset`.
 - **Compile:** 0 `error CS` on the same builds (`Logs/build-probe-player22.log`).
-- **Scenes:** `01_PursuerArena.unity` (new, regenerable from `PursuerArenaBuilder`), `99_MovementSandbox.unity`
-  (regenerable from `MovementSandboxBuilder`), the untracked `00_TowerInteriorExperiment.unity`.
+- **Scenes:** `01_PursuerArena.unity`, `99_MovementSandbox.unity` (regenerable from `MovementSandboxBuilder`), the
+  untracked `00_TowerInteriorExperiment.unity`, and the three generated authoring scenes
+  `ValidationSection.unity`, `ServiceBend.unity`, `EntryBlockout.unity` (all built from recipes, not hand-edited).
+  None of the authoring scenes contains a player, pursuer or playable encounter.
 - **Player build:** `Builds/pursuer-probe/PursuerProbe.x86_64`, 108 MB, **gitignored** (`/Builds/`) — a probe
   artifact, not an itch.io deliverable.
 - **Animation:** 0 `.anim` assets still. The pursuer's discrete actions are scheduled as clips on a rigged body
   (D50); that rig does not exist yet, and its gait stays procedural.
-- **Accepted corridor look study:** `11d4432`, `00_TowerLookTest.unity` and `Assets/Screenshots/look/`. Visual reference only. It does not demonstrate correctly anchored cables or full-red fixture takeover. The architecture plan has document checks, not runtime evidence.
+- **Accepted corridor look study:** `11d4432`, `00_TowerLookTest.unity` and `Assets/Screenshots/look/`. Visual reference only. The authoring system now has runtime evidence (gate, alert audit, proof captures); the study itself was not regenerated, and its cable density has not been compared numerically with the new fixture's `0.70 m/m`.
 
 ## Documents
 
@@ -302,8 +344,9 @@ Current only, from the last measured passes; numbers and commands in the session
 | `docs/DESIGN.md` | the design as it is; edited in place, `TBD` marks open slots | claims to win over any other project file that disagrees, and is never edited as a log — no dates, no revision lines, `TBD` for every open slot. Whether its uncommitted-code-derived numbers still hold is re-checked against the artifact, not against this table. |
 | `docs/DECISIONS.md` | reasoning, alternatives, dates behind a choice | history; a decision here does not override DESIGN.md |
 | `docs/PLAN.md` | the build plan | intent; superseded where DESIGN.md differs |
-| `docs/TOWER_AUTHORING_ARCHITECTURE.md` | reusable section builder, cable authoring and alert lighting proposal | next tower tooling plan; not built |
+| `docs/TOWER_AUTHORING_ARCHITECTURE.md` | reusable section builder, cable authoring and alert lighting architecture | tooling architecture; §5 is the as-built state (built 2026-11-23) and supersedes the planning-only status |
 | `docs/features/*.md` | what is built, and how it was verified | state of a system as built |
+| `docs/features/tower-authoring.md` | the as-built catalog, cable families, alert controller, sections, markers, mantle emission, validation rules and evidence | state of the tower authoring tooling as built 2026-11-23 |
 | `docs/sessions/*.md` | one file per session: the dated record — requirements, status as it changed, evidence, superseded next-actions | history; consolidated into this file at each close, never authoritative for current state |
 | `docs/tasks/*.md` | the probes behind one change: commands and their numbers | evidence for the session that wrote it |
 | `docs/features/pursuer.md` | the radial five-leg body as built: files, the rules it holds, starting values, what this pass does not do | state of that system as built |
@@ -315,10 +358,12 @@ while linking. `HackConsole` does not enforce that — the player can walk away 
 simply pauses out of range. Either the code enforces the cost or DESIGN.md drops the claim; that is a
 design decision, not a mechanical one.
 
-## Uncommitted at architecture-plan checkpoint
+## Working tree after the authoring build
 
-Outside the plan: existing changes to `Assets/Settings/`, `ProjectSettings/`, and `00_TowerKitWorkbench.unity`;
-untracked showcase scene, materials, older tower captures, folder metadata and `notes.md`. Left untouched.
+The authoring milestones are committed (`545a848`, `8f46d93`; docs `fdf5388`). Still outside the plan and
+untouched: existing changes to `Assets/Settings/`, `ProjectSettings/` and `00_TowerKitWorkbench.unity`; the
+untracked `00_TowerInteriorExperiment` showcase, older tower captures and materials, `notes.md`, and the
+intermediate `Assets/Screenshots/tower-authoring/*_transition_NN.png` frames (the clips are committed).
 
 ## Nothing shared
 
@@ -334,4 +379,10 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
 
 ## Handoff
 
-The [tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md) is written. Implementation and Unity verification are pending; the existing reference scene, edited workbench and unrelated working-tree changes were left alone. For earlier changes and observations see the session log. Read-only review complete (`deleg_8fc86867`, session `local-9b056c99d66f8c76baecbb991eb3ba772ad5b4848fba172030c92858404b3354`); its four plan gaps are addressed. Build gates remain unrun.
+The tower authoring milestones are built and committed on `motor-rewrite` (`545a848`, `8f46d93`; session
+`docs/sessions/2026-11-23_tower-section-builder.md`, system doc `docs/features/tower-authoring.md`). The
+`EntryBlockout` draft is open in the editor, clean and out of play mode; no player, pursuer or encounter is in
+it. The next move is her look at that draft and the alert transition, then the pursuer encounter (D50 rig and
+clips), or a separate Verification pass first. The look study, workbench and unrelated working-tree changes
+were left alone. The authoring gate and alert audits are build evidence, not independent verification; the
+human Scene View pass, cable-density comparison and reload/negative-fixture checks remain.

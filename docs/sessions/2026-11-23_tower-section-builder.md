@@ -30,11 +30,17 @@ Baseline `9b0ee91`. Scope: shared section authoring plus one disposable validati
 **Evidence produced in this session**
 
 - Compile: zero `error CS` after the last edit; `refresh_unity` + `Logs/Editor.log` clean.
-- Builds: `ValidationSection.unity` (40 fixtures, 5 lights, 35 emissive, 4 cable runs), `ServiceBend.unity` (31 fixtures, 4 lights, 27 emissive), `EntryBlockout.unity` (40 fixtures, 5 lights, 35 emissive). All three built through the menu, not by hand.
+- Builds: `ValidationSection.unity` (23 fixtures, 3 lights, 20 emissive, 4 cable runs), `ServiceBend.unity` (31 fixtures, 4 lights, 27 emissive), `EntryBlockout.unity` (40 fixtures, 5 lights, 35 emissive). All three built through the menu, not by hand.
 - `Logs/TowerAuthoring/authoring-gate.json` — **ok: true**: 3 cable families, 4 runs, 1 hanging attachment, worst endpoint offset **0.0000 m**, deterministic repeat, bad anchor rejected, pin stable across a reseed, orphan lock rejected, **rotated mantle accepted and the original unrotated direction rejected**, **8.29 m** cable over **11.77 m** corridor (**0.70 m/m**), 1 seam, both extra sections valid.
 - Alert runtime gate on each scene (edit mode, same evaluator): entry **lights 5, warm 0, unbound 0, emissiveWarm 0, 40 fixtures**; service **4/0/0/0/31**; validation **3/0/0/0/23**; state restored to `Calm`.
 - Play mode on `EntryBlockout`: `MantlePoint.All` registered **1** point with `EntryNormal (-1.00, 0.00, 0.00)` — the room is placed at yaw 90 and the authored local normal is `(0,0,-1)`, so the rotation resolution is proven in the built scene, not only in the gate. The alert controller reported 40 fixtures and `Calm` in the same run.
 - Captures: `Assets/Screenshots/tower-authoring/<section>_{calm,rising,pursuit_peak,pursuit_trough}.png` plus a 2.4 s, 12-frame transition clip per section; proof reports in `Logs/TowerAuthoring/<section>-proof.json`.
 
 **Not done, deliberately.** The playable section is a **blockout draft**: markers exist for the pursuer, console, gate and landmark, but no pursuer prefab, console wiring or encounter is in it — the pursuer's body modification and `.anim` clips are still open (D50), and slice footprint/landmark identity are Chloe's. There is no cross-band connector, so the draft is one band, not a rising sequence. Scene View place/swap/Undo was not exercised by a human hand in this pass; the gate covers recipe-level swap/pin and rebuild preservation. Independent Verification and final ledger/plan bookkeeping remain separate stages.
+
+## Docs consolidation (2026-11-23)
+
+Requirement (verbatim): "when the milestones are done, then write project docs updates and commit it".
+
+Updated in the docs commit after the build commits: `PROJECT_LEDGER.md` (status, next action, phase list, evidence, documents table, handoff, taste debt, needs-her-eyes, working tree), `PLAN.md` (§6 status row, §11 status, §13 tooling status), `TOWER_AUTHORING_ARCHITECTURE.md` (status, command boundary, data-contract heading, §5 as built), new `docs/features/tower-authoring.md`, and currency notes on `docs/features/tower-kit.md` and `docs/features/tower-look.md`. Build commits `545a848`, `8f46d93`; the docs commit follows them.
 
