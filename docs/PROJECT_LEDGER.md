@@ -1,9 +1,9 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-18 18:50 (-03) · branch `motor-rewrite`; HEAD is a **docs commit** (this file + the movement
-session log) on top of `9403bb4` (her pursuer-gait data), `426500e` (the movement-defect pass, D48) and `dd76712`
-(the tower-kit workbench, another workstream) · last session logs:
-`docs/sessions/2026-11-18_movement-bugs-bob.md` and `docs/sessions/2026-11-18_tower-kit.md`
+Updated: 2026-11-22 23:20 (-03) · branch `motor-rewrite`; HEAD `c88d93e` is a **docs commit** (the movement-defect
+pass + ledger) on top of `9403bb4` (her pursuer-gait data), `426500e` (the movement-defect pass, D48) and `dd76712`
+(the tower-kit workbench, another workstream) · last session log:
+`docs/sessions/2026-11-22_tower-slice-look-and-pursuer-clips.md`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -15,8 +15,9 @@ superseded next-actions — those live in the session logs and in git. Reasoning
 
 **Active**, working a slice-first plan against a hard deadline. The movement work is **closed and
 accepted** — the motor rewrite plus eight feel rounds, her verdict 2026-11-17: "i'm satisfied with the
-movement like this for now". Branch `motor-rewrite` holds all of it — **30 commits ahead of `main`, 0 behind, not merged**, and
-10 of those commits are **unpushed** against `origin/motor-rewrite`. The merge is hers
+movement like this for now". Branch `motor-rewrite` holds all of it — **41 commits ahead of `main`, 0 behind, not merged**, and
+21 of those commits are **unpushed** against `origin/motor-rewrite` (both counts re-measured by the
+nightly review 2026-11-18 21:00; the 30/10 this line carried before were stale). The merge is hers
 (`mode-b-2026-11-13` is the revert point).
 
 The next build is fixed by D31–D34: **one playable tower slice** — the lower-tower entry / first-terrace
@@ -25,6 +26,13 @@ melee pursuer** in its initial encounter. The same slice is the level-design ass
 authored Markdown-first (D36). **No playable tower scene exists yet**: the only new scene is the
 non-playable `00_TowerInteriorExperiment` showcase, untracked and deliberately outside Build Settings.
 What runs today is still the movement sandbox and its prototype slice.
+
+**The level work changed shape on 2026-11-22 (D49).** She saw the four starter kit prefabs — Deck, Link, Wall,
+Portal — and rejected them: "i see the kit. it sucks. it's just the most basic boring grey pieces. needs better". Her
+order inverts the kit-then-level sequence: build the first slice with the pieces we want on it and find the aesthetic
+there, then extract the kit from it. `PLAN.md` §13 is the plan (phases T1–T6, ~36–44 h), and its first step decides
+the look on rendered captures of one pocket rather than on description. The four prefabs stay in the tree as
+fixtures and are replaced at T2, not before.
 
 **The pursuer is designed** (D39–D46, one decisions-only pass): a 1 m radial five-leg machine that rears to
 ~1.8 m to strike, three armed limbs spread so there is no safe side, a core light plus rear plus limb-wind-up
@@ -60,15 +68,22 @@ Her replay is the closing evidence.
 
 ## Next action
 
-**Level creation · 2026-11-18 · Mode B (human pass).** Chloe is dissatisfied with the earlier tower scene and asks for better level-building tools: create reusable modular pieces to assemble the tower layer by layer. D47 (tower kit) settles the first authoring loop: one terrace band at a time, in a separate one-pocket workbench. The 180 m showcase is too short as a scale reference; wider upper bands need more pockets and connections, not just wider spacing. Overall dimensions and playable functions are still open. The workshop scene and four starter prefabs now exist; a Unity editor probe read 5/5 prefab links and 5 → 6 → 5 pieces on placement and Undo. Tower kit and decision docs committed in `dd76712`. The rerun of the editor guard probe accepted unit-scale bands, rejected scaled bands and parents, and disarmed placement with no band. Next: try the actual Scene view controls. Independent review complete; placement now respects other Scene view controls, disarms on invalid band, and requires unit band/parent scale. Review was dispatched from session `local-dee7a3d121f5d07a0ac71028f6889f5bcd0f2427104c68650e2500a4f7f64489` (dispatch `deleg_2a139f78`). Checkpoint `tuning/2026-11-18-tower-kit` → `14ee773900eb07036378e8d80aedd329ccc332dd`; the untracked showcase and existing tuning work are outside the checkpoint and untouched. See `docs/sessions/2026-11-18_tower-kit.md` for the handoff.
+**Tower level build · `PLAN.md` §13 · next is T1, the look pocket.** Her 2026-11-22 verdict reorders the work (D49):
+the four starter prefabs (Deck, Link, Wall, Portal) are fixtures, the first slice is built with the pieces we want on
+it, and the kit is **extracted from that slice** rather than perfected beforehand. T1 is one terrace pocket in
+`00_TowerKitWorkbench` rendered in three reference looks — brutalist concrete / industrial sci-fi / bone-white
+machine-plating — as first-person captures at 1.6 m, for her verdict **per dimension** (surface, palette, lighting,
+silhouette, detail budget). Nothing beyond T1 starts until that verdict, because T2's piece vocabulary is derived from
+it. The 2026-11-18 kit's Scene-view mouse test folds into T1 and is no longer a separate action. T3–T6 then run
+blockout → art pass → the modified pursuer with its `.anim` clips (D50) → `docs/LEVEL_DESIGN.md`.
 
 **Separate gameplay workstream: define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
 slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
 loop pays a player with come before the blockout, not after it.
 
-Then the rest of the *Next* row of `PLAN.md` §6, now minus its pursuer: build the playable entry-slice blockout
-and place this pursuer in its initial encounter (console shutdown wiring, `PursuerBody.Shutdown()` already
-exists and is unused). Neither is a go taken by this pass — starting either is hers to say.
+Then the rest of the *Next* row of `PLAN.md` §6, now minus its pursuer: the slice's blockout and the pursuer's
+placement in its initial encounter are T3 and T5 of §13, so they are no longer separate next actions. Neither is a go
+taken by this pass — starting T1 is hers to say, and T2–T6 each wait on her gate.
 
 Also hers, separately: the **`motor-rewrite` → `main` merge**.
 
@@ -90,10 +105,11 @@ needs her decision is reached.
 - **Melee pursuer (body + brain + arena + tuning rig)** — built 2026-11-18, then fixed and instrumented after her
   first look: profile asset for every number, F1/T debug rig, walk-crawl bug fixed. Gate 24/24. Not placed in the
   slice, not wired to a console.
-- **First playable slice: entry blockout → integrated encounter** — **next**; scope set by D31–D34, details
-  open. The pursuer body it depends on now exists.
-- **Level-design blueprint and design deliverable** — on the same slice (D35), Markdown-first (D36); the
-  class's own rubric and prior deliverable are still unchecked.
+- **First playable slice: entry blockout → integrated encounter** — **next**, planned as `PLAN.md` §13 (T1 look
+  pocket → T2 vocabulary → T3 blockout → T4 art pass → T5 pursuer → T6 the graded document). Scope set by D31–D34;
+  look direction, footprint, landmark and the pursuer's modification open.
+- **Level-design blueprint and design deliverable** — on the same slice (D35), Markdown-first (D36), written at
+  `PLAN.md` §13 T6 after the slice's art pass; the class's own rubric and prior deliverable are still unchecked.
 - **Full-brief remainder** — weapons, ranged enemy and FSM, three bosses, puzzles, diegetic UI, the
   animation set (3 enemies + 1 boss, 8 actions), remaining traversal verbs, start/save, endgame, five
   optional mechanics, kit import, lighting and shaders, build and itch.io delivery. Per-row evidence and
@@ -129,9 +145,11 @@ Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-
    (D32/D34 leave it open).
 7. **Landmark identity and placement** — what the visible landmark *is* (D34 fixes only that one exists
    ahead).
-8. **Pursuer — numbers only** — D39–D46 settle body, posture, telegraph, armed-limb layout, surface rule,
-   both endings, the vertical flee and the dodge rule. Health, speed, damage, wind-up length, arc and reach are
-   tuning, moved in a later human pass once it is playable.
+8. **Pursuer — body modification, then clip assets, then numbers** — D39–D46 settle posture, telegraph, armed-limb
+   layout, surface rule, both endings, the vertical flee and the dodge rule, but the body itself is open again: on
+   2026-11-22 she asked for "some modification" and for animation clip assets (D50; `DESIGN.md` §5.1 and §12;
+   `PLAN.md` §13.7). Health, speed, damage, wind-up length, arc and reach stay tuning, moved in a later human pass
+   once it is playable.
 9. **Cut list and per-phase split** — D37 fixes the target, not the order or what gets cut.
 10. **Level-design assignment rubric** — the class's required blueprint/document format is unchecked;
     D36 defers only the Notion gap.
@@ -143,6 +161,12 @@ Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-
     gained, information, access) has no decision yet. Being defined forward with her (D44).
 13. **Boss combat depth** — the three arenas are now the game's only mandatory combat, so they carry melee,
     ranged and magic at depth. Their identities stay open, but the depth budget has moved onto them (D44).
+14. **Tower art direction** — which reference look the pieces take, and per dimension (surface, palette, lighting,
+    silhouette, detail budget). Decides T1's gate and everything derived from it (D49; `PLAN.md` §13.3, §13.12 Q1).
+15. **Slice footprint, pocket count and the landmark** — both were already open (questions 6 and 7); `PLAN.md` §13
+    answers them by building T3 rather than on paper, so her calls arrive with geometry in front of her.
+16. **What the pursuer modification changes** — proportions, plating, whether the silhouette survives being seen
+    from below, above and across a terrace (D50). Asked when the slice's geometry exists, not before.
 
 ## Decisions
 
@@ -184,6 +208,7 @@ optional undercurrent after D22 and are recorded in the session logs, not here.
 - 2026-11-18 — **every pursuer number moved into `PursuerProfile.asset`**, and a debug rig (F1 overlay, T command mode with click-a-face travel) was added, on her ask; the walking-crawl bug (reach limit applied to locomotion) was fixed the same pass.
 - 2026-11-18 — **the pursuer is built** (offload, her scope answer): body + brain + an authored-surface test arena in `01_PursuerArena`; block-body primitives; procedural animation; console wiring and slice placement left to the encounter phase.
 - 2026-11-18 — **D48**: three movement defects fixed as defects — a no-input sprint brakes at `groundAcceleration`, a mantle grab is legal only from in front of the authored face, the mantle camera never turns past 90°, and the walk bob's rate is `FeedbackProfile.bobFrequency` (1.6 Hz default). Probe 15/15 after reproducing all three; her replay is the closing evidence.
+- 2026-11-22 — **D49**: **the kit is extracted from the first slice, not designed before it.** Four grey starter prefabs are fixtures; the first slice is built with the pieces she wants and the vocabulary comes out of it. Look decided on rendered captures of one pocket, per dimension. **D50**: the pursuer's discrete actions become **`.anim` clips on a rigged body**; the gait stays procedural; its body's modification is open (a "some modification" she named). Plan: `PLAN.md` §13, ~36–44 h.
 
 ## Issues
 
@@ -224,6 +249,8 @@ and a false alarm stays as `declined` so a later session can tell "we looked and
 | 2026-11-18 | "wall climbing bug: when i'm up on the wall and on the edge where the mantle lands, if i press space to jump- it's like the mantle and climbing position locks go in effect again, even that it seems i'm not looking at the wall at all- i'm above the wall- then the camera locks and spins the camera 180 degrees backwards or back to that mantle position" | friction | **fixed 2026-11-18 — built (D48)**: `MantlePoint.Covers` now requires her feet to be on the outward side of the authored face, and the mantle camera never turns yaw more than 90°. Probe: Space on the landing was `Climb` + `Mantle` with a **180.0°** turn → now `Air`, **0.0°**, and a grab from the approach step still starts the climb; guard mutated out goes red. Evidence `docs/tasks/2026-11-18_movement-probe.md` |
 | 2026-11-18 | "walk bobbing: … no matter what i tune in the settings, the actual frequency of bobs doesn't change. changing the smoothing and exponent seem affect the amplitude but not the frequency. the problem of weird looking bobs is high frequency, frequency of this subtle movement feedback needs to be lower" | polish | **fixed 2026-11-18 — built (D48)**: `FeedbackProfile.bobFrequency` (cycles/s, default 1.6) now drives the pose phase; it was `speed × 1.6` turns/m. Probe: camera **6.47 Hz → 1.47 Hz**, and **3.24 Hz** when the setting is doubled at runtime. Her rate is one asset edit; evidence `docs/tasks/2026-11-18_movement-probe.md` |
 
+| 2026-11-22 | "i see the kit. it sucks. it's just the most basic boring grey pieces. needs better" | blocks-use | **accepted 2026-11-22 — scheduled** (D49): `PLAN.md` §13 T1–T2 replace the four starter prefabs; the look is decided on rendered captures of one pocket, per dimension, before the vocabulary is frozen. The prefabs stay in the tree as fixtures until T2 |
+
 ## Taste debt
 
 Defaults the agent took on taste decisions, and the decision each still needs. A default that later costs
@@ -245,7 +272,7 @@ by clearing this list.
 | 2026-11-17 | Tower interior showcase | Temporary neutral grey structural materials, with amber/cyan landmarks | Visual review may tune the palette; the chosen 1:4 flare is hers |
 | 2026-11-18 | **Pursuer numbers (offload)** — since this pass they live in `Data/PursuerProfile.asset`, not in code | health 90 · wind-up **1.0 s** · swing 0.26 · recover 0.55 · cooldown 0.7 · reach **2.2 m** · arc **±55°** · damage **18** · move 2.2 m/s · commit 2.6 m / drop 3.6 m · flee below 40 % · disengage 8 m or 3 s unseen or 6 s out of the exchange · stance 0.80 m core (0.97 m shell, measured) rearing to 1.60 m core (**1.73 m shell, measured**) · legs 0.80 + 0.74 + 0.18 · foot circle 0.72 m standing / 0.50 m reared | She fights it once and moves them; D46 makes the wind-up the fight's dominant number and it starts generous on purpose |
 | 2026-11-18 | **Pursuer look (offload)** | Block-body primitives, one emissive core sphere plus a point light, rig built at runtime — nothing visible in the editor until play mode | **APPROVED 2026-11-18** — "it looks cute ! i think they're adorable (not a problem about if they should look like a proper scary enemy, just my taste, it's fine)". Not scheduled; a creature look is not wanted now |
-| 2026-11-18 | **Pursuer animation (her answer this session)** | Procedural only — gait, rear-up, strike, stagger, collapse all solved in code | Animation pass: DESIGN §12 expects `.anim` clips for the discrete actions. She is tuning the procedural numbers herself in the profile asset now |
+| 2026-11-18 | **Pursuer animation** | Procedural only — gait, rear-up, strike, stagger, collapse all solved in code | **superseded 2026-11-22 (D50)**: the discrete actions become `.anim` clips on a rigged body; the gait stays procedural. Neither the rig nor the clips exist yet (`PLAN.md` §13.7) |
 | 2026-11-18 | **Pursuer audio** | None; arrival is a core-light pulse only | Her audio direction (DESIGN §13 is TBD); "the sound of its feet" has no asset behind it |
 | 2026-11-18 | **Bob frequency fix (D48)** | `bobFrequency` **1.6 cycles/s** | Her rate: one asset edit (`FeedbackProfile.bobFrequency`). 1.6 was chosen as the lowest rate that still reads as a step cycle at walk; anything faster reintroduces what she called "high frequency" |
 
@@ -287,7 +314,8 @@ Current only, from the last measured passes; numbers and commands in the session
   (regenerable from `MovementSandboxBuilder`), the untracked `00_TowerInteriorExperiment.unity`.
 - **Player build:** `Builds/pursuer-probe/PursuerProbe.x86_64`, 108 MB, **gitignored** (`/Builds/`) — a probe
   artifact, not an itch.io deliverable.
-- **Animation:** 0 `.anim` assets still; the pursuer's motion is procedural by her decision this session.
+- **Animation:** 0 `.anim` assets still. The pursuer's discrete actions are scheduled as clips on a rigged body
+  (D50); that rig does not exist yet, and its gait stays procedural.
 - **Clock:** deadline 2026-12-04 is **16 days** out (measured 2026-11-18 00:45).
 
 ## Documents
@@ -311,7 +339,8 @@ design decision, not a mechanical one.
 
 ## Uncommitted at last checkpoint
 
-`git status --porcelain -uall` at the 2026-11-18 close, before the docs commit → **47 paths**, none of them mine.
+`git status --porcelain -uall` at the 2026-11-22 close, before that day's docs commit → **53 paths**, 48 of them carried
+over from 2026-11-18 and none of those mine; the five new ones are that session's four doc edits and its log.
 
 - **Hers, committed 2026-11-18 as its own commit (`9403bb4`):** `Assets/_Project/Data/PursuerProfile.asset` —
   gait `stepStride` 0.42 → **0.24**, `stepDuration` 0.18 → **0.10**, `stepLift` 0.11 → **0.25**, `stepCooldown`
@@ -343,18 +372,15 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
 
 ## Handoff (last session)
 
-- **Changed:** three movement defects fixed and gated (D48). `LocomotionState` brakes a no-input sprint at
-  `groundAcceleration` and drives `BodyPose.BobPhase` from a new `FeedbackProfile.bobFrequency` (1.6 Hz);
-  `MantlePoint.Covers` requires the player to stand in front of the authored face; `PlayerCameraRig` caps the
-  mantle script's yaw turn at 90°. Commits: `426500e` (code + feature doc + task doc + D48 + DESIGN §15), and her
-  own gait tuning in `9403bb4`. The movement gate is `MovementProbe` + the editor menu
-  **Action Adventure → Run Movement Probe (Play Mode)**.
-- **Verified:** in the open editor on `99_MovementSandbox`, **15 checks, 15 pass** (pre-fix 8 failed / 5 passed).
-  Coast 6.93 m → 1.37 m, stop 1.25 s → 0.35 s; landing Space `Climb`+`Mantle`+180.0° → `Air`+0.0°; bob 6.47 Hz →
-  1.47 Hz and 3.24 Hz at a doubled setting; the mantle-yaw guard mutated out goes red and was restored.
-  `docs/tasks/2026-11-18_movement-probe.md`, raw JSON beside it.
-- **Not verified:** how any of it **feels** — nobody has replayed the three situations; `groundDrag` on a held
-  sprint and the 1.6 Hz bob rate are deliberately unchanged/unchosen by her and are one asset edit each; the gate
-  ran in the editor, not a player build.
-- **Next:** her replay of the three situations (dash with no input; Space on the mantle landing; walking bob) is
-  the closing evidence. Separately, the tower-kit workstream's next step is its own (see `Next action`).
+- **Changed:** planning and design documents only — no code, no scene, no prefab touched. `PLAN.md` gains §13 (tower
+  level build: the inversion, the "grey" diagnosis, phases T1–T6, the gate table, her six decisions). `DESIGN.md`
+  §5.1 gains the pursuer's body-modification slot and §12 its switch from procedural actions to `.anim` clips.
+  `DECISIONS.md` gains D49 (kit extracted from the slice) and D50 (pursuer clips; gait stays procedural).
+- **Verified:** nothing to verify mechanically — the only claims are arrows in a plan. What was measured is the
+  starting state: HEAD `c88d93e`, no commit since 2026-11-18, editor closed 18:58 that day, 41 commits ahead of
+  `main` / 21 unpushed, 48 dirty paths, `Assets/Project/TowerKit` holding four prefabs and no materials of their own.
+- **Not verified:** whether the three reference looks in T1 are achievable at the stated cost (the material set has
+  never been authored), and every aesthetic claim in §13.3 is a proposal until she sees captures.
+- **Next:** **T1 — the look pocket.** One pocket in `00_TowerKitWorkbench`, three treatments, rendered as
+  first-person captures for her per-dimension verdict. Nothing else starts until that verdict; T2's vocabulary is
+  derived from it. Her decisions are listed in `PLAN.md` §13.12 and `Open questions` 14–16.

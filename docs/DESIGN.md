@@ -312,6 +312,11 @@ encounter.
 
 Its health, speed envelope, damage, wind-up duration, strike arc and reach, and the console's placement: TBD.
 
+**The body is being modified.** The version built for the arena is the shape the mechanics were proved on, not the
+final asset. Its look and construction change with the tower's real geometry and with its move to authored
+animation (§12), and the modification is still open in content: proportions, plating, how the limbs read at play
+distance, and whether the silhouette survives being seen from below, from above and across a terrace are TBD.
+
 ## 6. Bosses
 
 Three boss fights, each in its own arena at a different height in the tower, so the fights are reached
@@ -439,7 +444,7 @@ actions between them and no fewer than eight total.
 | Character | Animated actions |
 |---|---|
 | Enemy 1 (boss) | TBD |
-| Enemy 2 — radial five-leg pursuer (§5.1) | slash, rear-up and wind-up, stagger, collapse on death, shutdown drop. Locomotion is procedural (IK gait on solved feet), not a clip |
+| Enemy 2 — radial five-leg pursuer (§5.1) | blade swing, rear-up and wind-up, stagger, collapse on death, shutdown drop — authored `.anim` clips on a rigged body. Locomotion stays procedural (IK gait on solved feet): a radial five-leg gait over floors, walls and ceilings is not a clip set |
 | Enemy 3 | TBD |
 
 ## 13. Audio

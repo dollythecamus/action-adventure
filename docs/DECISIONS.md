@@ -798,3 +798,61 @@ and with the mantle-yaw guard mutated out to prove that check can fail.
 
 **Still open (Chloe).** Whether 1.6 Hz is the rate she wants, and whether a sprint with input held should keep its
 current long glide — both are one asset edit each, and her replay is the closing evidence.
+
+---
+
+## D49 — The kit is extracted from the first slice, not designed before it (mode B, 2026-11-22)
+
+**Her verdict (verbatim).** "i see the kit. it sucks. it's just the most basic boring grey pieces. needs better"
+
+**Her order (verbatim).** "first, ok then we could start with making the first slice of the tower, have the pieces we
+want on it, figure it out aesthetically and go from there"
+
+**Choice.** The four starter prefabs (`Deck`, `Link`, `Wall`, `Portal`) are **fixtures, not art**, and the build order
+runs the other way round: one pocket is authored to the intended look first, the piece vocabulary and material family
+are **extracted from that pocket**, and only then is the slice blocked out at scale. The kit becomes "the kit" at the
+end of that step, not the beginning.
+
+**Why.** A piece is judged in a view — 1.6 m eye height, the zone's fog, a rail in front, a landmark behind — and a
+vocabulary designed before anything is placed is a guess about that view. Four 4 m boxes are what that guess looks
+like. The cost accepted: the first pocket is authored twice (once to find the look, once with the final pieces),
+which is cheaper than committing a piece set nobody has seen.
+
+**Replaces.** The implicit assumption inside D47 that the workbench's prefab set would be *extended* into the level.
+D47's authoring loop (one terrace band at a time, separate one-pocket workbench, explicit cross-band connections)
+stands unchanged; only the order of pieces-versus-level inverts.
+
+**Diagnosis built into the plan.** "Boring grey" is three separate budgets, and `PLAN.md` §13.2 runs them in cost
+order before anything is modelled: no materials (hours) → no human-scale witness in the pocket (hours) → box-level
+shape (days). The look pass decides which of the three is actually being complained about, on rendered captures.
+
+**Still open (Chloe).** Which reference look, per dimension (PLAN §13.12 Q1); the slice's footprint and pocket count;
+the landmark's identity and placement; whether the four prefabs are replaced or extended (my recommendation: replaced).
+
+---
+
+## D50 — The pursuer's discrete actions become animation clips; the gait stays procedural (2026-11-22)
+
+**Her requirement (verbatim).** "add to the document that the melee pursuer needs some modification, and included
+seeing animation clip assets for it"
+
+**Choice.** The melee pursuer is no longer procedural-only. Its **discrete actions become authored `.anim` clips on a
+rigged body** — blade swing, rear-up and wind-up, stagger, collapse on death, shutdown drop — while its **locomotion
+stays procedural** (IK gait on solved feet). Its body also stops being final: the arena version is the shape the
+mechanics were proved on, and the modification's content is hers and open.
+
+**Why the split.** A radial five-leg gait has to hold on a floor, a wall and a ceiling, and §5.1's one rule is that
+the legs drive the body. That is not a clip set, and authoring one would break the rule the design rests on. The
+discrete actions are the opposite: they are exactly what clips are for, they are what the grader can look at, and five
+of the animation assignment's eight required actions live here.
+
+**Replaces.** `DESIGN.md` §12's claim that the pursuer's locomotion and actions are all procedural, and the
+assumption that the arena body was the final asset. Nothing in D39–D46 moves: posture, telegraph, armed-limb layout,
+surface rule, both endings, the vertical flee and the wind-up-as-dodge-window all stand.
+
+**Consequences.** This is the project's **first rigged asset**, so it carries model, rig, import, Animator and the
+brain's calls into clip playback — the largest single item in `PLAN.md` §13 (~12–20 h) and the one flagged as most
+likely to be cut. The gait's numbers in `PursuerProfile.asset` stay hers.
+
+**Still open (Chloe).** What the modification changes (proportions, plating, silhouette from below/above/across a
+terrace), and whether the rig-and-clips step stays inside the slice budget or moves after the graded document.

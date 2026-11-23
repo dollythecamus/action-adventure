@@ -916,3 +916,177 @@ three steps land as commits on top of it, one per step.
 | **Q‑I** | Buffered jump — now or queued? | "in this pass but tigher at 0.1s or less" | `jumpBufferTime` 0.10, §12.3, T8 |
 
 Nothing in §12 is waiting on her any more. **T7 and T8 are built and probed** (`docs/tasks/2026-11-17_transition-grace.md`); T9 is her fifth playtest.
+
+---
+
+## 13. Tower level build — the first slice, and the piece vocabulary it produces
+
+**Status: planned, nothing built.** Written 2026-11-22. Every phase below is a decision to start, not a report of work.
+
+Her requirement, and what each sentence changed:
+
+> "let's plan for the tower level design building" · "i see the kit. it sucks. it's just the most basic boring grey
+> pieces. needs better" · "first, ok then we could start with making the first slice of the tower, have the pieces we
+> want on it, figure it out aesthetically and go from there"
+
+| Her sentence | What it changes |
+|---|---|
+| *the kit sucks — basic, boring, grey* | the four starter prefabs are **fixtures, never art**. A look pass is a phase with its own gate, not a polish step at the end. |
+| *start with the first slice, have the pieces we want on it* | the order inverts. The slice is built first and **the kit is extracted from it**; the old order (perfect the kit, then build) is withdrawn. |
+| *figure it out aesthetically and go from there* | the look is decided against **rendered pixels on one pocket**, at play distance, before the vocabulary is frozen. |
+
+### 13.1 The inversion, and why
+
+A piece is judged in a view: at 1.6 m eye height, in the level's fog, from below, with a rail in front of it and a
+landmark behind it. A vocabulary designed before anything is placed is a guess about that view — which is exactly
+what four 4 m boxes are. So the build order is **look pocket → vocabulary → blockout → art pass → pursuer → the
+graded document**, and T2 is the moment the four starter prefabs stop being the kit.
+
+What this costs, stated: the first pocket is authored twice (once to find the look, once with the final pieces). That
+is cheaper than committing a piece set nobody has seen.
+
+### 13.2 "Grey" is three problems with three budgets
+
+Run the diagnosis in this order, because the third one is what most "boring" turns out to be and it is days cheaper
+than the second:
+
+| # | Cause | How to tell it is the cause | What fixes it | Cost |
+|---|---|---|---|---|
+| 1 | **No materials** — default grey shader, no trim, no emissive, no palette | one pocket with a real material set and the zone's lighting already reads as a place | material set + trim + emissive + URP volume | hours |
+| 2 | **Scale has no witness** — nothing at human size, so 4 m reads as nothing | after pass 1 the pocket still feels like a box with a texture on it; there is no object a player can size herself against | rails, fixtures, signage, cable runs, vents at 0.4–1.2 m | hours |
+| 3 | **Shape is box-level** — a box is a box at any distance and in any material | after passes 1–2 the silhouette still reads as boxes; every edge is a 90° corner with no break | chamfers, recesses, panel breaks, greebles, off-axis details | days |
+
+The look pocket in T1 exists to separate these three on pixels instead of on argument.
+
+### 13.3 Phase T1 — the look pocket
+
+One terrace pocket, one band, in `00_TowerKitWorkbench`. Same geometry, three treatments, each rendered as a
+first-person capture at 1.6 m eye height plus one wide shot across the pocket:
+
+- **A — Brutalist concrete.** Heavy slabs, deep shadow, hard chamfer, one strong amber emergency light and nothing
+  else coloured. The tower as infrastructure that outlived its purpose.
+- **B — Industrial sci-fi.** Panel-grid walls, painted-metal trim, hazard striping, cyan and amber emissive strips
+  along the joints. The tower as a working machine with a maintenance culture.
+- **C — Bone-white machine-plating.** Pale plating with rust bleed, visible cable runs, vents, no decoration that is
+  not a mechanism. The tower as the inside of a machine she is a guest in.
+
+The three are **reference looks, not palettes**: a mix is allowed and expected (C's plating with A's lighting and one
+amber accent is a normal outcome), and she names which dimension comes from which.
+
+**Gate:** three captures she can look at side by side, and her verdict on each dimension — surface, palette, lighting,
+silhouette, and how much detail a 4 m piece carries. **Not** a single "pick one".
+
+Cost: ~3 h. Depends on nothing.
+
+### 13.4 Phase T2 — extract the vocabulary from the chosen look
+
+The piece set is whatever the chosen pocket needs to be rebuilt plus one connection to a neighbour. Names are
+provisional; the list is the outcome of T1:
+
+| Piece | What it must carry |
+|---|---|
+| Deck band | the walkable terrace floor at band height, 4 m module, snap both axes |
+| Wall panel | the inner-wall face; where a mantle point and a climb band get authored |
+| Corner / edge rail | kills the fall, and is the human-scale witness in 13.2 #2 |
+| Stair or ramp | the walkable transition between band heights |
+| Link | the gap bridge between pockets |
+| Portal | the door frame the link's actuator drives |
+| Ledge underside | a legal pursuer surface — see the rule below |
+| Wall opening / room | the secondary path into the wall |
+| Landmark fragment | the one piece class allowed to be non-modular |
+
+**Rules the vocabulary must carry, before any of it is modelled:**
+
+- **Every surface the pursuer may walk is authored.** §5.1 makes walls and ceilings legal ground: each traversable
+  piece gets the authored surface component, never a runtime raycast. This is a collider and data change, not a look
+  change — which is why piece authoring and pursuer placement are one phase and not two.
+- **One material family, 4–6 instance tints.** The look comes from lighting and emissive, not from twenty textures.
+  A piece that needs its own texture is a landmark.
+- **Grid discipline.** Pieces snap to 0.5 m, bands to their own elevation, walls to a 4 m module. Anything that
+  cannot snap is a landmark, and lands in a separate folder so the kit stays tileable.
+- **First-person legal.** Nothing thinner than 0.15 m that the camera can be inside, no face a mantle can clip into,
+  and every piece's collider matches its silhouette closely enough that the walk does not read as floating.
+
+**Gate:** the T1 pocket rebuilt with the extracted pieces reads at least as good as the T1 capture *and* tiles to a
+second pocket without hand-fitting. Cost: ~5 h.
+
+### 13.5 Phase T3 — the first slice's blockout
+
+Route shape from D31–D34: the lower-tower entry / first-terrace district, rising through dense terrace pockets toward
+a landmark visible ahead, with one melee pursuer in its initial encounter.
+
+The blockout is what answers the two open questions — **slice footprint and pocket connections**, and **landmark
+identity and placement** — by being built and walked rather than argued. Her calls still, asked when the blockout
+reaches each one, not before.
+
+Every pocket gets a sentence before it gets geometry: *a sight line · a climb · a slide · a mantle chain · a stealth
+crossing · the encounter*. A pocket with no verb in it is cut or merged, not decorated.
+
+**Gate:** walkable end-to-end at the motor's real numbers (mantle bands, climb heights, dash distance 4.7 m) with no
+route that needs a verb the zone has not taught. Cost: ~8 h.
+
+### 13.6 Phase T4 — the slice's art pass
+
+The T1 look applied to the whole blockout: materials, URP volume (fog, AO, bloom, tonemap, skybox), lighting per
+pocket, occlusion-culling bake. **Gate:** a first-person walkthrough capture, and her verdict on one question —
+does this read as the game, or as a better blockout. Cost: ~5 h.
+
+### 13.7 Phase T5 — the pursuer, modified, with clip assets
+
+Her requirement this session: the melee pursuer **needs modification**, and the animation **clip assets must be seen
+for it** — procedural motion alone no longer satisfies it.
+
+- **The modification's content: TBD, hers.** The body currently reads as approved ("it looks cute ! i think they're
+  adorable"), so this is a level-geometry and legibility critique rather than a look critique: proportions, plating,
+  and how the silhouette reads from below, above and across a terrace are the open dimensions.
+- **Discrete actions become `.anim` clips on a rigged body:** blade swing, rear-up and wind-up, stagger, collapse on
+  death, shutdown drop. The **gait stays procedural** — a radial five-leg IK gait that must hold on floors, walls and
+  ceilings is not a clip set, and authoring one would break §5.1's one rule (the legs drive the body).
+- **This is the project's first rigged asset**, so it carries rig + import + Animator + the brain's calls into clip
+  playback. It is also where the animation assignment's eight actions first become real — five of the eight live here.
+- **Then placement:** the encounter in the slice, with the console shutdown wired (`PursuerBody.Shutdown()` exists and
+  is unused).
+
+**Gate:** the five clips exist as `.anim` assets on a rigged prefab, play from the brain in the real encounter, and
+her look at it in first person. Cost: **~12–20 h** — the single biggest item in this section, and the one most
+likely to be cut.
+
+### 13.8 Phase T6 — the graded level-design document
+
+`docs/LEVEL_DESIGN.md`, Markdown-first (D36): the design argument, the route, the pocket inventory with each pocket's
+verb, the pursuer's role and the encounter's read, plus blueprint imagery captured from the built slice. Written
+**after** T4, because a level-design document that describes a level which does not exist is a proposal, not the
+deliverable. Cost: ~3 h.
+
+### 13.9 Gate table
+
+| Step | Artifact a command or a capture produces | Her judgement |
+|---|---|---|
+| T1 | three first-person captures of one pocket | surface, palette, lighting, silhouette, detail budget — per dimension |
+| T2 | the same pocket rebuilt from extracted pieces; a second pocket tiled from them | does it read at play distance |
+| T3 | a walked route end to end at real motor numbers | is the route the level she wants |
+| T4 | a walkthrough capture of the whole slice | *this reads as the game* |
+| T5 | five `.anim` assets + the encounter running | does the modified body read, do the clips read |
+| T6 | `docs/LEVEL_DESIGN.md` with blueprints | is this the assignment's document |
+
+### 13.10 What this does not include
+
+The other districts, the three bosses, the ranged body, the stealth/perception model, the diegetic UI and the
+full-height tower. The untracked `00_TowerInteriorExperiment` showcase stays a non-playable reference and is not
+edited by any phase here.
+
+### 13.11 Budget against the deadline
+
+T1 3 h · T2 5 h · T3 8 h · T4 5 h · T5 12–20 h · T6 3 h → **36–44 h**, against 10 weekdays to 2026-12-04. That does
+not fit *alongside* the rest of the brief; it fits *instead of* it, which is a scope decision and hers (§13.12).
+
+### 13.12 Decisions needed (hers)
+
+| # | Decision | Blocks | Recommendation |
+|---|---|---|---|
+| 1 | Which reference look, dimension by dimension (A / B / C / a mix) | T1's gate, therefore everything | run all three first, decide on captures |
+| 2 | Slice footprint: how many pockets, and whether the first slice is one band or rises through two or three | T3 | decide at the blockout, not on paper |
+| 3 | Landmark identity and placement — what is visible ahead | T3's route | decide once the pocket reads; it is the slice's orientation anchor |
+| 4 | What the pursuer modification changes | T5 | see it in the slice's geometry first |
+| 5 | Replace the four starter prefabs, or extend them | T2 | replace; they are fixtures and would keep the grey in the project |
+| 6 | Does T5 (rig + clips) stay in the slice budget, or move after the graded document | what the 12 days buy | decide at T4, with the real hours spent |
