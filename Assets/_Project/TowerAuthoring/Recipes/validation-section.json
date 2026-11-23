@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 2,
+  "sectionId": "validation-section",
+  "bandId": "validation-band",
+  "catalogId": "tower-fixtures",
+  "styleId": "tower-dark-structure",
+  "purpose": "Disposable section authoring and clearance fixture",
+  "catalogRevision": 2,
+  "seed": 1864,
+  "originM": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "boundsM": [
+    -5.0,
+    -1.0,
+    -10.0,
+    12.0,
+    4.0,
+    10.0
+  ],
+  "yawDeg": 0,
+  "modules": [
+    {
+      "id": "run-a",
+      "part": "corridor-straight",
+      "atM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yawDeg": 0
+    },
+    {
+      "id": "turn-a",
+      "part": "corridor-corner",
+      "attach": {
+        "port": "in",
+        "to": "run-a:out"
+      }
+    },
+    {
+      "id": "room-a",
+      "part": "room-recess",
+      "attach": {
+        "port": "in",
+        "to": "turn-a:out"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "run-a:out",
+      "to": "turn-a:in",
+      "role": "critical",
+      "verb": "walk"
+    },
+    {
+      "from": "turn-a:out",
+      "to": "room-a:in",
+      "role": "critical",
+      "verb": "walk"
+    },
+    {
+      "from": "room-a:in",
+      "to": "room-a:hide",
+      "role": "hide",
+      "verb": "walk"
+    }
+  ],
+  "boundaries": [
+    "run-a:in"
+  ],
+  "locks": [
+    {
+      "target": "room-a:ceiling-bracket",
+      "part": "room-recess",
+      "atM": [
+        1.2,
+        0.0,
+        5.2
+      ],
+      "yawDeg": 90
+    }
+  ],
+  "cables": [
+    {
+      "id": "span-01",
+      "profile": "asymmetric-span",
+      "auto": true,
+      "pinned": false,
+      "seed": 11
+    },
+    {
+      "id": "span-02",
+      "profile": "asymmetric-span",
+      "auto": true,
+      "pinned": false,
+      "seed": 23
+    },
+    {
+      "id": "tray-01",
+      "profile": "tray-bend",
+      "auto": true,
+      "pinned": false,
+      "seed": 31,
+      "attachments": [
+        {
+          "id": "box-01",
+          "kind": "hanging-box",
+          "t": 0.5
+        }
+      ]
+    },
+    {
+      "id": "loop-01",
+      "profile": "return-loop",
+      "auto": true,
+      "pinned": false,
+      "seed": 41
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 640967b73755876b3810034feb0c839a, type: 3}
+  m_Name: ValidationCatalog
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::ActionAdventure.EditorTools.TowerAuthoring.TowerSectionCatalog
+  catalogId: tower-fixtures
+  revision: 2
+  movement: {fileID: 11400000, guid: 8a1cb8b32c9eb97e8b6759f6451ec302, type: 2}
+  style: {fileID: 11400000, guid: dee88216167d03c8cbf55dfc0f787103, type: 2}
+  alertProfile: {fileID: 11400000, guid: 1ecea3a04a6e6a385bebf65c916c94ba, type: 2}
+  cableProfiles:
+  - {fileID: 11400000, guid: b712f6fc0bfc1ae1f8c8f3df430e28c2, type: 2}
+  - {fileID: 11400000, guid: 2ea720118d4ae2eebb7320dfa31d035f, type: 2}
+  - {fileID: 11400000, guid: d33d02f56c62719f1b86de5415ef4b0b, type: 2}
+  cableMaterial: {fileID: 2100000, guid: 419b56028e8ae999bb5783efe0ddee9e, type: 2}
+  hangingBox: {fileID: 3464701536872761189, guid: 0bf5afbb4365167a59e457a637cca3fc, type: 3}
+  fixtureEmissive: {fileID: 2100000, guid: 90f452f68eb3f1537bad2b665a38d791, type: 2}
+  parts:
+  - id: corridor-straight
+    prefab: {fileID: 4269403691377366390, guid: f9f102a42b5977df4a3d02ef00c794d2, type: 3}
+    dependencyHash: cf3bd52a17e5b25d1a3a28eedc00922e
+    occupied:
+      m_Center: {x: 0, y: 1.1500001, z: 2}
+      m_Extent: {x: 1.34, y: 1.33, z: 2}
+    ports:
+    - id: in
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    - id: out
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    lanes:
+    - from: in
+      to: out
+      via: []
+    mounts:
+    - id: wall-bracket
+      kind: wall
+      footprint: {x: 0.28, y: 0.22}
+    - id: ceiling-bracket
+      kind: ceiling
+      footprint: {x: 0.34, y: 0.24}
+    - id: wall-left-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-left-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-right-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-right-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: ceiling-front
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: ceiling-back
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: tray-left
+      kind: tray
+      footprint: {x: 0.1, y: 0.34}
+  - id: corridor-straight-ribbed
+    prefab: {fileID: 3174862546932033477, guid: f0ee880d10d450fcdbaca29942b92b02, type: 3}
+    dependencyHash: 42a1c3bfa376b6368d0f423b7b9479a1
+    occupied:
+      m_Center: {x: 0, y: 1.1500001, z: 2}
+      m_Extent: {x: 1.34, y: 1.33, z: 2}
+    ports:
+    - id: in
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    - id: out
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    lanes:
+    - from: in
+      to: out
+      via: []
+    mounts:
+    - id: wall-bracket
+      kind: wall
+      footprint: {x: 0.28, y: 0.22}
+    - id: ceiling-bracket
+      kind: ceiling
+      footprint: {x: 0.34, y: 0.24}
+    - id: wall-left-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-left-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-right-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-right-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: ceiling-front
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: ceiling-back
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: tray-left
+      kind: tray
+      footprint: {x: 0.1, y: 0.34}
+  - id: corridor-corner
+    prefab: {fileID: 4329863181532345708, guid: 3eae2ae3eea661659994b49c98662d72, type: 3}
+    dependencyHash: e527331e04a61be24d487ef260255396
+    occupied:
+      m_Center: {x: -0.07000005, y: 1.1500001, z: 1.2700001}
+      m_Extent: {x: 1.27, y: 1.33, z: 1.2700001}
+    ports:
+    - id: in
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    - id: out
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    lanes:
+    - from: in
+      to: out
+      via:
+      - {x: 0, y: 0, z: 1.2}
+    mounts:
+    - id: wall-left-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-left-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-back-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-back-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: ceiling-front
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: ceiling-back
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: ceiling-bracket
+      kind: ceiling
+      footprint: {x: 0.34, y: 0.24}
+  - id: room-recess
+    prefab: {fileID: 8380843274144333670, guid: 9a2f1b28b7c406b90a2516753dcd23c5, type: 3}
+    dependencyHash: 222b4b84d871da88193b7c4a3d4416be
+    occupied:
+      m_Center: {x: 0.775, y: 1.1500001, z: 2.57}
+      m_Extent: {x: 2.615, y: 1.33, z: 2.57}
+    ports:
+    - id: in
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    - id: hide
+      kind: walk
+      width: 1.55
+      height: 2.3
+      internalOnly: 1
+    lanes:
+    - from: in
+      to: hide
+      via:
+      - {x: 0, y: 0, z: 2.775}
+    mounts:
+    - id: wall-bracket
+      kind: wall
+      footprint: {x: 0.28, y: 0.22}
+    - id: ceiling-bracket
+      kind: ceiling
+      footprint: {x: 0.34, y: 0.24}
+    - id: wall-left-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-left-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-right-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-right-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: ceiling-front
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: ceiling-back
+      kind: ceiling
+      footprint: {x: 0.16, y: 0.16}
+    - id: tray-left
+      kind: tray
+      footprint: {x: 0.1, y: 0.34}
+  - id: terrace-deck
+    prefab: {fileID: 8057254202142534780, guid: 89d1d55437fb8b32484726aa99eb18c0, type: 3}
+    dependencyHash: 7cd4f14857043e0f8c2e53644153cd4e
+    occupied:
+      m_Center: {x: 0, y: 2.0999997, z: 4.07}
+      m_Extent: {x: 4.14, y: 2.2799997, z: 4.07}
+    ports:
+    - id: in
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    - id: out
+      kind: walk
+      width: 2.4
+      height: 2.3
+      internalOnly: 0
+    lanes:
+    - from: in
+      to: out
+      via:
+      - {x: 0, y: 0, z: 4}
+    mounts:
+    - id: wall-left-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-left-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-back-low
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: wall-back-high
+      kind: wall
+      footprint: {x: 0.1, y: 0.1}
+    - id: tray-left
+      kind: tray
+      footprint: {x: 0.1, y: 0.34}

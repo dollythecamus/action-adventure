@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "sectionId": "service-bend",
+  "bandId": "entry-band",
+  "catalogId": "tower-fixtures",
+  "catalogRevision": 2,
+  "styleId": "tower-dark-structure",
+  "purpose": "Second independent section: a service bend joined to the entry at a named seam",
+  "seed": 2407,
+  "originM": [0, 0, 0],
+  "yawDeg": 0,
+  "boundsM": [-2, -1, -2, 12, 5, 12],
+  "modules": [
+    { "id": "run-b", "part": "corridor-straight", "atM": [0, 0, 0], "yawDeg": 0 },
+    { "id": "turn-b", "part": "corridor-corner", "attach": { "port": "in", "to": "run-b:out" } },
+    { "id": "run-c", "part": "corridor-straight-ribbed", "attach": { "port": "in", "to": "turn-b:out" } },
+    { "id": "room-b", "part": "room-recess", "attach": { "port": "in", "to": "run-c:out" } }
+  ],
+  "routes": [
+    { "from": "run-b:out", "to": "turn-b:in", "role": "critical", "verb": "walk" },
+    { "from": "turn-b:out", "to": "run-c:in", "role": "critical", "verb": "walk" },
+    { "from": "run-c:out", "to": "room-b:in", "role": "critical", "verb": "walk" },
+    { "from": "room-b:in", "to": "room-b:hide", "role": "hide", "verb": "walk" }
+  ],
+  "boundaries": ["run-b:in"],
+  "locks": [],
+  "cables": [
+    { "id": "bend-span-01", "profile": "asymmetric-span", "auto": true, "seed": 101 },
+    { "id": "bend-span-02", "profile": "asymmetric-span", "auto": true, "seed": 103 },
+    { "id": "bend-loop-01", "profile": "return-loop", "auto": true, "seed": 107 },
+    { "id": "bend-tray-01", "profile": "tray-bend", "auto": true, "seed": 109,
+      "attachments": [{ "id": "bend-box-01", "kind": "hanging-box", "t": 0.5 }] }
+  ],
+  "markers": [
+    { "id": "bend-proof-camera", "kind": "ProofCamera", "atM": [0, 1.6, 1.0], "yawDeg": 0, "note": "First-person proof pose down the service bend." }
+  ]
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 43dad4e4a35e54293b8902cef9d148e9, type: 3}
+  m_Name: CableTrayBend
+  m_EditorClassIdentifier: Assembly-CSharp::ActionAdventure.TowerAuthoring.TowerCableProfile
+  profileId: tray-bend
+  family: 1
+  radius: 0.03
+  sag: 0.1
+  samples: 22
+  mountDropM: 0.05
+  lateralJitterM: 0.04
+  maxSpanM: 10
+  budgetPerMetre: 0.9

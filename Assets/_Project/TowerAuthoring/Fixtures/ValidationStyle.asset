@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d63cac37e8a60c543b2d9867d2da76ab, type: 3}
+  m_Name: ValidationStyle
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::ActionAdventure.EditorTools.TowerAuthoring.TowerSectionStyle
+  styleId: tower-dark-structure
+  body: {fileID: 2100000, guid: 67b1f85c6facc2720b40ed488b30010d, type: 2}
+  trim: {fileID: 2100000, guid: a52c208fabb4df93b86c77ed5c168c33, type: 2}
+  panel: {fileID: 2100000, guid: ce84843205936fe368dad2e91d3f527a, type: 2}
+  alternatePanel: {fileID: 2100000, guid: 190b3587b826ac92dbe0fa7b44bc4e81, type: 2}
+  metal: {fileID: 2100000, guid: 47c6472b58ac01c51a840ec670139062, type: 2}
+  baselineWidth: 2.4

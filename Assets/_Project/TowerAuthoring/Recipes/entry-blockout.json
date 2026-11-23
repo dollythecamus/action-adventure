@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 2,
+  "sectionId": "entry-blockout",
+  "bandId": "entry-band",
+  "catalogId": "tower-fixtures",
+  "catalogRevision": 2,
+  "styleId": "tower-dark-structure",
+  "purpose": "First playable lower-entry blockout draft: corridor, turn, terrace edge and service room",
+  "seed": 3181,
+  "originM": [0, 0, 0],
+  "yawDeg": 0,
+  "boundsM": [-4, -1, -2, 20, 8, 16],
+  "modules": [
+    { "id": "run-1", "part": "corridor-straight", "atM": [0, 0, 0], "yawDeg": 0 },
+    { "id": "turn-1", "part": "corridor-corner", "attach": { "port": "in", "to": "run-1:out" } },
+    { "id": "run-2", "part": "corridor-straight-ribbed", "attach": { "port": "in", "to": "turn-1:out" } },
+    { "id": "terrace-1", "part": "terrace-deck", "attach": { "port": "in", "to": "run-2:out" } },
+    { "id": "room-1", "part": "room-recess", "attach": { "port": "in", "to": "terrace-1:out" } }
+  ],
+  "routes": [
+    { "from": "run-1:out", "to": "turn-1:in", "role": "critical", "verb": "walk" },
+    { "from": "turn-1:out", "to": "run-2:in", "role": "critical", "verb": "walk" },
+    { "from": "run-2:out", "to": "terrace-1:in", "role": "critical", "verb": "walk" },
+    { "from": "terrace-1:out", "to": "room-1:in", "role": "critical", "verb": "walk" },
+    { "from": "room-1:in", "to": "room-1:hide", "role": "hide", "verb": "walk" }
+  ],
+  "boundaries": ["run-1:in"],
+  "locks": [],
+  "cables": [
+    { "id": "entry-span-01", "profile": "asymmetric-span", "auto": true, "seed": 211 },
+    { "id": "entry-span-02", "profile": "asymmetric-span", "auto": true, "seed": 223 },
+    { "id": "entry-loop-01", "profile": "return-loop", "auto": true, "seed": 227 },
+    { "id": "entry-tray-01", "profile": "tray-bend", "auto": true, "seed": 229 },
+    { "id": "entry-tray-02", "profile": "tray-bend", "auto": true, "seed": 233,
+      "attachments": [{ "id": "entry-box-01", "kind": "hanging-box", "t": 0.5 }] }
+  ],
+  "joins": [
+    { "seam": "entry-to-service", "port": "run-1:in", "remoteSection": "service-bend", "remotePort": "run-b:in" }
+  ],
+  "markers": [
+    { "id": "player-start", "kind": "PlayerSpawn", "atM": [0, 0, 0.6], "yawDeg": 0, "note": "Player enters the lower tower here." },
+    { "id": "pursuer-post", "kind": "PursuerSpawn", "atM": [7.0, 0, 5.0], "yawDeg": 90, "note": "First melee pursuer waits beyond the terrace edge." },
+    { "id": "console", "kind": "Console", "atM": [11.5, 0, 5.0], "yawDeg": 180, "note": "Console that can shut the pursuer down." },
+    { "id": "landmark", "kind": "Landmark", "atM": [12.0, 4.0, 16.0], "yawDeg": 90, "note": "Placeholder sightline target; identity and placement are Chloe's." },
+    { "id": "entry-proof-camera", "kind": "ProofCamera", "atM": [0, 1.6, 1.0], "yawDeg": 0, "note": "First-person proof pose at the entry." },
+    { "id": "entry-gate", "kind": "Gate", "atM": [0, 0, 4.0], "yawDeg": 0, "note": "Planned gate/actuator hook on the critical path." }
+  ]
+}
