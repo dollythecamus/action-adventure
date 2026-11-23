@@ -423,7 +423,7 @@ There is no screen-space HUD. The pause/options screen is the only conventional 
 | Console state and link progress | on the console: a world-space label and a ring that fills |
 | Save | an in-world shrine the player uses |
 | Start | an in-world terminal that boots the run |
-| **Being hunted** | **the structure itself** — see §11, rule 2. Alert level is displayed by the building's own lighting, at a scale no HUD could reach: the wall base runs red brighter as a search closes on her, three streaks of light travel the structure's length when pursuit is certain, and the lights begin to pulse. It never acts on her; it shows what the structure already knows. |
+| **Being hunted** | **the structure itself** — the wall base brightens red as enemies search; on confirmed pursuit, all building lights and emissives switch to red, with three streaks and a pulse. It reports threat without acting on the player. See §11, rule 2. |
 | Dialogue | spatial, attached to the speaker or the object speaking |
 
 Objective phrasing, prompt copy, the shrine's look and the style of the world-space labels: TBD.
@@ -456,13 +456,12 @@ that is evidently in use reads as place. Density is settled: no more of it than 
 **Rule 2 — the structure is the interface.** The largest diegetic surface in the game is the building
 itself, and it reports the stealth state at architectural scale. Calm: nothing but ambient work light.
 Suspicion: the strip that runs along the bottom edge of every wall brightens toward red, across the whole
-structure, not just the room she is in. Confirmed pursuit: three streaks of light run the structure's
-length, and the lights begin to pulse, faster and stronger as the pursuit tightens. **What sells it is the
-change, not the state**: the wing is lit for work, and then it is not — the normal warm light drops as the
-floor line goes red, and every red light in the structure starts blinking on an alternating phase. A player
-who walks into a corridor that has already gone red has missed the best part of the effect. It is not
-aggressive and it does not act on her — it displays what the structure already knows, so tension rises
-before anything arrives. That makes the alert lighting a load-bearing system rather than an effect, and it means
+structure, not just the room she is in. Confirmed pursuit: every environmental light and emissive in the structure turns red, including the
+ordinary work lights and their visible fixtures. The wall-base strip holds red, three streaks signal
+certainty, and the red lights pulse. **What sells it is the change** from the accepted low work light
+to red throughout the structure, not a few red accents left on top of normal lighting. No colored
+work light remains at full alert; clearing alert restores the calm look. The architecture displays what
+the structure already knows; it does not act on the player. That makes the alert lighting a load-bearing system rather than an effect, and it means
 every wall piece carries an emissive base strip as part of its construction.
 
 Lighting is coherent with each zone: a URP volume profile for fog, ambient occlusion, bloom, tone
@@ -470,8 +469,10 @@ mapping and skybox, baked or mixed lights per zone, and occlusion culling baked 
 and VFX are part of the identity, not decoration added last. At night-saturated levels of darkness the
 alert layer is the only strong colour, which is what makes it read from across the interior.
 
-Which Quaternius pack and version, the surface treatment the two rules are built on (structural mass,
-plating, or a mix), the palette and the player character's design: TBD.
+Dark structural mass (surface A) and low working light are the baseline for corridors and rooms. Keep
+the approved cable density, but vary span, bend and loop silhouettes; every end and hanging object has
+a real mount to the structure or its supported cable run. Exact Quaternius pack/version, final material
+variants and the player character's design: TBD.
 
 ## 12. Animation
 
@@ -492,6 +493,9 @@ actions between them and no fewer than eight total.
 TBD — music direction, the machines' voices, and whether the brain link gets a sound of its own.
 
 ## 14. Technical design
+
+Section assembly, cable attachments and fixture control are specified in the proposed
+[tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md).
 
 - **Engine and pipeline.** Unity 6000.6.3f1, URP with the PC renderer asset, Input System,
   Cinemachine (3.x API), Timeline, ProBuilder for blockout, AI Navigation.

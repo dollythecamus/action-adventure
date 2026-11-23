@@ -1,9 +1,6 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-22 23:20 (-03) · branch `motor-rewrite`; HEAD `c88d93e` is a **docs commit** (the movement-defect
-pass + ledger) on top of `9403bb4` (her pursuer-gait data), `426500e` (the movement-defect pass, D48) and `dd76712`
-(the tower-kit workbench, another workstream) · last session log:
-`docs/sessions/2026-11-22_tower-slice-look-and-pursuer-clips.md`
+Updated: 2026-11-23 (-03) · branch `motor-rewrite` · session log: `docs/sessions/2026-11-22_tower-slice-look-and-pursuer-clips.md`
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
@@ -15,24 +12,20 @@ superseded next-actions — those live in the session logs and in git. Reasoning
 
 **Active**, working a slice-first plan against a hard deadline. The movement work is **closed and
 accepted** — the motor rewrite plus eight feel rounds, her verdict 2026-11-17: "i'm satisfied with the
-movement like this for now". Branch `motor-rewrite` holds all of it — **41 commits ahead of `main`, 0 behind, not merged**, and
-21 of those commits are **unpushed** against `origin/motor-rewrite` (both counts re-measured by the
-nightly review 2026-11-18 21:00; the 30/10 this line carried before were stale). The merge is hers
+movement like this for now". Branch `motor-rewrite` holds all of it, **not merged**. The merge is hers
 (`mode-b-2026-11-13` is the revert point).
 
-The next build is fixed by D31–D34: **one playable tower slice** — the lower-tower entry / first-terrace
+The first playable content target is still: **one playable tower slice** — the lower-tower entry / first-terrace
 district, routed as a rising sequence of dense terrace pockets with a landmark visible ahead, with **one
 melee pursuer** in its initial encounter. The same slice is the level-design assignment's subject (D35),
 authored Markdown-first (D36). **No playable tower scene exists yet**: the only new scene is the
 non-playable `00_TowerInteriorExperiment` showcase, untracked and deliberately outside Build Settings.
 What runs today is still the movement sandbox and its prototype slice.
 
-**The level work changed shape on 2026-11-22 (D49).** She saw the four starter kit prefabs — Deck, Link, Wall,
-Portal — and rejected them: "i see the kit. it sucks. it's just the most basic boring grey pieces. needs better". Her
-order inverts the kit-then-level sequence: build the first slice with the pieces we want on it and find the aesthetic
-there, then extract the kit from it. `PLAN.md` §13 is the plan (phases T1–T6, ~36–44 h), and its first step decides
-the look on rendered captures of one pocket rather than on description. The four prefabs stay in the tree as
-fixtures and are replaced at T2, not before.
+**Tower authoring:** the dark corridor/room study and its low working light are accepted as reference. Next
+is reusable section authoring for both Chloe and agents, not polish on the study or its objects. Full alert will
+turn every environmental light and emissive red; cable shapes will vary at the accepted density and require real
+attachment. [Architecture plan](TOWER_AUTHORING_ARCHITECTURE.md) written; implementation not started.
 
 **The pursuer is designed** (D39–D46, one decisions-only pass): a 1 m radial five-leg machine that rears to
 ~1.8 m to strike, three armed limbs spread so there is no safe side, a core light plus rear plus limb-wind-up
@@ -68,38 +61,11 @@ Her replay is the closing evidence.
 
 ## Next action
 
-**Tower level build · `PLAN.md` §13 · T1 second pass is built, waiting on her verdict of the corridor.** Her 2026-11-22 direction replaced the
-style pick with two rules (D51 infrastructure nobody explains, D52 the structure is the interface), and T1 renders
-one pocket three times over three surface treatments — structural mass / maintained machine / bone casing — in a calm
-and a hunted state. `Assets/Editor/TowerLookProbe.cs` generates `00_TowerLookTest.unity` (524 objects, 30 material
-assets under `Assets/_Project/Materials/LookTest/`) and writes **12 captures** to `Assets/Screenshots/look/`,
-`Logs/tower-look-probe.json` for the counts. Compile clean; the harness is regenerable from
-**Action Adventure → Tower Look → Build + Render (T1)**. What it is **not**: finished art — the geometry is
-primitives, so the captures test direction, lighting and the alert language, not the finish.
+**Review the [tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md).** On approval, build only the shared
+section builder in a new validation section. Prove the Unity editing and agent recipe paths before widening scope.
+No more polish or captures of the old look scene are needed to start that tooling milestone.
 
-**Second pass (D53–D55), built 2026-11-23 00:2x.** Her corrections replaced the three-surface comparison with one
-dark corridor wing: 2.4 m wide, T-junction, lowered ceiling, a full-height hiding crevice with jambs and threshold, a
-ladder that reaches a ceiling hatch, denser floor plating, cables on trays and ceiling runs with wall-to-wall spans and
-**no poles at all**. The alert is now a sequence — warm work light drops, floor line goes red, streaks light, all red
-lights blink on alternating phase — rendered as a **6-second clip** (`Assets/Screenshots/look/tower_alert_transition.mp4`)
-plus five stills. 225 objects, 0 `error CS`.
-
-**Separate gameplay workstream: define the core loop forward** (D44 — her words: "we'll continue defining the core loop forward"). The
-slice's blockout is now built *for* a movement-and-stealth loop, so the stealth/perception model and what the
-loop pays a player with come before the blockout, not after it.
-
-Then the rest of the *Next* row of `PLAN.md` §6, now minus its pursuer: the slice's blockout and the pursuer's
-placement in its initial encounter are T3 and T5 of §13, so they are no longer separate next actions. Neither is a go
-taken by this pass — starting T1 is hers to say, and T2–T6 each wait on her gate.
-
-Also hers, separately: the **`motor-rewrite` → `main` merge**.
-
-**Her movement replay** (2026-11-18) is the closing evidence for the three defects fixed under D48; the gate and
-its numbers are `docs/tasks/2026-11-18_movement-probe.md`. No new movement round is scheduled — only her verdict
-on the fixes, and `bobFrequency` (1.6) is one asset edit if it is not the rate she wants.
-
-**Stopping point:** the slice blockout opens and runs with its route shape, or the first thing that
-needs her decision is reached.
+**Stopping point:** architecture plan ready for review; no tooling implementation has been authorized.
 
 ### Phase list
 
@@ -112,11 +78,12 @@ needs her decision is reached.
 - **Melee pursuer (body + brain + arena + tuning rig)** — built 2026-11-18, then fixed and instrumented after her
   first look: profile asset for every number, F1/T debug rig, walk-crawl bug fixed. Gate 24/24. Not placed in the
   slice, not wired to a console.
-- **First playable slice: entry blockout → integrated encounter** — **next**, planned as `PLAN.md` §13 (T1 look
-  pocket → T2 vocabulary → T3 blockout → T4 art pass → T5 pursuer → T6 the graded document). Scope set by D31–D34;
-  look direction, footprint, landmark and the pursuer's modification open.
-- **Level-design blueprint and design deliverable** — on the same slice (D35), Markdown-first (D36), written at
-  `PLAN.md` §13 T6 after the slice's art pass; the class's own rubric and prior deliverable are still unchecked.
+- **Tower authoring systems** — proposed, not built. Shared section builder first; cable authoring and unified red
+  alert follow; prove a second independent section before bulk authoring.
+- **First playable slice: entry blockout → integrated encounter** — first content use of those tools. Footprint,
+  landmark, perception and the pursuer modification remain open.
+- **Level-design blueprint and design deliverable** — on the same slice, Markdown-first, with the blueprint drawn
+  from the authored section data; the class's own rubric and prior deliverable are still unchecked.
 - **Full-brief remainder** — weapons, ranged enemy and FSM, three bosses, puzzles, diegetic UI, the
   animation set (3 enemies + 1 boss, 8 actions), remaining traversal verbs, start/save, endgame, five
   optional mechanics, kit import, lighting and shaders, build and itch.io delivery. Per-row evidence and
@@ -168,10 +135,10 @@ Only dates that still gate work. Past and superseded dates (the 2026-11-08 mode-
     gained, information, access) has no decision yet. Being defined forward with her (D44).
 13. **Boss combat depth** — the three arenas are now the game's only mandatory combat, so they carry melee,
     ranged and magic at depth. Their identities stay open, but the depth budget has moved onto them (D44).
-14. **Tower art direction** — which reference look the pieces take, and per dimension (surface, palette, lighting,
-    silhouette, detail budget). Decides T1's gate and everything derived from it (D49; `PLAN.md` §13.3, §13.12 Q1).
-15. **Slice footprint, pocket count and the landmark** — both were already open (questions 6 and 7); `PLAN.md` §13
-    answers them by building T3 rather than on paper, so her calls arrive with geometry in front of her.
+14. **Tower lighting tuning** — the baseline is accepted and full alert is all red. Pulse timing and intensity
+    are for the new fixture system, not a new verdict on the reference study.
+15. **Slice footprint, pocket count and the landmark** — reserve the choices for the first playable blockout,
+    with the section layout visible (see questions 6 and 7).
 16. **What the pursuer modification changes** — proportions, plating, whether the silhouette survives being seen
     from below, above and across a terrace (D50). Asked when the slice's geometry exists, not before.
 
@@ -256,7 +223,7 @@ and a false alarm stays as `declined` so a later session can tell "we looked and
 | 2026-11-18 | "wall climbing bug: when i'm up on the wall and on the edge where the mantle lands, if i press space to jump- it's like the mantle and climbing position locks go in effect again, even that it seems i'm not looking at the wall at all- i'm above the wall- then the camera locks and spins the camera 180 degrees backwards or back to that mantle position" | friction | **fixed 2026-11-18 — built (D48)**: `MantlePoint.Covers` now requires her feet to be on the outward side of the authored face, and the mantle camera never turns yaw more than 90°. Probe: Space on the landing was `Climb` + `Mantle` with a **180.0°** turn → now `Air`, **0.0°**, and a grab from the approach step still starts the climb; guard mutated out goes red. Evidence `docs/tasks/2026-11-18_movement-probe.md` |
 | 2026-11-18 | "walk bobbing: … no matter what i tune in the settings, the actual frequency of bobs doesn't change. changing the smoothing and exponent seem affect the amplitude but not the frequency. the problem of weird looking bobs is high frequency, frequency of this subtle movement feedback needs to be lower" | polish | **fixed 2026-11-18 — built (D48)**: `FeedbackProfile.bobFrequency` (cycles/s, default 1.6) now drives the pose phase; it was `speed × 1.6` turns/m. Probe: camera **6.47 Hz → 1.47 Hz**, and **3.24 Hz** when the setting is doubled at runtime. Her rate is one asset edit; evidence `docs/tasks/2026-11-18_movement-probe.md` |
 
-| 2026-11-22 | "i see the kit. it sucks. it's just the most basic boring grey pieces. needs better" | blocks-use | **accepted 2026-11-22 — scheduled** (D49): `PLAN.md` §13 T1–T2 replace the four starter prefabs; the look is decided on rendered captures of one pocket, per dimension, before the vocabulary is frozen. The prefabs stay in the tree as fixtures until T2 |
+| 2026-11-22 | Starter kit looked like basic grey pieces | blocks-use | Corridor look accepted as reference; fixed-list prototype is not the production kit. Shared authoring system proposed. |
 
 ## Taste debt
 
@@ -292,13 +259,9 @@ by clearing this list.
 | 3 | The gait, now that it stands | Do the steps read as deliberate, or twitchy? Stride, step duration, lift and foot radius are hers in the profile asset | pending — she is tuning it |
 | 4 | The flee to the ceiling | Is "it leaves the floor and waits" readable as a release, and is 6 s out of the exchange the right patience before it comes back? | pending |
 | 5 | The tuning rig (F1 overlay, T command mode) | Is the overlay readable at play size, and does click-a-face do what she expects on walls and ceilings? | pending |
-| 6 | ~~Surface A / B / C~~ | **answered 2026-11-22:** A, and it may go darker still. B and C dropped (D53). | closed |
-| 7 | ~~The alert as a still~~ | **answered 2026-11-22:** a still does not answer it. She wants the **transition** — low working light, then all red lights blinking (D54). Rendered as a 6 s clip. | closed |
-| 8 | ~~The infrastructure density~~ | **answered 2026-11-22:** right as it is; "density ok. not more than this" (D55). | closed |
-| 9 | **The corridor wing** (`corridor_lowlight`, `corridor_rising`, `corridor_alert`) | Does a 2.4 m corridor with a lowered stretch read as the tower, and is the low-light state lit well enough to be worth losing? | **pending 2026-11-23** |
-| 10 | **`tower_alert_transition.mp4`** | Watch the 6 s change: does the warm light dropping and every red light blinking sell *being hunted*? Too fast, too slow, too bright? | **pending 2026-11-23** |
-| 11 | **`turn_alert`** | The T junction: does the path read as continuing rather than ending? It is the weakest frame of the set — the corner mass eats the view. | **pending 2026-11-23** |
-| 12 | **`alcove_alert`** | The hiding crevice: would she step into it, and is it dark enough that something could be in there? | **pending 2026-11-23** |
+| 6 | Corridor/room look study | Dark structural surfaces and low working light accepted as baseline; no further polish of this prototype. | closed |
+| 7 | Production alert preview | Full red takeover, including every environmental emissive; judge pulse and readability in the reusable fixture system. | pending implementation |
+| 8 | Cable authoring | Maintain accepted density, vary shape, and prove the anchors and mounts stay attached. | pending implementation |
 
 ## Evidence
 
@@ -330,13 +293,7 @@ Current only, from the last measured passes; numbers and commands in the session
   artifact, not an itch.io deliverable.
 - **Animation:** 0 `.anim` assets still. The pursuer's discrete actions are scheduled as clips on a rigged body
   (D50); that rig does not exist yet, and its gait stays procedural.
-- **T1 look pocket (2026-11-22 23:53, `Action Adventure → Tower Look → Build + Render (T1)`)**: three islands,
-  **524 objects**, **30 saved materials**, **12 captures** at 1600×900, 0 `error CS`. Per island: deck 14×11 m at a
-  4 m band, 6 m walls, ceiling, parapet, portal; 3 poles with crossarms and insulators, 4 spine cables, 2 drops per
-  pole, 6 slack loops, 4 ceiling runs, 9 hanging attachments, 4 conduits, 3 junction boxes; the alert layer = base
-  strip on every wall, 3 streaks, 4 red point lights. Calm and hunted differ only in emissive intensity and light
-  intensity. Scene saved with asset materials (in-memory materials would reopen magenta).
-- **Clock:** deadline 2026-12-04 is **16 days** out (measured 2026-11-18 00:45).
+- **Accepted corridor look study:** `11d4432`, `00_TowerLookTest.unity` and `Assets/Screenshots/look/`. Visual reference only. It does not demonstrate correctly anchored cables or full-red fixture takeover. The architecture plan has document checks, not runtime evidence.
 
 ## Documents
 
@@ -345,6 +302,7 @@ Current only, from the last measured passes; numbers and commands in the session
 | `docs/DESIGN.md` | the design as it is; edited in place, `TBD` marks open slots | claims to win over any other project file that disagrees, and is never edited as a log — no dates, no revision lines, `TBD` for every open slot. Whether its uncommitted-code-derived numbers still hold is re-checked against the artifact, not against this table. |
 | `docs/DECISIONS.md` | reasoning, alternatives, dates behind a choice | history; a decision here does not override DESIGN.md |
 | `docs/PLAN.md` | the build plan | intent; superseded where DESIGN.md differs |
+| `docs/TOWER_AUTHORING_ARCHITECTURE.md` | reusable section builder, cable authoring and alert lighting proposal | next tower tooling plan; not built |
 | `docs/features/*.md` | what is built, and how it was verified | state of a system as built |
 | `docs/sessions/*.md` | one file per session: the dated record — requirements, status as it changed, evidence, superseded next-actions | history; consolidated into this file at each close, never authoritative for current state |
 | `docs/tasks/*.md` | the probes behind one change: commands and their numbers | evidence for the session that wrote it |
@@ -357,26 +315,10 @@ while linking. `HackConsole` does not enforce that — the player can walk away 
 simply pauses out of range. Either the code enforces the cost or DESIGN.md drops the claim; that is a
 design decision, not a mechanical one.
 
-## Uncommitted at last checkpoint
+## Uncommitted at architecture-plan checkpoint
 
-`git status --porcelain -uall` at the 2026-11-22 close, before that day's docs commit → **53 paths**, 48 of them carried
-over from 2026-11-18 and none of those mine; the five new ones are that session's four doc edits and its log.
-
-- **Hers, committed 2026-11-18 as its own commit (`9403bb4`):** `Assets/_Project/Data/PursuerProfile.asset` —
-  gait `stepStride` 0.42 → **0.24**, `stepDuration` 0.18 → **0.10**, `stepLift` 0.11 → **0.25**, `stepCooldown`
-  0.04 → **0.07**, `turnRate` 7 → **12**. Her own tuning, untouched by any fix.
-- **Hers, untouched:** the five `ProjectSettings/*` edits (`Packages/com.unity.probuilder/Settings.json`,
-  `ProjectSettings.asset`, `QualitySettings.asset`, `TimeManager.asset`, `URPProjectSettings.asset`) and the
-  untracked `notes.md`.
-- **Unity rewrites on import, not edits of anyone's:** `Assets/Settings/*` (three URP assets),
-  `ProjectSettings/GraphicsSettings.asset`, `ProjectSettings/UnityConnectSettings.asset`.
-- **The tower showcase, built by an earlier offloaded session, untracked:** `00_TowerInteriorExperiment.unity`,
-  `Assets/_Project/Materials/TowerExperiment/*` (five materials), `Assets/Screenshots/*` (eleven captures), plus
-  the folder `.meta` files Unity created (`Assets/Resources.meta`, `Materials.meta`). Not in Build Settings.
-
-**A second workstream committed into this tree during the session** (`dd76712`, tower kit + D47, its DESIGN §8 and
-PLAN status edits) and left its tower-kit statement in `Next action` uncommitted. This ledger's docs commit adopts
-that paragraph as current state, attributed to `docs/sessions/2026-11-18_tower-kit.md`; nothing of it was rewritten.
+Outside the plan: existing changes to `Assets/Settings/`, `ProjectSettings/`, and `00_TowerKitWorkbench.unity`;
+untracked showcase scene, materials, older tower captures, folder metadata and `notes.md`. Left untouched.
 
 ## Nothing shared
 
@@ -390,20 +332,6 @@ The current `TBD` slots in `docs/DESIGN.md` are the design unknown list; they re
 place to look for "what is not decided about the game". Open questions above that are scope/schedule rather
 than design (playable scope, cuts, asset scope, submission language) stay here.
 
-## Handoff (last session)
+## Handoff
 
-- **Changed:** planning and design documents only — no code, no scene, no prefab touched. `PLAN.md` gains §13 (tower
-  level build: the inversion, the "grey" diagnosis, phases T1–T6, the gate table, her six decisions). `DESIGN.md`
-  §5.1 gains the pursuer's body-modification slot and §12 its switch from procedural actions to `.anim` clips.
-  `DECISIONS.md` gains D49 (kit extracted from the slice) and D50 (pursuer clips; gait stays procedural).
-- **Verified:** nothing to verify mechanically — the only claims are arrows in a plan. What was measured is the
-  starting state: HEAD `c88d93e`, no commit since 2026-11-18, editor closed 18:58 that day, 41 commits ahead of
-  `main` / 21 unpushed, 48 dirty paths, `Assets/Project/TowerKit` holding four prefabs and no materials of their own.
-- **Not verified:** whether the three reference looks in T1 are achievable at the stated cost (the material set has
-  never been authored), and every aesthetic claim in §13.3 is a proposal until she sees captures.
-- **Next:** her read of the corridor wing (rows 9–12 under *Needs her eyes*) — the corridor itself, the 6-second
-  alert clip, the turn and the crevice. Then T2 extracts the piece vocabulary from this wing (`PLAN.md` §13.4): the
-  corridor pieces are straight run, corner, junction, alcove, lowered-ceiling section and the floor-hatch alternate.
-- **What T1 did not do, said plainly:** the geometry is primitives, so nothing in the captures is authored art; the
-  pieces still have to be modelled in T2. Two things I would fix before showing her anything again — cable
-  terminations (several still float or clip) and a readable fixture for the practical lamp.
+The [tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md) is written. Implementation and Unity verification are pending; the existing reference scene, edited workbench and unrelated working-tree changes were left alone. For earlier changes and observations see the session log. Read-only proposal review dispatched as `deleg_8fc86867` from session `local-9b056c99d66f8c76baecbb991eb3ba772ad5b4848fba172030c92858404b3354`; findings pending.

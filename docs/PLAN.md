@@ -921,7 +921,13 @@ Nothing in §12 is waiting on her any more. **T7 and T8 are built and probed** (
 
 ## 13. Tower level build — the first slice, and the piece vocabulary it produces
 
-**Status: planned, nothing built.** Written 2026-11-22. Every phase below is a decision to start, not a report of work.
+> **Current plan for tower tooling:** [Tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md).
+> The corridor/room look study is accepted as a reference; do not polish it. The authoring architecture
+> replaces the prototype-to-art workflow below (the look pocket, vocabulary, blockout and art-pass steps,
+> along with their gates and estimates). The lower-entry slice, pursuer work and Markdown-first
+> level-design deliverable remain in scope; this is not a new commitment on build dates.
+
+### Earlier plan (context, not implementation instructions)
 
 Her requirement, and what each sentence changed:
 

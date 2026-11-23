@@ -940,6 +940,8 @@ alcove, lowered-ceiling section — and loses any free-standing prop pose. `DESI
 
 ## D54 — The alert is a transition, not a state (mode B, 2026-11-22)
 
+The transition still matters; the lighting behavior described here is superseded by D56 (full red takeover).
+
 **Her words (verbatim).** "alert red lights don't read much like the desired. but i'd like to see the transition of the
 environment from a default low light mode, to all red lights blinking- that change would be a big sign of alert"
 
@@ -977,3 +979,17 @@ Density is settled at what the corridor carries now: it does not go up.
 **Consequences.** Every prop placement now has to name what it serves; the piece vocabulary gains the alcove, the
 recessed alternate and the floor opening; and stealth gets its first real affordances (with the perception model still
 open, question 11).
+
+---
+
+## D56 — Accepted corridor reference; build reusable authoring systems next (2026-11-23)
+
+Chloe accepted the corridor/room study and the low working light as the baseline. At confirmed alert, **all
+environmental lights and emissives turn red**, including ordinary work fixtures; this supersedes the work-lamps-
+remain-warm behavior in the prototype and the earlier accent-only transition. Preserve the cable density while
+varying cable shape and requiring real attachment for spans and hanging objects.
+
+**Scope change:** the study is reference, not a scene to polish. Build shared authoring systems so agents can
+assemble bulk sections and Chloe can refine them in Unity without losing her edits on regeneration. The
+[architecture plan](TOWER_AUTHORING_ARCHITECTURE.md) specifies the proposal and its gates. No build is authorized
+by writing the plan. Her original wording is in the [session log](sessions/2026-11-22_tower-slice-look-and-pursuer-clips.md).

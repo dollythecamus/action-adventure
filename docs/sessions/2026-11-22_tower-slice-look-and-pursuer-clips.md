@@ -66,3 +66,18 @@ rewritten so T1 is one pocket × three surface treatments × six states rather t
 **Also.** She confirmed Unity was open; the bridge is MCP for Unity 10.0.0 on `127.0.0.1:8089` (8080 is Dayboard —
 the wrong-port trap), and the look harness is being generated from `Assets/Editor/TowerLookProbe.cs` into its own
 scene so her workbench is not touched.
+
+## 2026-11-23 · Corridor acceptance and architecture request
+
+> ok this is fine for corridors and rooms.
+> the low lights are ok. all lights when at alert signal should be red- all lights and emissives. will read the allert better
+> cables hanging are sometimes floating in the air. this scene improved with density of cables but could use more varieties of shapes
+> next step with this is not to polish these scenes and objects. it's to actually build systems that can be used to create the levels and get the desired looks with the features like hanging cables attaching correctly. these building systems for me to use in polishing of levels and also for agents to build bulk of sections and environments.
+> write this plan for architecture. what would be required for this with the current defined design and aesthetics?
+
+Scope for this turn: architecture plan only. The accepted look study at `11d4432` is reference evidence, not a level to polish or the next tool to extend.
+
+The [tower authoring architecture](../TOWER_AUTHORING_ARCHITECTURE.md) specifies shared section data, regeneration
+ownership, anchored cables, and the all-red fixture system. The first planned milestone is one connected section
+built both from Unity and from an agent recipe. Existing code, assets, scenes and settings were not edited or run
+for this planning pass.
