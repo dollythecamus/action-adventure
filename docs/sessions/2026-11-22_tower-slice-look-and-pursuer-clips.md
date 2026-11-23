@@ -81,3 +81,8 @@ The [tower authoring architecture](../TOWER_AUTHORING_ARCHITECTURE.md) specifies
 ownership, anchored cables, and the all-red fixture system. The first planned milestone is one connected section
 built both from Unity and from an agent recipe. Existing code, assets, scenes and settings were not edited or run
 for this planning pass.
+
+Read-only review `deleg_8fc86867` checked the proposal against the user request and Unity source. The follow-up
+makes orphaned locks/bindings reject publish, verifies warm fixtures and lenses actually become red and restore,
+requires a rotated mantle and regenerated pursuer surface list, and tests all three cable families against the accepted
+density. These are edits to the plan, not reports of a Unity run.

@@ -334,4 +334,4 @@ than design (playable scope, cuts, asset scope, submission language) stay here.
 
 ## Handoff
 
-The [tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md) is written. Implementation and Unity verification are pending; the existing reference scene, edited workbench and unrelated working-tree changes were left alone. For earlier changes and observations see the session log. Read-only proposal review dispatched as `deleg_8fc86867` from session `local-9b056c99d66f8c76baecbb991eb3ba772ad5b4848fba172030c92858404b3354`; findings pending.
+The [tower authoring architecture](TOWER_AUTHORING_ARCHITECTURE.md) is written. Implementation and Unity verification are pending; the existing reference scene, edited workbench and unrelated working-tree changes were left alone. For earlier changes and observations see the session log. Read-only review complete (`deleg_8fc86867`, session `local-9b056c99d66f8c76baecbb991eb3ba772ad5b4848fba172030c92858404b3354`); its four plan gaps are addressed. Build gates remain unrun.
