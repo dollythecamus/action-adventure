@@ -21,7 +21,7 @@ The editor menus are under **Action Adventure**: `Build Movement Sandbox` regene
 | [STATE.md](STATE.md) | what exists and is verified now, the next action, open questions, debt |
 | [PLAN.md](PLAN.md) | remaining milestones and the requirement → system map |
 | [DECISIONS.md](DECISIONS.md) | live decisions: choice, reason, what each replaced |
-| [RULES.md](RULES.md) | how sessions run and how these documents are written |
+| [RULES.md](RULES.md) | how these documents are written; the workflow section is a pending decision |
 | [systems/](systems/) | the motor, the pursuer, tower authoring, the prototype slice |
 | [verification/GATES.md](verification/GATES.md) | the three runnable gates |
 | [reference/](reference/) | the assignment brief and the asset sourcing record |

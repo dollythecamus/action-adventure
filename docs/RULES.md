@@ -1,9 +1,23 @@
 # Rules
 
-How sessions run and how documents are written. In force since 2026-11-06: every session in this
-project has been run by these rules, and the document rules are what the live set was rewritten against.
-The same rules exist as a portable skill with project-relative paths; this file is the project's own
-copy and the authority inside this repo.
+How documents in this project are written, and how sessions have run so far. The documentation rules
+below are what the live set was rewritten against. They apply to this repository only: they are not a
+skill, they are not meant to travel to other projects, and no other repo is held to them.
+
+## Workflow — decision pending
+
+The two modes below are the record of how sessions have run in this project, not a standing
+instruction. How agent and human workflows change is under review, and nothing here should be applied
+to a session Chloe has specified differently. Until that is decided:
+
+- **Chloe decides per session.** Whatever she asks for at the start of a task session governs that
+  session — whether it is an agent pass, a human pass, neither, or something else.
+- **No workflow judgement is deferred to the agent.** If a session does not say how to run, ask; do not
+  infer a mode from the headings in this file.
+- **The documentation rules still hold.** Rules 1–14 describe the documents, not the workflow, and they
+  apply to every session regardless of how it runs.
+
+The open decision is tracked in `STATE.md`.
 
 ## Premise
 
@@ -19,9 +33,9 @@ that space silently the game still *works* and feels like nobody's. So the work 
 Neither mode is allowed to do the other's job. An agent pass that quietly chooses the feel is a defect;
 a human pass that spends its time on boilerplate is a waste of her attention.
 
-## Mode A — agent pass (the default)
+## Mode A — agent pass (as practised so far)
 
-Trigger: any session not explicitly called as a human pass.
+Historically: any session not called as a human pass.
 
 **One milestone per session.** Loop, in order, no step skipped:
 
@@ -50,9 +64,9 @@ Rules inside mode A:
   the end.
 - No new scope: an idea that arrives mid-milestone goes to open questions or the cut list.
 
-## Mode B — human pass (she calls it)
+## Mode B — human pass (as practised so far)
 
-Trigger: she says so — "human pass", "design/tuning session", "let's feel it out".
+Historically: she named it — "human pass", "design/tuning session", "let's feel it out".
 
 Agent duties:
 

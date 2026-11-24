@@ -36,31 +36,35 @@ it. Then the pursuer goes into the slice with its clips and its console wiring (
 
 ## Open questions
 
-1. **Five optional mechanics** (row 17): which five, chosen for fun and mechanical identity? Stealth is
+1. **Agent and human workflow** — how the two-mode split changes, now that the session's instruction
+   comes per task rather than from a mode. Nothing is set yet: [RULES.md](RULES.md) carries the
+   provisional position (Chloe decides per session; no workflow judgement deferred to the agent).
+   Decide soon.
+2. **Five optional mechanics** (row 17): which five, chosen for fun and mechanical identity? Stealth is
    the natural first candidate now that it is the loop's spine.
-2. **Enemy roster and bosses:** the robot-enemy designs and behaviours, the three boss identities and
+3. **Enemy roster and bosses:** the robot-enemy designs and behaviours, the three boss identities and
    their placement — and which of the three is the animation-class showcase (D23)?
-3. **The cut:** what of rows 1–18 and the two cross-class deliverables fits before 2026-12-04, and in
+4. **The cut:** what of rows 1–18 and the two cross-class deliverables fits before 2026-12-04, and in
    what order? Decided at M7 with a built slice in hand.
-4. **Quaternius:** exact pack, version and asset scope.
-5. **Design document language:** English, pt-BR, or both?
-6. **The slice:** footprint, pocket count, whether the route rises through more than one band, and the
+5. **Quaternius:** exact pack, version and asset scope.
+6. **Design document language:** English, pt-BR, or both?
+7. **The slice:** footprint, pocket count, whether the route rises through more than one band, and the
    landmark's identity and placement — what is visible ahead?
-7. **The pursuer's modification:** proportions, plating, and whether the silhouette survives being seen
+8. **The pursuer's modification:** proportions, plating, and whether the silhouette survives being seen
    from below, above and across a terrace.
-8. **The rig and clips:** does the rig-and-clips step stay inside the slice budget, or move behind the
+9. **The rig and clips:** does the rig-and-clips step stay inside the slice budget, or move behind the
    graded level-design document?
-9. **Level-design deliverable:** the class's rubric, required blueprint format and the eventual Notion
+10. **Level-design deliverable:** the class's rubric, required blueprint format and the eventual Notion
    submission.
-10. **Stealth and perception:** sight, hearing by stance tier, memory and alerting others — and with it
+11. **Stealth and perception:** sight, hearing by stance tier, memory and alerting others — and with it
     the hacking-link rework and the console's window inside the pursuer encounter.
-11. **The loop's payoff:** combat pays nothing, so what is the player rewarded with — route, depth,
+12. **The loop's payoff:** combat pays nothing, so what is the player rewarded with — route, depth,
     information, access?
-12. **Boss combat depth:** the three arenas are the only mandatory combat, so they carry melee, ranged
+13. **Boss combat depth:** the three arenas are the only mandatory combat, so they carry melee, ranged
     and magic at depth. How much, and in what shape?
-13. **Alert feel:** the pulse rate, the exact red, and whether the three streaks read as the intended
+14. **Alert feel:** the pulse rate, the exact red, and whether the three streaks read as the intended
     signal. All in `TowerAlertProfile.asset`.
-14. **Cable shape and density:** whether the three families read as different objects and whether their
+15. **Cable shape and density:** whether the three families read as different objects and whether their
     density and silhouette match the corridor she accepted.
 
 ## Live taste debt
