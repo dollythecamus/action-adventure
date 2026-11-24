@@ -1,6 +1,6 @@
 # Project ledger — action-adventure
 
-Updated: 2026-11-23 09:50 (-03) · branch `motor-rewrite` · session logs: `docs/sessions/2026-11-23_tower-section-builder.md`, `docs/sessions/2026-11-23_tower-authoring-verification.md` · commits `545a848`, `8f46d93`, `3693411`
+Updated: 2026-11-23 09:50 (-03) · branch `motor-rewrite` · session logs: `docs/sessions/2026-11-23_tower-section-builder.md`, `docs/sessions/2026-11-23_tower-authoring-verification.md` · commits `545a848`, `8f46d93`, `3693411`, `abe3640` (the verification doc, HEAD) · `origin/motor-rewrite` is **32 behind**, worktree **120 paths** (confirmed by the 2026-11-23 22:37 nightly review)
 
 **How this file works.** It holds only what is true about the project **now**. Each session writes its
 own log in `docs/sessions/` and, at that session's close, consolidates it into this file; the log stays
