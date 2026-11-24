@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="-2.14 -10.74 21.28 11.44">
+<text x="-2.04" y="-10.24" font-size=".28">DRAFT — entry-blockout · entry-band · metres · +Z up</text>
+<rect x="-1.34" y="-4" width="2.68" height="4" fill="#e2e8f0" stroke="#475569" stroke-width=".025"/>
+<text x="-1.21" y="-3.68" font-size=".23">run-1</text>
+<rect x="-1.34" y="-6.54" width="2.54" height="2.54" fill="#e2e8f0" stroke="#475569" stroke-width=".025"/>
+<text x="-1.21" y="-6.22" font-size=".23">turn-1</text>
+<rect x="1.2" y="-6.54" width="4" height="2.68" fill="#e2e8f0" stroke="#475569" stroke-width=".025"/>
+<text x="1.33" y="-6.22" font-size=".23">run-2</text>
+<rect x="5.2" y="-9.34" width="8.14" height="8.28" fill="#e2e8f0" stroke="#475569" stroke-width=".025"/>
+<text x="5.33" y="-9.02" font-size=".23">terrace-1</text>
+<rect x="13.2" y="-7.04" width="5.14" height="5.23" fill="#e2e8f0" stroke="#475569" stroke-width=".025"/>
+<text x="13.33" y="-6.72" font-size=".23">room-1</text>
+<polyline fill="none" stroke="#15803d" stroke-width=".065" points="0,0 0,-4"/>
+<polyline fill="none" stroke="#15803d" stroke-width=".065" points="0,-4 0,-5.2 1.2,-5.2"/>
+<polyline fill="none" stroke="#15803d" stroke-width=".065" points="1.2,-5.2 5.2,-5.2"/>
+<polyline fill="none" stroke="#15803d" stroke-width=".065" points="5.2,-5.2 9.2,-5.2 13.2,-5.2"/>
+<polyline fill="none" stroke="#9333ea" stroke-width=".065" points="13.2,-5.2 15.975,-5.2 15.975,-2.4"/>
+<polyline stroke="#1e40af" stroke-width=".04" points="0,0 0,0.28"/><circle cx="0" cy="0" r=".075" fill="#1e40af"><title>run-1:in</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="0,-4 0,-4.28"/><circle cx="0" cy="-4" r=".075" fill="#1e40af"><title>run-1:out</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="0,-4 0,-3.72"/><circle cx="0" cy="-4" r=".075" fill="#1e40af"><title>turn-1:in</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="1.2,-5.2 1.48,-5.2"/><circle cx="1.2" cy="-5.2" r=".075" fill="#1e40af"><title>turn-1:out</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="1.2,-5.2 0.92,-5.2"/><circle cx="1.2" cy="-5.2" r=".075" fill="#1e40af"><title>run-2:in</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="5.2,-5.2 5.48,-5.2"/><circle cx="5.2" cy="-5.2" r=".075" fill="#1e40af"><title>run-2:out</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="5.2,-5.2 4.92,-5.2"/><circle cx="5.2" cy="-5.2" r=".075" fill="#1e40af"><title>terrace-1:in</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="13.2,-5.2 13.48,-5.2"/><circle cx="13.2" cy="-5.2" r=".075" fill="#1e40af"><title>terrace-1:out</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="13.2,-5.2 12.92,-5.2"/><circle cx="13.2" cy="-5.2" r=".075" fill="#1e40af"><title>room-1:in</title></circle>
+<polyline stroke="#1e40af" stroke-width=".04" points="15.975,-2.4 15.975,-2.12"/><circle cx="15.975" cy="-2.4" r=".075" fill="#1e40af"><title>room-1:hide</title></circle>
+<polyline fill="none" stroke="#b45309" stroke-width="0.066" points="-1.09,-2 -1.044,-1.987 -0.982,-1.97 -0.907,-1.95 -0.825,-1.927 -0.74,-1.904 -0.655,-1.88 -0.568,-1.856 -0.476,-1.831 -0.38,-1.805 -0.279,-1.777 -0.174,-1.748 -0.063,-1.717 0.056,-1.685 0.178,-1.651 0.301,-1.617 0.421,-1.584 0.539,-1.552 0.666,-1.517 0.794,-1.481 0.915,-1.448 1.017,-1.42 1.09,-1.4"><title>entry-span-01 · asymmetric-span</title></polyline>
+<polyline fill="none" stroke="#b45309" stroke-width="0.066" points="16.2,-6.79 16.192,-6.79 16.18,-6.79 16.166,-6.79 16.151,-6.79 16.136,-6.79 16.12,-6.79 16.104,-6.79 16.087,-6.79 16.07,-6.79 16.051,-6.79 16.032,-6.79 16.012,-6.79 15.99,-6.79 15.967,-6.79 15.945,-6.79 15.923,-6.79 15.901,-6.79 15.878,-6.79 15.854,-6.79 15.832,-6.79 15.813,-6.79 15.8,-6.79"><title>entry-span-02 · asymmetric-span</title></polyline>
+<polyline fill="none" stroke="#b45309" stroke-width="0.06" points="-1.09,-2 -1.088,-1.994 -1.085,-1.983 -1.084,-1.978 -1.087,-1.989 -1.099,-2.028 -1.124,-2.1 -1.152,-2.184 -1.171,-2.26 -1.169,-2.306 -1.138,-2.314 -1.09,-2.3 -1.042,-2.286 -1.011,-2.294 -1.009,-2.34 -1.028,-2.416 -1.056,-2.5 -1.081,-2.572 -1.093,-2.611 -1.096,-2.622 -1.095,-2.617 -1.092,-2.606 -1.09,-2.6"><title>entry-loop-01 · return-loop</title></polyline>
+<polyline fill="none" stroke="#b45309" stroke-width="0.09" points="4.4,-5.2 4.413,-5.2 4.437,-5.199 4.449,-5.199 4.425,-5.2 4.343,-5.201 4.204,-5.204 4.034,-5.207 3.862,-5.21 3.712,-5.211 3.569,-5.211 3.429,-5.209 3.305,-5.207 3.213,-5.206 3.167,-5.204 3.161,-5.203 3.177,-5.202 3.196,-5.2 3.2,-5.2 3.2,-5.2 3.2,-5.2 3.2,-5.2 3.2,-5.2"><title>entry-tray-01 · tray-bend</title></polyline>
+<polyline fill="none" stroke="#b45309" stroke-width="0.09" points="16.8,-5.2 16.822,-5.2 16.862,-5.2 16.881,-5.2 16.841,-5.2 16.704,-5.2 16.473,-5.201 16.19,-5.203 15.903,-5.203 15.654,-5.204 15.416,-5.204 15.181,-5.203 14.975,-5.203 14.822,-5.202 14.745,-5.202 14.736,-5.201 14.762,-5.201 14.793,-5.2 14.8,-5.2 14.8,-5.2 14.8,-5.2 14.8,-5.2 14.8,-5.2"><title>entry-tray-02 · tray-bend</title></polyline>
+<circle cx="0" cy="-0.6" r=".12" fill="#dc2626"><title>player-start · PlayerSpawn</title></circle>
+<text x="0.16" y="-0.54" font-size=".2">player-start</text>
+<circle cx="7" cy="-5" r=".12" fill="#dc2626"><title>pursuer-post · PursuerSpawn</title></circle>
+<text x="7.16" y="-4.94" font-size=".2">pursuer-post</text>
+<circle cx="11.5" cy="-5" r=".12" fill="#dc2626"><title>console · Console</title></circle>
+<text x="11.66" y="-4.94" font-size=".2">console</text>
+<circle cx="12" cy="-16" r=".12" fill="#dc2626"><title>landmark · Landmark</title></circle>
+<text x="12.16" y="-15.94" font-size=".2">landmark</text>
+<circle cx="0" cy="-1" r=".12" fill="#dc2626"><title>entry-proof-camera · ProofCamera</title></circle>
+<text x="0.16" y="-0.94" font-size=".2">entry-proof-camera</text>
+<circle cx="0" cy="-4" r=".12" fill="#dc2626"><title>entry-gate · Gate</title></circle>
+<text x="0.16" y="-3.94" font-size=".2">entry-gate</text>
+</svg>

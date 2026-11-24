@@ -1,0 +1,15 @@
+{
+  "scene": "Assets/_Project/Scenes/00_TowerLookTest.unity",
+  "objects": 225,
+  "stills": 6,
+  "clip_frames": 72,
+  "clip_seconds": 6,
+  "shots": [
+    "Assets/Screenshots/look/corridor_lowlight.png",
+    "Assets/Screenshots/look/corridor_rising.png",
+    "Assets/Screenshots/look/corridor_alert.png",
+    "Assets/Screenshots/look/turn_alert.png",
+    "Assets/Screenshots/look/chamber_alert.png",
+    "Assets/Screenshots/look/alcove_alert.png"
+  ]
+}

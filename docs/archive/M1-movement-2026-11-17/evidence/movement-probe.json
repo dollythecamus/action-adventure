@@ -1,0 +1,43 @@
+{
+  "failed": 0,
+  "passed": 15,
+  "metrics": {
+    "dash_burst_m": "4.826",
+    "dash_no_input_slide_m": "1.373",
+    "dash_no_input_stop_s": "0.350",
+    "dash_stop_speed": "0.000",
+    "dash_tier_after_burst": "Sprint",
+    "mantle_exit_stand": "(-7.00, 5.32, 8.90)",
+    "mantle_exit_yaw_before": "0.0",
+    "mantle_exit_yaw_after": "0.0",
+    "mantle_exit_states": "Air",
+    "mantle_guard_climb_seconds": "0.484",
+    "mantle_guard_yaw_after": "180.0",
+    "bob_camera_amplitude_m": "0.040",
+    "bob_camera_samples": "102",
+    "bob_frequency_shipped_hz": "1.585",
+    "bob_camera_frequency_shipped_hz": "1.471",
+    "bob_camera_amplitude_m_second": "0.021",
+    "bob_camera_samples_second": "102",
+    "bob_frequency_doubled_setting_hz": "3.200",
+    "bob_frequency_doubled_hz": "3.169",
+    "bob_camera_frequency_doubled_hz": "3.235"
+  },
+  "checks": [
+    {"name": "dash.started_on_shift_with_no_direction", "passed": true, "detail": "state=Dash after 0.000 s"},
+    {"name": "dash.left_the_burst_as_a_sprint", "passed": true, "detail": "tier after the burst=Sprint"},
+    {"name": "dash.no_input_stops_on_the_ground", "passed": true, "detail": "coasted 1.37 m after the burst ended (allowed < 2.00 m)"},
+    {"name": "dash.no_input_stop_is_quick", "passed": true, "detail": "took 0.35 s to stop (allowed < 0.60 s)"},
+    {"name": "dash.no_input_falls_back_to_walk", "passed": true, "detail": "tier=Walk"},
+    {"name": "climb.authored_point_found", "passed": true, "detail": "point on 'Climb Wall'"},
+    {"name": "climb.no_regrab_on_the_mantle_landing", "passed": true, "detail": "Climb seen=False, Mantle seen=False"},
+    {"name": "climb.space_jumps_instead", "passed": true, "detail": "Air seen=True (state now Locomotion)"},
+    {"name": "camera.no_mantle_spin_at_the_exit", "passed": true, "detail": "view turned 0.0° (allowed < 30°)"},
+    {"name": "climb.still_starts_at_the_authored_face", "passed": true, "detail": "Space from the approach step → Climb"},
+    {"name": "camera.mantle_never_turns_past_90_degrees", "passed": true, "detail": "mantled=True, view went 180° → 180.0° (allowed < 30° of turn)"},
+    {"name": "bob.frequency_setting_exists", "passed": true, "detail": "FeedbackProfile.bobFrequency = 1.6"},
+    {"name": "bob.frequency_is_the_shipped_setting", "passed": true, "detail": "camera oscillates at 1.47 Hz (setting 1.6)"},
+    {"name": "bob.frequency_is_not_the_old_speed_rate", "passed": true, "detail": "measured 1.47 Hz; the old phase ran at speed × 1.6 ≈ 6.65 Hz"},
+    {"name": "bob.frequency_follows_a_second_setting", "passed": true, "detail": "camera 1.47 Hz → 3.24 Hz when the setting went 1.6 → 3.2"}
+  ]
+}

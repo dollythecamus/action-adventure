@@ -1,0 +1,41 @@
+{
+  "command": "proof",
+  "section": "service-bend",
+  "catalogRevision": 0,
+  "builderVersion": 1,
+  "seed": 0,
+  "standHeight": 0.0,
+  "bodyRadius": 0.0,
+  "cableCount": 0,
+  "lightCount": 4,
+  "emissiveCount": 27,
+  "cableLength": 0.0,
+  "fixtureCounts": {
+    "WallBaseStrip": 7,
+    "Streak": 12,
+    "WorkLamp": 4,
+    "EmissiveLens": 4,
+    "ServiceIndicator": 4
+  },
+  "placements": [],
+  "diagnostics": [],
+  "outputs": [
+    "Assets/Screenshots/tower-authoring/service-bend_calm.png",
+    "Assets/Screenshots/tower-authoring/service-bend_rising.png",
+    "Assets/Screenshots/tower-authoring/service-bend_pursuit_peak.png",
+    "Assets/Screenshots/tower-authoring/service-bend_pursuit_trough.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_00.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_01.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_02.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_03.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_04.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_05.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_06.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_07.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_08.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_09.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_10.png",
+    "Assets/Screenshots/tower-authoring/service-bend_transition_11.png"
+  ],
+  "ok": true
+}

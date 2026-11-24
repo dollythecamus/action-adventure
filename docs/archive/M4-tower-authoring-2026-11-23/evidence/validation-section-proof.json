@@ -1,0 +1,41 @@
+{
+  "command": "proof",
+  "section": "validation-section",
+  "catalogRevision": 0,
+  "builderVersion": 1,
+  "seed": 0,
+  "standHeight": 0.0,
+  "bodyRadius": 0.0,
+  "cableCount": 0,
+  "lightCount": 3,
+  "emissiveCount": 20,
+  "cableLength": 0.0,
+  "fixtureCounts": {
+    "WallBaseStrip": 5,
+    "Streak": 9,
+    "WorkLamp": 3,
+    "EmissiveLens": 3,
+    "ServiceIndicator": 3
+  },
+  "placements": [],
+  "diagnostics": [],
+  "outputs": [
+    "Assets/Screenshots/tower-authoring/validation-section_calm.png",
+    "Assets/Screenshots/tower-authoring/validation-section_rising.png",
+    "Assets/Screenshots/tower-authoring/validation-section_pursuit_peak.png",
+    "Assets/Screenshots/tower-authoring/validation-section_pursuit_trough.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_00.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_01.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_02.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_03.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_04.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_05.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_06.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_07.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_08.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_09.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_10.png",
+    "Assets/Screenshots/tower-authoring/validation-section_transition_11.png"
+  ],
+  "ok": true
+}

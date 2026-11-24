@@ -1,0 +1,41 @@
+{
+  "command": "proof",
+  "section": "entry-blockout",
+  "catalogRevision": 0,
+  "builderVersion": 1,
+  "seed": 0,
+  "standHeight": 0.0,
+  "bodyRadius": 0.0,
+  "cableCount": 0,
+  "lightCount": 5,
+  "emissiveCount": 35,
+  "cableLength": 0.0,
+  "fixtureCounts": {
+    "WallBaseStrip": 10,
+    "Streak": 15,
+    "WorkLamp": 5,
+    "EmissiveLens": 5,
+    "ServiceIndicator": 5
+  },
+  "placements": [],
+  "diagnostics": [],
+  "outputs": [
+    "Assets/Screenshots/tower-authoring/entry-blockout_calm.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_rising.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_pursuit_peak.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_pursuit_trough.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_00.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_01.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_02.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_03.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_04.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_05.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_06.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_07.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_08.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_09.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_10.png",
+    "Assets/Screenshots/tower-authoring/entry-blockout_transition_11.png"
+  ],
+  "ok": true
+}
