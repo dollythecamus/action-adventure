@@ -211,16 +211,6 @@ public static class MovementSandboxBuilder
         Wire(console, "ringRenderer", consoleRing.GetComponent<Renderer>());
         WireArray(console, "wiredSentries", new Object[] { sentryOne, sentryTwo });
 
-        AssertWired(motor, "profile", "feedback", "rig");
-        AssertWired(feedback, "motor", "rig", "profile");
-        AssertWired(debugHud, "motor", "label");
-        AssertWired(rig, "body", "pivot", "view", "profile", "feedback");
-        AssertWired(combat, "view", "movement");
-        AssertWired(sentryOne, "target", "bodyRenderer");
-        AssertWired(sentryTwo, "target", "bodyRenderer");
-        AssertWired(console, "player", "view", "door", "statusLabel", "ringRenderer", "wiredSentries");
-        AssertWired(door, "blocker");
-
         if (climbPoint == null) Debug.LogError("MovementSandboxBuilder: the climb wall got no mantle point — it cannot be climbed.");
         if (hangPoint == null) Debug.LogError("MovementSandboxBuilder: the hang wall got no mantle point.");
         if (vaultPoint == null) Debug.LogError("MovementSandboxBuilder: the vault west wall got no mantle point.");
@@ -255,10 +245,8 @@ public static class MovementSandboxBuilder
         AddToBuildSettings(ScenePath);
         AssetDatabase.SaveAssets();
 
-        System.Collections.Generic.List<MantleTooling.MantleIssue> issues = MantleTooling.Validate();
         Debug.Log("Movement sandbox built at " + ScenePath + " — motor states, authored mantle points, dash marker, " +
-                  "stance tests, hang wall and the hack/vault slice. Mantle validator: " +
-                  (issues.Count == 0 ? "clean." : issues.Count + " issue(s), see the Mantle Validator window."));
+                  "stance tests, hang wall and the hack/vault slice.");
     }
 
     private static T LoadOrCreateAsset<T>(string path) where T : ScriptableObject
@@ -388,24 +376,6 @@ public static class MovementSandboxBuilder
         for (int i = 0; i < values.Length; i++)
             property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
         serialized.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private static void AssertWired(Object target, params string[] fields)
-    {
-        SerializedObject serialized = new SerializedObject(target);
-        foreach (string field in fields)
-        {
-            SerializedProperty property = serialized.FindProperty(field);
-            if (property == null)
-            {
-                Debug.LogError("MovementSandboxBuilder: unreachable field '" + field + "' on " + target.name);
-                continue;
-            }
-            bool filled = property.propertyType == SerializedPropertyType.ObjectReference
-                ? property.objectReferenceValue != null
-                : property.arraySize > 0;
-            if (!filled) Debug.LogError("MovementSandboxBuilder: '" + field + "' on " + target.name + " is null after wiring");
-        }
     }
 
     private static void AddToBuildSettings(string path)

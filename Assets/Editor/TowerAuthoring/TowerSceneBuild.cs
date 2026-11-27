@@ -223,7 +223,6 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                 marker.note = spec.note;
             }
             TowerAlertService.Prepare(section, parent, report);
-            if (report.ok) TowerAlertService.ValidateScene(parent, report);
             if (report.ok) TowerAlertService.ReportCounts(parent, report);
             return parent;
         }

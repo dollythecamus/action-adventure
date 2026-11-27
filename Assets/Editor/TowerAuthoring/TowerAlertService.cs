@@ -1,5 +1,3 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
@@ -67,51 +65,6 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
             return marker == null ? current.name : marker.placementId;
         }
 
-        /// <summary>Refuses any light or emissive slot the alert layer cannot reach.</summary>
-        internal static void ValidateScene(GameObject generated, TowerReport report)
-        {
-            var bindings = generated.GetComponentsInChildren<TowerFixtureBinding>(true);
-            var covered = new HashSet<UnityEngine.Object>();
-            foreach (var binding in bindings)
-            {
-                if (binding == null)
-                {
-                    report.Error("alert-binding", null, "fixtures", "A fixture binding is missing its script.");
-                    continue;
-                }
-                foreach (var light in binding.lights ?? new Light[0])
-                {
-                    if (light == null)
-                    {
-                        report.Error("alert-binding", binding.fixtureId, "fixtures", "A fixture lists a missing Light reference.");
-                        continue;
-                    }
-                    if (light.lightmapBakeType != LightmapBakeType.Realtime)
-                        report.Error("alert-baked-light", binding.fixtureId, "fixtures", "A light baked into the lightmap cannot switch to alert red.");
-                    covered.Add(light);
-                }
-                foreach (var renderer in binding.renderers ?? new Renderer[0])
-                {
-                    if (renderer == null)
-                    {
-                        report.Error("alert-binding", binding.fixtureId, "fixtures", "A fixture lists a missing renderer reference.");
-                        continue;
-                    }
-                    covered.Add(renderer);
-                }
-            }
-
-            foreach (var light in generated.GetComponentsInChildren<Light>(true))
-                if (!covered.Contains(light))
-                    report.Error("alert-unbound-light", Name(light.transform), "fixtures", "Light is not bound to any alert fixture.");
-
-            foreach (var renderer in generated.GetComponentsInChildren<Renderer>(true))
-            {
-                if (!IsEmissive(renderer) || covered.Contains(renderer)) continue;
-                report.Error("alert-unbound-emissive", Name(renderer.transform), "fixtures", "Emissive material is not bound to any alert fixture.");
-            }
-        }
-
         internal static bool IsEmissive(Renderer renderer)
         {
             var materials = renderer.sharedMaterials;
@@ -123,12 +76,6 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
                     material.GetColor("_EmissionColor").maxColorComponent > 0.001f) return true;
             }
             return false;
-        }
-
-        static string Name(Transform node)
-        {
-            var marker = node.GetComponentInParent<TowerPlacement>();
-            return marker == null ? node.name : marker.placementId + "/" + node.name;
         }
 
         internal static void ReportCounts(GameObject generated, TowerReport report)

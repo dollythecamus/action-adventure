@@ -224,7 +224,6 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
             {
                 if (GUILayout.Button("Build Saved Recipe")) Perform(() => RunSaved("build"));
                 if (GUILayout.Button("Export Saved SVG")) Perform(() => RunSaved("export"));
-                if (GUILayout.Button("Render Alert Proof")) Perform(() => RunSaved("proof"));
             }
             if (!OnTarget) EditorGUILayout.HelpBox("Activate the clean section scene to enable Scene View editing and publish.", MessageType.Info);
             EditorGUI.BeginChangeCheck();
@@ -362,11 +361,6 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
         void RunSaved(string command)
         {
             if (!OnTarget || Dirty) throw new InvalidOperationException("A clean matching scene and saved recipe are required.");
-            if (command == "proof")
-            {
-                reportText = TowerSectionProof.Render(Section);
-                return;
-            }
             var report = TowerSectionService.Run(command, recipePath, revision, Section.scene,
                 command == "export" ? TowerRecipeIO.OutputDir + Section.id + ".svg" : null);
             reportText = TowerRecipeIO.Format(report);

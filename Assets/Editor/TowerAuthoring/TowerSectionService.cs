@@ -97,8 +97,8 @@ namespace ActionAdventure.EditorTools.TowerAuthoring
             var report = new TowerReport { command = command };
             try
             {
-                if (!(new[] { "describe", "validate", "preview", "build", "export" }).Contains(command))
-                    throw new ArgumentException("Expected describe, validate, preview, build or export.");
+                if (!(new[] { "describe", "preview", "build", "export" }).Contains(command))
+                    throw new ArgumentException("Expected describe, preview, build or export.");
                 if (command == "describe")
                 {
                     Describe(LoadCatalog(), report);

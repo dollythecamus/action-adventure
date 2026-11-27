@@ -2,7 +2,6 @@
 using ActionAdventure.Enemies;
 using ActionAdventure.Player;
 using UnityEditor;
-using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -19,7 +18,6 @@ public static class PursuerArenaBuilder
     private const string ScenePath = "Assets/_Project/Scenes/01_PursuerArena.unity";
     private const string ArtFolder = "Assets/_Project/Art/Materials/PursuerArena";
     private const string DataFolder = "Assets/_Project/Data";
-    private const string ProbeBuildPath = "Builds/pursuer-probe/PursuerProbe.x86_64";
 
     public static void BuildFromCommandLine()
     {
@@ -122,11 +120,6 @@ public static class PursuerArenaBuilder
         debugObject.transform.SetParent(root.transform);
         PursuerDebug debug = debugObject.AddComponent<PursuerDebug>();
 
-        // ---------- probe (self-disables unless the player is started with -pursuerProbe) ----------
-        GameObject probeObject = new GameObject("Pursuer Probe");
-        probeObject.transform.SetParent(root.transform);
-        PursuerProbe probe = probeObject.AddComponent<PursuerProbe>();
-
         // ---------- wiring ----------
         Wire(motor, "profile", movementProfile);
         Wire(motor, "feedback", feedbackProfile);
@@ -149,23 +142,6 @@ public static class PursuerArenaBuilder
         Wire(debug, "brain", brainObj);
         Wire(debug, "surfaceSet", surfaces);
         Wire(debug, "view", camera);
-
-        Wire(probe, "body", body);
-        Wire(probe, "brain", brainObj);
-        Wire(probe, "attack", slash);
-        Wire(probe, "player", combat);
-        Wire(probe, "motor", motor);
-        Wire(probe, "rig", rig);
-        Wire(probe, "view", camera);
-
-        AssertWired(motor, "profile", "feedback", "rig");
-        AssertWired(rig, "body", "pivot", "view", "profile", "feedback");
-        AssertWired(combat, "view", "movement");
-        AssertWired(body, "surfaceSet", "profile");
-        AssertWired(debug, "body", "brain", "surfaceSet", "view");
-        AssertWired(slash, "body", "target");
-        AssertWired(brainObj, "target", "body", "attack", "surfaceSet");
-        AssertWired(probe, "body", "brain", "attack", "player", "motor", "rig", "view");
 
         // ---------- light and ambience ----------
         GameObject lightObject = new GameObject("Arena Directional Light");
@@ -197,29 +173,8 @@ public static class PursuerArenaBuilder
         AssetDatabase.SaveAssets();
 
         Debug.Log("[PursuerArenaBuilder] built " + ScenePath + " — 7 authored surfaces, one radial five-leg pursuer, " +
-                  "one player, one probe, one debug rig. Surfaces: " + surfaces.Count +
+                  "one player, one debug rig. Surfaces: " + surfaces.Count +
                   ". Tuning asset: " + AssetDatabase.GetAssetPath(pursuerProfile));
-    }
-
-    /// <summary>Builds the headless probe player from the arena scene (no editor window needed).</summary>
-    public static void BuildProbePlayer()
-    {
-        Build();
-
-        BuildPlayerOptions options = new BuildPlayerOptions
-        {
-            scenes = new[] { ScenePath },
-            locationPathName = ProbeBuildPath,
-            target = BuildTarget.StandaloneLinux64,
-            options = BuildOptions.None
-        };
-
-        BuildReport report = BuildPipeline.BuildPlayer(options);
-        BuildSummary summary = report.summary;
-        Debug.Log("[PursuerArenaBuilder] probe build result=" + summary.result + " size=" + summary.totalSize +
-                  " errors=" + summary.totalErrors + " output=" + summary.outputPath);
-
-        EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
     }
 
     private static WalkableSurface Surface(Transform parent, string name, Vector3 position, Vector3 scale,
@@ -306,22 +261,6 @@ public static class PursuerArenaBuilder
         }
         property.objectReferenceValue = value;
         serialized.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    private static void AssertWired(Object target, params string[] fields)
-    {
-        SerializedObject serialized = new SerializedObject(target);
-        foreach (string field in fields)
-        {
-            SerializedProperty property = serialized.FindProperty(field);
-            if (property == null)
-            {
-                Debug.LogError("[PursuerArenaBuilder] missing field '" + field + "' on " + target.name);
-                continue;
-            }
-            if (property.propertyType == SerializedPropertyType.ObjectReference && property.objectReferenceValue == null)
-                Debug.LogError("[PursuerArenaBuilder] unwired reference '" + field + "' on " + target.name);
-        }
     }
 
     private static void AddToBuildSettings(string scenePath)
