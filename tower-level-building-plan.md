@@ -29,6 +29,8 @@ The mantle calculations are from the saved Unity assets, not a new playthrough. 
 - **Repeat and dress:** Click places one piece. **Shift+click** places it and keeps that same prefab active under the cursor, with orientation and settings intact, ready for the next placement; **Esc** ends placement. Props preview and place at the point hit on the actual level mesh, including floor, wall and ceiling faces and hand-built geometry, not just the work plane. Use the prop’s contact pivot and mounting orientation, with manual rotation/offset; floor props stay upright by default. If there is no surface hit, do not silently place the prop on an invisible plane. A placed prop remains a normal editable scene object; no socket is required.
 - **Read and play:** toggle colliders, panel grid, enclosure openings, player silhouette/stance, and the climb/route overlays. Grab side, reach band, landing and clearance must be visible before Play. Put down a working player start with the existing rig/profile; choose a start at the beginning of the route being edited rather than run through the whole level. Changing a route does not require regenerating the scene or editing JSON.
 
+- **Editor QoL addendum — built:** With the Scene View placement brush active, **Q** lowers and **E** raises the work plane by one grid step, even with X/Z snapping off. Mesh props still follow surface hits. The catalog uses a resizable grid of named prefab previews with dimensions and tags. Tags are searchable and filterable alongside the existing filters; browse in kit order or by name. See the [QoL pass log](docs/archive/log/level-kit-qol-pass1.md).
+
 ## 4. What the kit contains
 
 | Family | Placeable pieces and authoring controls |

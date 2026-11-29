@@ -35,22 +35,22 @@ cross-class rows (D23).
 
 ## Remaining milestones
 
-**M5 — close the tower authoring draft.** Chloe reviews `EntryBlockout` in the Scene View, cable density
-first; a density and silhouette pass on the three cable families follows, then a cross-band connector and
-the tower-wide alert state (`systems/tower-authoring.md`, known gaps). Closes when the draft is accepted as
-the base the slice is built on, walkable with the real motor.
+**M5 — Close the Level Kit.** One editable pocket joins an exposed approach and a covered bypass at
+one destination. A retargetable terminal affects a real door, vent gate or sensor; the sensor reaches
+the existing pursuer and the encounter drives the tower lights. Chloe accepts the route and look at
+player height and confirms the wiring survives save/reopen. The
+[kit plan](../tower-level-building-plan.md#5-build-order-and-human-acceptance) owns phase acceptance.
 
-**M6 — the pursuer goes into the slice.** A rigged, modified body with its five `.anim` clips, the post
-marker, the console wired to `Shutdown()`, and the authored surfaces it may walk. Closes when the
-encounter runs in the slice and Chloe has looked at it — the first time a human fights this body.
+**M6 — Make stealth worth choosing.** The same pocket plays differently on each route. The existing
+pursuer makes detection, pursuit and disengagement readable. A second enemy earns scope only if it
+changes the route decision. Fix annotated motor bugs that block or obscure the encounter; broader
+motor work does not gate the slice.
 
-**M7 — re-baseline the remainder.** With a slice, an encounter and a measured density in hand, decide what
-of rows 1–18 plus the two cross-class deliverables fits before the deadline, and in what order. The cut
-list is decided here, not carried. The level-design document is scheduled at least a week before the
-deadline because it needs a built level to argue for.
+**M7 — Freeze and submit.** Capture the playable layout and route decisions for the level-design
+argument and blueprints as soon as the pocket works. Assess the animation-class deliverable against
+row 20 separately. At M5 acceptance, Chloe sets the scope cut; protect the playable slice, design
+evidence and build checks ahead of extra enemies or optional polish. Target **2026-12-03** for the
+internal freeze. By **2026-12-04**, smoke-test both platform builds from clean folders, publish on
+itch.io, and report which brief requirements are complete and which are not.
 
-**Deadline — 2026-12-04.** Freeze, build both platforms, launch from a clean folder, publish the itch.io
-page, and report coverage honestly: finished rows counted, unfinished rows named as unfinished. Nothing is
-silently counted as covered.
-
-The milestone boundaries are Chloe's to move. Each closes at her verdict, not at a green gate alone.
+Chloe owns milestone acceptance and scope changes.
