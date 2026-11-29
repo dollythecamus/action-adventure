@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 76ff32bba6d5bb8249b7b91d6bfaee5d
+labels:
+- Marker
+- Surface Prop
 PrefabImporter:
   externalObjects: {}
   userData: 

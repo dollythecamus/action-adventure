@@ -1,5 +1,9 @@
 fileFormatVersion: 2
 guid: 64415a68756a1ea40b13cd5785707f14
+labels:
+- Floor
+- Slab
+- Thin
 PrefabImporter:
   externalObjects: {}
   userData: 

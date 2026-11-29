@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 21d5eb8fd5dde219a9818b51762f2697
+labels:
+- Blocked
+- Duct
 PrefabImporter:
   externalObjects: {}
   userData: 

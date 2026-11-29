@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: ffeaf5e0c36430514b9cd9529baf1992
+labels:
+- Climb
+- Mantle
 PrefabImporter:
   externalObjects: {}
   userData: 

@@ -1,5 +1,10 @@
 fileFormatVersion: 2
 guid: 13159593cd75d55c5a18696cd9ec81b1
+labels:
+- Ceiling
+- Diagonal
+- Floor
+- Infill
 PrefabImporter:
   externalObjects: {}
   userData: 

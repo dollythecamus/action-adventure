@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 492b7f9cad5ab9519a6b3db8512b3118
+labels:
+- Closure
+- Wall
 PrefabImporter:
   externalObjects: {}
   userData: 

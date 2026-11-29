@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 19744807551645830be9bdbbf19a78ae
+labels:
+- Curve
+- Wall
 PrefabImporter:
   externalObjects: {}
   userData: 

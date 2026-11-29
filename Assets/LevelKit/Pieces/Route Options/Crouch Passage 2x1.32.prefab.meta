@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: b97660d316e5c563b8aeaeafa4bc471d
+labels:
+- Crouch
+- Passage
 PrefabImporter:
   externalObjects: {}
   userData: 

@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 27cc114ddcb583a72a8e3e08adb7939f
+labels:
+- Corridor
+- Enclosed
 PrefabImporter:
   externalObjects: {}
   userData: 

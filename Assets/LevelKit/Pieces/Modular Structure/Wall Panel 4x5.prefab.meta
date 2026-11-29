@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: dbd99501d681e9706b75fd071e0f2f18
+labels:
+- Panel
+- Wall
 PrefabImporter:
   externalObjects: {}
   userData: 

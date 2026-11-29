@@ -1,5 +1,9 @@
 fileFormatVersion: 2
 guid: 01d5fa6253b58a9bb8f8dee02e1dc3c6
+labels:
+- Elevation
+- Ramp
+- Walkable
 PrefabImporter:
   externalObjects: {}
   userData: 

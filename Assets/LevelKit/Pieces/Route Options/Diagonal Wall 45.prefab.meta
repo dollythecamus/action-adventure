@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 3f34194ea88a30acbb94bb58cb97272d
+labels:
+- Diagonal
+- Wall
 PrefabImporter:
   externalObjects: {}
   userData: 

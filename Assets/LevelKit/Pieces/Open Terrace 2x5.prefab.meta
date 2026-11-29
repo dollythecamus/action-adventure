@@ -1,5 +1,9 @@
 fileFormatVersion: 2
 guid: 7fc877cb2f446c5bd8b3edcd91d6e941
+labels:
+- Bridge
+- Open Air
+- Terrace
 PrefabImporter:
   externalObjects: {}
   userData: 

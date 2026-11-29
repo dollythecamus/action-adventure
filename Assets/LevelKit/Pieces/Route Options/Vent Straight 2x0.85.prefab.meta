@@ -1,5 +1,9 @@
 fileFormatVersion: 2
 guid: 95312134417fa42e58408860988bb1f2
+labels:
+- Prone
+- Straight
+- Vent
 PrefabImporter:
   externalObjects: {}
   userData: 

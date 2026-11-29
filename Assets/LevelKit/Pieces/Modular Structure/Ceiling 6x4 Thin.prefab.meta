@@ -1,5 +1,9 @@
 fileFormatVersion: 2
 guid: 538c8fa6c1e4a4b53833f8b93bc9fd9b
+labels:
+- Ceiling
+- Slab
+- Thin
 PrefabImporter:
   externalObjects: {}
   userData: 

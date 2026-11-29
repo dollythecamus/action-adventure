@@ -1,5 +1,9 @@
 fileFormatVersion: 2
 guid: 53fe03c4e126d9e3682af2c8bf5b4b13
+labels:
+- Barrier
+- Elevation
+- Ramp
 PrefabImporter:
   externalObjects: {}
   userData: 

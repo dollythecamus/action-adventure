@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using ActionAdventure.Player;
 using UnityEditor;
@@ -16,16 +17,25 @@ namespace ActionAdventure.LevelKit.Editor
         static readonly float[] Heights = { 2.5f, 3.5f, 5f };
         static readonly string[] WidthLabels = { "1 m", "2 m", "4 m", "6 m" };
         static readonly string[] HeightLabels = { "2.5 m", "3.5 m", "5 m" };
+        static readonly string[] CatalogOrders = { "Kit order", "Name A–Z" };
+        static readonly string[] WidthFilters = new[] { "All widths" }.Concat(WidthLabels).ToArray();
+        static readonly string[] HeightFilters = new[] { "All heights" }.Concat(HeightLabels).ToArray();
+        const float CatalogCardHeight = 186f;
         static readonly Color Ghost = new Color(.35f, .84f, 1f, .85f);
         static readonly Color Revised = new Color(1f, .55f, .2f, .9f);
         static readonly Color Aperture = new Color(.74f, .87f, 1f, .85f);
 
         GameObject[] catalog;
+        readonly Dictionary<GameObject, string[]> prefabTags = new();
+        string[] tagOptions;
+        GUIStyle cardTitleStyle, cardDimensionsStyle, cardTagStyle;
         GameObject player;
         MovementProfile profile;
         readonly LevelKitClimbPaint climbPaint = new();
         [SerializeField] GameObject choice;
         [SerializeField] string query = "";
+        [SerializeField] string tagFilter = "";
+        [SerializeField] int catalogOrder;
         [SerializeField] int group, access, widthFilter, heightFilter, pivotIndex;
         [SerializeField] bool snapGrid, snapAngle, showOpenings = true, showClimb = true, showGrid, showColliders, showStances;
         [SerializeField] float workY, yaw, surfaceOffset;
@@ -76,6 +86,13 @@ namespace ActionAdventure.LevelKit.Editor
                 .OrderBy(asset => Access(asset)).ThenBy(asset => Piece(asset)?.Kind == LevelKitPiece.Shape.TallClimb ? -1 : (int?)Piece(asset)?.Kind ?? 100)
                 .ThenBy(asset => Piece(asset)?.Width).ThenBy(asset => Piece(asset)?.Height).ThenBy(asset => asset.name)
                 .Concat(player != null ? new[] { player } : Array.Empty<GameObject>()).ToArray();
+            prefabTags.Clear();
+            foreach (var asset in catalog)
+                prefabTags[asset] = asset == player ? new[] { "Player Start" }
+                    : AssetDatabase.GetLabels(asset).OrderBy(tag => tag, StringComparer.OrdinalIgnoreCase).ToArray();
+            tagOptions = new[] { "All tags" }.Concat(prefabTags.Values.SelectMany(tags => tags)
+                .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(tag => tag, StringComparer.OrdinalIgnoreCase)).ToArray();
+            if (!tagOptions.Skip(1).Contains(tagFilter, StringComparer.OrdinalIgnoreCase)) tagFilter = "";
             if (choice == null || !catalog.Contains(choice)) choice = catalog.FirstOrDefault(a => a.name == "Corridor 4x3.5") ?? catalog.FirstOrDefault();
             if (revision != null && !catalog.Contains(revision)) revision = null;
         }
@@ -90,6 +107,7 @@ namespace ActionAdventure.LevelKit.Editor
             : p.Width == 0 ? $"{p.Height:0.##} m high"
             : p.Uncovered && !p.HasShellPresets ? $"{p.Width} m wide"
             : $"{p.Width} m × {p.Height:0.##} m";
+        static string CatalogName(GameObject asset) => Piece(asset)?.Title ?? (Prop(asset) != null ? asset.name : "Player Start");
         static string Title(GameObject asset) => Piece(asset) is LevelKitPiece p ? $"{p.Title} · {Dimensions(p)}"
             : Prop(asset) != null ? asset.name : "Player Start · Existing Motor";
 
@@ -119,7 +137,10 @@ namespace ActionAdventure.LevelKit.Editor
             if (access != 0 && access - 1 != (int)Access(asset)) return false;
             if (widthFilter != 0 && (p == null || p.Width != Widths[widthFilter - 1])) return false;
             if (heightFilter != 0 && (p == null || p.Height != Heights[heightFilter - 1])) return false;
-            string contents = $"{Title(asset)} {Detail(asset)} {Group(asset)} {AccessLabels[(int)Access(asset) + 1]} {asset.name}";
+            var tags = prefabTags[asset];
+            if (tagFilter.Length > 0 && !tags.Contains(tagFilter, StringComparer.OrdinalIgnoreCase)) return false;
+            if (query.Length == 0) return true;
+            string contents = $"{Title(asset)} {Detail(asset)} {Group(asset)} {AccessLabels[(int)Access(asset) + 1]} {asset.name} {string.Join(" ", tags)}";
             return query.Split(' ', StringSplitOptions.RemoveEmptyEntries).All(term => contents.IndexOf(term, StringComparison.OrdinalIgnoreCase) >= 0);
         }
 
@@ -132,6 +153,7 @@ namespace ActionAdventure.LevelKit.Editor
         void OnGUI()
         {
             if (catalog == null) RefreshCatalog();
+            if (Event.current.type == EventType.Repaint) updatingPreview = false;
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
                 GUILayout.Label("Level Kit", EditorStyles.boldLabel);
@@ -140,9 +162,21 @@ namespace ActionAdventure.LevelKit.Editor
                 if (GUILayout.Button("Quick Start", EditorStyles.toolbarButton)) OpenDocument("Quick Start.md");
             }
             DrawSnaps();
+            DrawPlacementToggle();
             if (climbPaint.DrawControls()) { brush = false; status = null; }
             using var page = new EditorGUILayout.ScrollViewScope(scroll);
             scroll = page.scrollPosition;
+            DrawCatalog();
+            if (choice != null) Entry(choice);
+            DrawBrush();
+            DrawPaintedDetails();
+            DrawRevision();
+            DrawOverlaySettings();
+        }
+
+        void DrawCatalog()
+        {
+            EditorGUI.BeginChangeCheck();
             query = EditorGUILayout.TextField("Search", query);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -151,23 +185,90 @@ namespace ActionAdventure.LevelKit.Editor
             }
             using (new EditorGUILayout.HorizontalScope())
             {
-                widthFilter = EditorGUILayout.Popup(widthFilter, new[]{ "All widths" }.Concat(WidthLabels).ToArray());
-                heightFilter = EditorGUILayout.Popup(heightFilter, new[]{ "All heights" }.Concat(HeightLabels).ToArray());
+                widthFilter = EditorGUILayout.Popup(widthFilter, WidthFilters);
+                heightFilter = EditorGUILayout.Popup(heightFilter, HeightFilters);
             }
-            var results = catalog.Where(Matches).ToArray();
-            using (var entries = new EditorGUILayout.ScrollViewScope(entriesScroll, GUILayout.Height(124)))
+            using (new EditorGUILayout.HorizontalScope())
             {
-                entriesScroll = entries.scrollPosition;
-                if (results.Length == 0) EditorGUILayout.LabelField("No kit entries match.");
-                foreach (var asset in results)
-                    if (GUILayout.Toggle(choice == asset, Title(asset), EditorStyles.miniButton) && choice != asset)
-                    { choice = asset; pivotIndex = 0; status = null; SceneView.RepaintAll(); }
+                int index = tagFilter.Length == 0 ? 0 : Array.FindIndex(tagOptions, tag =>
+                    string.Equals(tag, tagFilter, StringComparison.OrdinalIgnoreCase));
+                index = EditorGUILayout.Popup(Mathf.Max(0, index), tagOptions);
+                tagFilter = index == 0 ? "" : tagOptions[index];
+                catalogOrder = EditorGUILayout.Popup(catalogOrder, CatalogOrders);
             }
-            if (choice != null) Entry(choice);
-            DrawBrush();
-            DrawPaintedDetails();
-            DrawRevision();
-            DrawOverlaySettings();
+            if (EditorGUI.EndChangeCheck()) entriesScroll = Vector2.zero;
+
+            var matches = catalog.Where(Matches);
+            if (catalogOrder == 1) matches = matches.OrderBy(CatalogName, StringComparer.OrdinalIgnoreCase);
+            var results = matches.ToArray();
+            EditorGUILayout.LabelField($"{results.Length} of {catalog.Length} prefabs", EditorStyles.miniLabel);
+            if (results.Length == 0) EditorGUILayout.HelpBox("No prefabs match the current filters.", MessageType.Info);
+            else DrawCatalogGrid(results);
+        }
+
+        void DrawCatalogGrid(GameObject[] results)
+        {
+            const float minCardWidth = 152f, gap = 5f, scrollbarWidth = 16f;
+            float rowHeight = CatalogCardHeight + gap;
+            float preferredHeight = Mathf.Clamp(position.height * .48f, rowHeight, 520f);
+            int estimatedColumns = Mathf.Max(1, Mathf.FloorToInt((position.width - 2 * scrollbarWidth) / (minCardWidth + gap)));
+            int estimatedRows = (results.Length + estimatedColumns - 1) / estimatedColumns;
+            var viewport = GUILayoutUtility.GetRect(0f, Mathf.Min(preferredHeight, estimatedRows * rowHeight), GUILayout.ExpandWidth(true));
+            if (Event.current.type == EventType.Layout || viewport.width <= scrollbarWidth) return;
+
+            float width = viewport.width - scrollbarWidth;
+            int columns = Mathf.Max(1, Mathf.FloorToInt((width + gap) / (minCardWidth + gap)));
+            int rows = (results.Length + columns - 1) / columns;
+            float contentHeight = rows * rowHeight - gap;
+            float cardWidth = (width - (columns - 1) * gap) / columns;
+            entriesScroll.y = Mathf.Clamp(entriesScroll.y, 0f, Mathf.Max(0f, contentHeight - viewport.height));
+            entriesScroll = GUI.BeginScrollView(viewport, entriesScroll, new Rect(0f, 0f, width, contentHeight));
+            int firstRow = Mathf.FloorToInt(entriesScroll.y / rowHeight);
+            int lastRow = Mathf.Min(rows, Mathf.CeilToInt((entriesScroll.y + viewport.height) / rowHeight));
+            for (int i = firstRow * columns; i < Mathf.Min(results.Length, lastRow * columns); i++)
+                DrawCatalogCard(results[i], new Rect(i % columns * (cardWidth + gap), i / columns * rowHeight, cardWidth, CatalogCardHeight));
+            GUI.EndScrollView();
+        }
+
+        void DrawCatalogCard(GameObject asset, Rect rect)
+        {
+            cardTitleStyle ??= CatalogCardLabel(EditorStyles.boldLabel);
+            cardDimensionsStyle ??= CatalogCardLabel(EditorStyles.miniLabel);
+            cardTagStyle ??= CatalogCardLabel(EditorStyles.centeredGreyMiniLabel);
+            var tags = prefabTags[asset];
+            var tooltip = new GUIContent("", $"{Title(asset)}\n{Group(asset)} · {AccessLabels[(int)Access(asset) + 1]}\n{string.Join(", ", tags)}");
+            if (GUI.Toggle(rect, choice == asset, tooltip, EditorStyles.miniButton) && choice != asset)
+            {
+                choice = asset;
+                pivotIndex = 0;
+                status = null;
+                RefreshView();
+            }
+            if (Event.current.type != EventType.Repaint) return;
+            var preview = Preview(asset);
+            if (preview != null)
+                GUI.DrawTexture(new Rect(rect.center.x - 47f, rect.y + 5f, 94f, 94f), preview, ScaleMode.ScaleToFit);
+            float x = rect.x + 5f, width = rect.width - 10f;
+            GUI.Label(new Rect(x, rect.y + 99f, width, 32f), CatalogName(asset), cardTitleStyle);
+            string dimensions = Piece(asset) is LevelKitPiece piece ? Dimensions(piece) : Prop(asset)?.SizeLabel ?? "Existing Motor";
+            GUI.Label(new Rect(x, rect.y + 131f, width, 26f), dimensions, cardDimensionsStyle);
+            GUI.Label(new Rect(x, rect.y + 157f, width, 26f), string.Join(" · ", tags), cardTagStyle);
+        }
+
+        static GUIStyle CatalogCardLabel(GUIStyle style) => new GUIStyle(style)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            wordWrap = true,
+            clipping = TextClipping.Clip
+        };
+
+        Texture2D Preview(GameObject asset)
+        {
+            if (Event.current.type != EventType.Repaint) return null;
+            var preview = AssetPreview.GetAssetPreview(asset);
+            if (preview != null) return preview;
+            updatingPreview |= AssetPreview.IsLoadingAssetPreview(asset.GetEntityId());
+            return AssetPreview.GetMiniThumbnail(asset);
         }
 
         static void OpenDocument(string filename)
@@ -179,18 +280,28 @@ namespace ActionAdventure.LevelKit.Editor
         void DrawSnaps()
         {
             EditorGUI.BeginChangeCheck();
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.helpBox))
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
             {
-                using (new EditorGUI.DisabledScope(Prop(choice) != null))
+                bool ontoMesh = Prop(choice) != null;
+                using (new EditorGUILayout.HorizontalScope())
                 {
-                    snapGrid = EditorGUILayout.ToggleLeft(new GUIContent("Grid (G)", "Snap the placement pivot in world X/Z. Mesh props use the exact hit instead."), snapGrid, GUILayout.Width(69));
-                    gridStep = Mathf.Max(.01f, EditorGUILayout.DelayedFloatField(gridStep, GUILayout.Width(48)));
-                    GUILayout.Label("m", GUILayout.Width(18));
+                    using (new EditorGUI.DisabledScope(ontoMesh))
+                    {
+                        snapGrid = EditorGUILayout.ToggleLeft(new GUIContent("Grid (G)", "Snap the placement pivot in world X/Z. Mesh props use the exact hit instead."), snapGrid, GUILayout.Width(69));
+                        gridStep = Mathf.Max(.01f, EditorGUILayout.DelayedFloatField(gridStep, GUILayout.Width(48)));
+                        GUILayout.Label("m", GUILayout.Width(18));
+                    }
+                    snapAngle = EditorGUILayout.ToggleLeft(new GUIContent("Angle (T)", "Snap yaw or surface twist; does not change position."), snapAngle, GUILayout.Width(78));
+                    angleStep = Mathf.Clamp(EditorGUILayout.DelayedFloatField(angleStep, GUILayout.Width(48)), 1f, 180f);
+                    GUILayout.Label("°");
+                    GUILayout.FlexibleSpace();
                 }
-                snapAngle = EditorGUILayout.ToggleLeft(new GUIContent("Angle (T)", "Snap yaw or surface twist; does not change position."), snapAngle, GUILayout.Width(78));
-                angleStep = Mathf.Clamp(EditorGUILayout.DelayedFloatField(angleStep, GUILayout.Width(48)), 1f, 180f);
-                GUILayout.Label("°");
-                GUILayout.FlexibleSpace();
+                if (!ontoMesh)
+                {
+                    using var row = new EditorGUILayout.HorizontalScope();
+                    workY = EditorGUILayout.FloatField("Work plane Y (m)", workY);
+                    GUILayout.Label(new GUIContent("Q down / E up", $"While placing, lower or raise the plane by {gridStep:0.##} m, even with Grid off."), EditorStyles.miniLabel);
+                }
             }
             if (EditorGUI.EndChangeCheck()) SceneView.RepaintAll();
         }
@@ -200,13 +311,13 @@ namespace ActionAdventure.LevelKit.Editor
             var p = Piece(asset);
             using (new EditorGUILayout.HorizontalScope(EditorStyles.helpBox))
             {
-                var preview = AssetPreview.GetAssetPreview(asset);
-                updatingPreview = preview == null && AssetPreview.IsLoadingAssetPreview(asset.GetEntityId());
-                GUILayout.Label(preview != null ? preview : AssetPreview.GetMiniThumbnail(asset), GUILayout.Width(78), GUILayout.Height(78));
+                GUILayout.Label(Preview(asset), GUILayout.Width(78), GUILayout.Height(78));
                 using (new EditorGUILayout.VerticalScope())
                 {
                     EditorGUILayout.LabelField(Title(asset), EditorStyles.boldLabel);
                     EditorGUILayout.LabelField(AccessLabels[(int)Access(asset) + 1] + "  /  " + Group(asset));
+                    if (prefabTags[asset].Length > 0)
+                        EditorGUILayout.LabelField("Tags: " + string.Join(" · ", prefabTags[asset]), EditorStyles.wordWrappedMiniLabel);
                     if (p != null)
                     {
                         string physics = !string.IsNullOrEmpty(p.CollisionSummary) ? p.CollisionSummary
@@ -220,6 +331,20 @@ namespace ActionAdventure.LevelKit.Editor
                     if (GUILayout.Button("Ping prefab", EditorStyles.miniButton)) EditorGUIUtility.PingObject(asset);
                 }
             }
+        }
+
+        void DrawPlacementToggle()
+        {
+            using var guard = new EditorGUI.DisabledScope(!LevelKitAssembly.EditingScene || choice == null);
+            if (!GUILayout.Button(brush ? "Stop Placement (Esc)" : "Place in Scene View")) return;
+            brush = !brush;
+            if (brush) climbPaint.Stop();
+            if (brush && SceneView.lastActiveSceneView is SceneView view)
+            {
+                view.wantsMouseMove = true;
+                view.Focus();
+            }
+            RefreshView();
         }
 
         void DrawBrush()
@@ -249,21 +374,10 @@ namespace ActionAdventure.LevelKit.Editor
                     LevelKitPiece.Shape.WallPanel => "Interior face at base",
                     _ => choice == player ? "Feet" : "Prefab origin"
                 });
-                workY = EditorGUILayout.FloatField("Work plane Y (m)", workY);
             }
             yaw = Mathf.Repeat(EditorGUILayout.FloatField(ontoMesh ? "Twist (°)" : "Yaw (°)", yaw), 360f);
             if (EditorGUI.EndChangeCheck()) SceneView.RepaintAll();
-            if (GUILayout.Button(brush ? "Stop Placement (Esc)" : "Place in Scene View"))
-            {
-                brush = !brush;
-                if (brush) climbPaint.Stop();
-                if (brush && SceneView.lastActiveSceneView != null)
-                {
-                    SceneView.lastActiveSceneView.wantsMouseMove = true;
-                    SceneView.lastActiveSceneView.Focus();
-                }
-                RefreshView();
-            }
+
             if (brush) EditorGUILayout.HelpBox("Click to place · Shift+click to keep placing · Esc to stop. R / Shift+R rotates; G / T toggles grid / angle snap.", MessageType.Info);
             if (!string.IsNullOrEmpty(status)) EditorGUILayout.HelpBox(status, MessageType.Info);
         }
@@ -420,6 +534,9 @@ namespace ActionAdventure.LevelKit.Editor
                     case KeyCode.G when Prop(choice) == null: snapGrid = !snapGrid; break;
                     case KeyCode.T: snapAngle = !snapAngle; break;
                     case KeyCode.R: yaw = Mathf.Repeat(EffectiveYaw + (e.shift ? -1 : 1) * (snapAngle ? angleStep : 15f), 360f); break;
+                    case KeyCode.Q or KeyCode.E when Prop(choice) == null && !Tools.viewToolActive:
+                        workY += e.keyCode == KeyCode.E ? gridStep : -gridStep;
+                        break;
                     default: return;
                 }
                 e.Use(); RefreshView(); return;
@@ -439,7 +556,8 @@ namespace ActionAdventure.LevelKit.Editor
             DrawGhost(choice, pose);
             using (new Handles.DrawingScope(Ghost))
                 Handles.DrawWireDisc(cursor, pose.rotation * Vector3.up, HandleUtility.GetHandleSize(cursor) * .065f, 2f);
-            string gridHint = Prop(choice) != null ? "Mesh contact" : snapGrid ? $"Grid {gridStep:0.##} m" : "Free position";
+            string gridHint = Prop(choice) != null ? "Mesh contact"
+                : $"Y {workY:0.##} m (Q/E) · {(snapGrid ? $"Grid {gridStep:0.##} m" : "Free position")}";
             DrawHint(view, $"{gridHint} · {Mathf.Repeat(EffectiveYaw, 360f):0.#}°{(snapAngle ? " snapped" : " free")}");
         }
 

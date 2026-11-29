@@ -1,5 +1,8 @@
 fileFormatVersion: 2
 guid: 14e805bdb19085d36a92ab2ddc31ac7f
+labels:
+- Enclosed
+- Room
 PrefabImporter:
   externalObjects: {}
   userData: 
