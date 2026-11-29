@@ -27,9 +27,18 @@ Search **Cable Saddle**, **Ceiling Cable Hanger**, or **Surface Marker**, choose
 
 If a roof blocks the surface you want, hide that roof in the Scene View with the Hierarchy eye. This does not deactivate it or change collision in Play mode.
 
+## Dress and preview a tower wing
+
+Open [Tower Look](Scenes/Tower%20Look.unity) by itself for Play, or open it additively to inspect it without closing your scene. The route starts in a low-lit corridor, turns into a through-room with service recesses, then climbs to a second corner. The player rig is the same one as in Foundation. For a review close to the climb, move **Player Start** to the flat approach facing the climb face.
+
+1. Filter the catalog by **Tower Look**. Place a **Caged Work Lamp** and **Steady Wall-Base Rail** on actual shell faces. Rotate the rail with **Twist** and change local **Scale X** for the span; end it at the turn or opening. The **Three-Streak Rail** adds the pursuit layer. Put fixture instances under one GameObject with **Level Kit Look Preview**. Structure and cables need not be children of the preview root.
+2. Place a **Bracketed Cable Tray**, **Cable Saddle** or **Ceiling Cable Hanger** on structure. Place an **Editable Cable Span** and move its Start and End handles, or assign visible supports' attachment transforms in the Inspector so the span follows them. Use the midpoint handle or **Bow** for slack, and vary strand count, spacing and drop direction. Keep the bottom of the silhouette above the walk or beside it. These props do not provide collision or traversal.
+3. Select **Tower Look Preview** and use **Calm → Search → Pursuit → Calm** in the Inspector, in Edit or Play mode. Search lights the wall base without changing the warm lamps. Pursuit turns the lamps and their visible lenses red, adds the three streaks and pulses alternating fixtures. Enable **Reduced Flash** for steady pursuit lighting. **Stop Edit Preview** returns to the authored lights; the preview is not an encounter and does not serialize alert into the scene.
+4. Dress the second corner with another support and run. Move one support and check the cable follows instead of floating. Save, reopen and review at player height. Compare the calm floor, concealment, and climb lip with the same route in pursuit before increasing light or cable density.
+
 ## Play the taller climb
 
-1. Open [Tall Climb Review](Scenes/Tall%20Climb%20Review.unity) and press **Play**. Walk toward the amber center stripe with **W**. Tap **Space once** on the approach, release it, and keep holding **W** through the pull-up. Release **W** on the landing. **Esc** frees the cursor.
+1. Open [Tall Climb Review](Scenes/Tall%20Climb%20Review.unity) and press **Play**. Walk toward the contrasting center stripe with **W**. Tap **Space once** on the approach, release it, and keep holding **W** through the pull-up. Release **W** on the landing. **Esc** frees the cursor.
 2. Place your own **Tall Climb Connector** and a **Player Start · Existing Motor** on the lower floor just before the stripe, facing it. Player Start places the existing player prefab or moves the scene's single motor. Try the straight placement and a rotated copy. The connector has a **2.45 m** rise in every shell variant. Continue your next piece from the elevated **Out** opening; the outlet is open by design, so connect it or cap it if the upper floor should end there.
 3. Select the climb and use **Scene Guides** to see the grab side, feet-height band, approach and exit, plus the standing envelope. Also toggle the optional opening outlines, floor seams, colliders, and stand/crouch/prone guides. The outlines describe geometry; Play is the clearance and feel check. The **Short Stepped Mantle** remains available for a 1.5 m rise.
 
@@ -39,7 +48,7 @@ If a roof blocks the surface you want, hide that roof in the Scene View with the
 
 Open [Route Options](Scenes/Route%20Options.unity), or save a copy to revise. The split and merge are ordinary **T Junction** instances; both paths end in the same room behind an open frame.
 
-- **Visible approach:** Walk straight across the guarded bridge. At the first amber lip, jump with **Space** and keep moving forward. A missed jump lands in the recessed floor; jump toward either lip to get back out.
-- **Covered bypass:** Turn right at the teal strip. Tap **Ctrl** before the first low entrance. At the smaller duct, stop, hold **Ctrl** to go prone, then crawl around the two elbows and under the solid panels. Stay prone until you reach the taller junction at the end; tap **Ctrl** and turn toward the same destination frame. The bars in the destination recess are sight-only.
+- **Visible approach:** Walk straight across the guarded bridge. At the first contrasting lip, jump with **Space** and keep moving forward. A missed jump lands in the recessed floor; jump toward either lip to get back out.
+- **Covered bypass:** Turn right at the service-mouth strip. Tap **Ctrl** before the first low entrance. At the smaller duct, stop, hold **Ctrl** to go prone, then crawl around the two elbows and under the solid panels. Stay prone until you reach the taller junction at the end; tap **Ctrl** and turn toward the same destination frame. The bars in the destination recess are sight-only.
 
 For a revision, remove one branch in your copy and reconnect it using two different pieces from the index. The branch opening and vent outlets are selectable placement pivots. Use **Openings**, **Colliders** and **Route guides** to check where the shell is solid, where the apertures end and where a turn's tangent points. Stand at the bridge and check the bypass is hidden; then crawl it and check that the cover doesn't block the exit. You can add or move **Player Start** near either route for shorter iterations.

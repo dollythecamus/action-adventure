@@ -1,6 +1,6 @@
 # Level Kit — complete index
 
-[Quick Start](Quick%20Start.md) · [Prefab folder](Pieces/) · [Foundation](Scenes/Foundation.unity) · [Tall Climb Review](Scenes/Tall%20Climb%20Review.unity) · [Route Options](Scenes/Route%20Options.unity) · [Modular Kit Review](Scenes/Modular%20Kit%20Review.unity)
+[Quick Start](Quick%20Start.md) · [Prefab folder](Pieces/) · [Tower Look](Scenes/Tower%20Look.unity) · [Foundation](Scenes/Foundation.unity) · [Tall Climb Review](Scenes/Tall%20Climb%20Review.unity) · [Route Options](Scenes/Route%20Options.unity) · [Modular Kit Review](Scenes/Modular%20Kit%20Review.unity)
 
 ## Playable
 
@@ -67,13 +67,32 @@ Find these in [Pieces/Route Options](Pieces/Route%20Options/). All are unit-scal
 | Traversable Vent · Straight / Bend | 2 × 0.85 m clear, prone at both ends. The straight spans 2 m; the elbow turns left from In to Out. |
 | Traversable Vent · Tight | `Vent Straight 1x0.85` and `Vent Bend 1x0.85`: 1 × 0.85 m clear. Same 2 m straight and left elbow, for tighter service runs. |
 | Service Ramp | Uncovered 2 m-wide connector, 0.75 m rise over 3 m, with a 1 m flat approach and runout. Add side protection where needed. |
-| Jump Gap · 1.50 m | 4 m wide, level decks with amber lips, side guards and a recessed recovery floor. There is no collider bridging the gap at deck height. |
+| Jump Gap · 1.50 m | 4 m wide, level decks with contrasting lips, side guards and a recessed recovery floor. There is no collider bridging the gap at deck height. |
 
 ## Scenery only
 
 [Surface Marker](Pieces/Surface%20Marker.prefab), [Cable Saddle](Pieces/Route%20Options/Cable%20Saddle.prefab) and [Ceiling Cable Hanger](Pieces/Route%20Options/Ceiling%20Cable%20Hanger.prefab) use mesh contact placement. They are decorative: no collider or runtime cable attachment.
 
 **Grated Opening** and **Barred Opening** are sight gaps with full-aperture barrier colliders, not route entrances. **Blind Duct** has a blocked louver and a closed back; use a **Traversable Vent** for real access.
+
+### Tower Look dressings
+
+Filter by **Tower Look** or browse [Pieces/Tower Look](Pieces/Tower%20Look/). These parts mount to visible geometry and have no colliders. They don't alter standing or traversal, but still need to be placed clear of the player. [Quick Start](Quick%20Start.md#dress-and-preview-a-tower-wing) explains how to assemble a pocket.
+
+| Prefab | Mount and purpose |
+| --- | --- |
+| Rib · Box Section | Ceiling; 4 m span, 0.20 m drop. Ends stop short of a standard bay's walls. |
+| Bracketed Cable Tray | Wall; 1.65 m assembly with visible bracket plates and cable bed. |
+| Clamped Conduit | Wall or ceiling; 1.40 m run with saddles. |
+| Junction Box | Wall; 0.42 m case with an upper gland for a cable drop. |
+| Suspended Canister | Ceiling; 0.48 m total drop from a visible plate and strap. |
+| Editable Cable Span | Transform endpoints or scene support references; round adjustable strands and midpoint bow. 3.3 m starting length. |
+| Caged Work Lamp | Wall or ceiling; warm lens and work pool. Both pulse red in Pursuit. |
+| Steady Wall-Base Rail | Wall; 2 m stock length, red from Search onward. |
+| Three-Streak Rail | Wall; 2 m stock length with three offset lines, Pursuit only. |
+| Pursuit Beacon | Wall or ceiling; normally dark, adds a pulsing red lens and local pool in Pursuit. |
+
+Fixtures preview together under one **Level Kit Look Preview** component. In Play this component is driven manually from its Inspector; nothing is wired to detection yet.
 
 ## Prototype
 
