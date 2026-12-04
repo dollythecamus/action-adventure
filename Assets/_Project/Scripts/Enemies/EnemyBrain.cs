@@ -2,6 +2,11 @@ using UnityEngine;
 
 namespace ActionAdventure.Enemies
 {
+    public interface IEnemySightSource
+    {
+        bool Sees(Transform target);
+    }
+
     /// <summary>
     /// One brain, several bodies (DESIGN §5). Search → Chase → Attack → Flee → Return, with perception and the
     /// state clock owned here so a new body only supplies what its own states do. The radial pursuer is the first
@@ -24,6 +29,9 @@ namespace ActionAdventure.Enemies
         [Header("Perception")]
         [SerializeField] protected float sightRange = 14f;
         [SerializeField] protected float loseSightSeconds = 3f;
+        [SerializeField] private bool useLocalSight = true;
+        [SerializeField, Tooltip("Optional scene component implementing IEnemySightSource.")]
+        private MonoBehaviour externalSight;
 
         [Header("Probe / debug")]
         [SerializeField] protected bool logStates = true;
@@ -97,7 +105,7 @@ namespace ActionAdventure.Enemies
 
             bool inRange = DistanceToTarget <= sightRange;
             bool clear = false;
-            if (inRange)
+            if (useLocalSight && inRange)
             {
                 RaycastHit hit;
                 // A line that reaches her is clear; our own hit volume and her body both count as "not blocking".
@@ -107,7 +115,8 @@ namespace ActionAdventure.Enemies
                         || hit.collider.GetComponentInParent<ActionAdventure.Player.PlayerCombat>() != null;
             }
 
-            CanSeeTarget = inRange && clear;
+            CanSeeTarget = clear || (externalSight && externalSight.isActiveAndEnabled &&
+                externalSight is IEnemySightSource source && source.Sees(target));
             _unseenTime = CanSeeTarget ? 0f : _unseenTime + dt;
         }
 

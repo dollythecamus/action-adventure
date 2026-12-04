@@ -99,9 +99,9 @@ namespace ActionAdventure.LevelKit.Editor
 
         static LevelKitPiece Piece(GameObject asset) => asset != null ? asset.GetComponent<LevelKitPiece>() : null;
         static LevelKitProp Prop(GameObject asset) => asset != null ? asset.GetComponent<LevelKitProp>() : null;
-        static CatalogAccess Access(GameObject asset) => Prop(asset) != null || Piece(asset)?.SceneryOnly == true
+        static CatalogAccess Access(GameObject asset) => Prop(asset) is { Playable: false } || Piece(asset)?.SceneryOnly == true
             ? CatalogAccess.SceneryOnly : CatalogAccess.Playable;
-        static string Group(GameObject asset) => Piece(asset)?.Group ?? (Prop(asset) != null ? "Props" : "Gameplay");
+        static string Group(GameObject asset) => Piece(asset)?.Group ?? (Prop(asset) is { Playable: false } ? "Props" : "Gameplay");
         static string Dimensions(LevelKitPiece p) => p.IsSlab ? $"{p.Width} × {p.Depth:0.##} m · {p.Height:0.##} m thick"
             : p.Kind == LevelKitPiece.Shape.Elevation ? $"{p.Width} m wide · {p.Height:0.##} m rise · {p.Depth:0.##} m run"
             : p.Width == 0 ? $"{p.Height:0.##} m high"

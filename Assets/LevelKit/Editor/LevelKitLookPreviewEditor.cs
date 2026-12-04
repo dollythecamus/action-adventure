@@ -11,14 +11,15 @@ namespace ActionAdventure.LevelKit
             DrawDefaultInspector();
             var preview = (LevelKitLookPreview)target;
             bool inPlay = Application.IsPlaying(preview.gameObject);
+            bool live = inPlay && preview.TryGetComponent<LevelKitEncounterLook>(out var encounter) && encounter.isActiveAndEnabled;
             bool inEdit = !EditorApplication.isPlayingOrWillChangePlaymode &&
                 UnityEditor.SceneManagement.PrefabStageUtility.GetPrefabStage(preview.gameObject) == null &&
                 !EditorUtility.IsPersistent(preview.gameObject);
 
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField("Lighting Preview", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(live ? "Live Encounter Lighting" : "Lighting Preview", EditorStyles.boldLabel);
             EditorGUILayout.LabelField("Current", inPlay || preview.IsEditPreviewActive ? preview.CurrentMood.ToString() : "Off (authored lighting)");
-            using (new EditorGUI.DisabledScope(!preview.isActiveAndEnabled || !(inPlay || inEdit)))
+            using (new EditorGUI.DisabledScope(live || !preview.isActiveAndEnabled || !(inPlay || inEdit)))
             using (new EditorGUILayout.HorizontalScope())
             {
                 if (GUILayout.Button("Calm")) preview.SetMood(LevelKitLookPreview.Mood.Calm);
